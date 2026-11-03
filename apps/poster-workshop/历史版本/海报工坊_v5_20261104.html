@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>申同海报工坊</title>
+<style>
+/* ================= 界面 ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ui-bg:#F4F1EA; --ui-panel:#FFFFFF; --ui-line:#E2DCCD; --ui-line2:#EDE8DC;
+  --ui-ink:#2C2C2A; --ui-sub:#6E6A60; --ui-hint:#9C9A94; --ui-accent:#185FA5;
+  --ui-accent-l:#E6F1FB; --ui-gold:#C4A45A; --ui-warn:#B4553A;
+}
+html,body{height:100%}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+  background:var(--ui-bg); color:var(--ui-ink); overflow:hidden; font-size:13px;
+}
+button{font-family:inherit;font-size:12.5px;cursor:pointer;border-radius:6px;border:1px solid var(--ui-line);
+  background:#fff;color:var(--ui-ink);padding:6px 11px;transition:.12s}
+button:hover{border-color:#C9C2B0;background:#FBFAF6}
+button.primary{background:var(--ui-accent);border-color:var(--ui-accent);color:#fff}
+button.primary:hover{background:#14528f;border-color:#14528f}
+button.ghost{background:transparent}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+.topbar{height:52px;display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:#fff;border-bottom:1px solid var(--ui-line);position:relative;z-index:30}
+.topbar .brand{display:flex;align-items:baseline;gap:10px}
+.topbar h1{font-size:15px;font-weight:600;letter-spacing:.5px}
+.topbar .tag{font-size:11px;color:var(--ui-hint);letter-spacing:.3px}
+.topbar .sp{flex:1}
+.topbar .grp{display:flex;gap:8px;align-items:center}
+
+.app{display:flex;height:calc(100% - 52px)}
+
+/* 左栏 */
+.panel{width:382px;flex:0 0 382px;background:var(--ui-panel);border-right:1px solid var(--ui-line);
+  display:flex;flex-direction:column;overflow:hidden}
+.panel-tabs{display:flex;border-bottom:1px solid var(--ui-line);flex:0 0 auto}
+.panel-tabs button{flex:1;border:0;border-radius:0;background:transparent;padding:10px 0;font-size:12.5px;
+  color:var(--ui-sub);border-bottom:2px solid transparent}
+.panel-tabs button.on{color:var(--ui-accent);border-bottom-color:var(--ui-accent);background:#FCFCFA}
+.jumpbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 10px;padding:7px 9px;
+  background:#F4F1E8;border:1px solid var(--ui-line);border-radius:6px}
+.jumpbar label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  color:#3A3F45;cursor:pointer;white-space:nowrap}
+.jumpbar span{font-size:11px;color:#8C877C;line-height:1.5}
+.panel-body{flex:1;overflow:auto;padding:14px 16px 40px}
+.panel-body::-webkit-scrollbar{width:9px}
+.panel-body::-webkit-scrollbar-thumb{background:#DCD6C7;border-radius:5px}
+
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tpl{border:1px solid var(--ui-line);border-radius:8px;padding:8px;cursor:pointer;background:#fff;transition:.12s}
+.tpl:hover{border-color:#BFB7A3}
+.tpl.on{border-color:var(--ui-accent);box-shadow:0 0 0 2px var(--ui-accent-l)}
+.tpl .sw{height:46px;border-radius:4px;overflow:hidden;background:#F5F1E9;border:1px solid #EAE4D6}
+.tpl .sw i{display:block;height:13px;background:linear-gradient(90deg,#15386F,#2D5A96)}
+.tpl .sw u{display:block;height:8px;background:#1A3B71;margin-top:25px}
+.tpl .nm{font-size:11.5px;color:var(--ui-sub);margin-top:6px;line-height:1.35;text-align:center}
+.tpl .vc{display:inline-block;margin-top:3px;font-size:10px;letter-spacing:.3px;
+  color:#15386F;background:#EEF1F7;border-radius:3px;padding:1px 5px}
+/* 内容版本切换条（分段控件） */
+.varbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px;padding:7px 8px;
+  background:#F4F1E8;border:1px solid var(--ui-line);border-radius:7px}
+.varbar .vl{flex:0 0 auto;font-size:11px;color:#8C877C;white-space:nowrap;letter-spacing:.2px}
+.varbar button{flex:1 1 62px;min-width:62px;border:1px solid var(--ui-line);background:#fff;color:#5C5850;
+  font-size:11.5px;padding:6px 8px;border-radius:5px;cursor:pointer;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;transition:.12s}
+.varbar button.on{background:#15386F;border-color:#15386F;color:#fff;font-weight:600}
+.varbar button:hover:not(.on){background:#FBF9F3;border-color:#D9D2C2}
+
+.sec{margin-top:20px}
+.sec>.hd{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ui-hint);
+  letter-spacing:1px;margin-bottom:9px}
+.sec>.hd::after{content:"";flex:1;height:1px;background:var(--ui-line2)}
+
+.fld{margin-bottom:9px}
+.fld label{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ui-sub);margin-bottom:4px}
+.fld label .mag{margin-left:auto;flex:0 0 auto;border:1px solid var(--ui-line);background:#fff;
+  color:var(--ui-hint);border-radius:4px;font-size:10px;line-height:1.5;padding:1px 6px;
+  cursor:pointer;letter-spacing:.2px;font-family:inherit}
+.fld label .mag:hover{color:var(--ui-accent);border-color:#BFD0E4;background:#F7FAFE}
+.fld label .cnt{font-size:10px;color:var(--ui-hint);font-variant-numeric:tabular-nums}
+.fld input[type=text],.fld textarea{width:100%;border:1px solid var(--ui-line);border-radius:5px;
+  padding:6px 8px;font-size:12.5px;font-family:inherit;color:var(--ui-ink);background:#FDFCF9;line-height:1.6}
+.fld input[type=text]:focus,.fld textarea:focus{outline:none;border-color:var(--ui-accent);background:#fff}
+.fld textarea{resize:vertical;min-height:52px}
+/* ---- 「一行一条」数组字段 ---- */
+.lnlist{display:flex;flex-direction:column;gap:5px}
+.lnrow{display:flex;gap:5px;align-items:flex-start}
+.lnrow .lnno{flex:0 0 14px;text-align:right;font-size:10.5px;color:var(--ui-hint);
+  font-variant-numeric:tabular-nums;padding-top:8px}
+.lnrow .rte{flex:1 1 auto;min-width:0}
+.lnrow .lnrm{flex:0 0 auto;width:20px;height:28px;margin-top:2px;padding:0;line-height:1;
+  border:1px solid var(--ui-line);background:#fff;color:#A9A398;border-radius:4px;font-size:12px}
+.lnrow .lnrm:hover{color:#B4553A;border-color:#E3C4B9;background:#FDF7F4}
+.lnadd{width:100%;margin-top:6px;padding:5px 0;font-size:11.5px;border:1px dashed var(--ui-line);
+  background:#FCFBF7;color:var(--ui-hint);border-radius:5px}
+.lnadd:hover{color:var(--ui-accent);border-color:#BFD0E4;background:#F7FAFE}
+.lnempty{font-size:11px;color:var(--ui-hint);padding:3px 0}
+/* ---- 所见即所得细框 ---- */
+.rte{width:100%;min-height:32px;padding:6px 8px;border:1px solid var(--ui-line);border-radius:5px;
+  font-size:12.5px;font-family:inherit;color:var(--ui-ink);background:#FDFCF9;line-height:1.6;
+  outline:none;word-break:break-word;overflow-wrap:anywhere;transition:border-color .12s,background .12s}
+.rte:focus{border-color:var(--ui-accent);background:#fff;box-shadow:0 0 0 2px rgba(21,56,111,.09)}
+.rte:empty:before{content:'（点这里输入）';color:#B8B3A8}
+.rte.multi{min-height:76px;line-height:1.78}
+.rte:empty:focus:before{content:''}
+.rte b{font-weight:700;color:#111}
+.rte i{font-family:Georgia,serif;font-style:italic;letter-spacing:.9px}
+.rtehint{font-size:11px;color:#9A958A;line-height:1.55;margin:0 0 8px}
+.rtehint b{color:#5C5850;font-weight:600}
+/* 选中文字后浮出的小工具条（只在编辑信息表时出现） */
+#rteBar{position:fixed;display:none;gap:2px;padding:3px;background:#23262B;border-radius:7px;
+  box-shadow:0 8px 22px rgba(0,0,0,.30);z-index:9999}
+#rteBar button{width:32px;height:28px;border:0;border-radius:4px;background:transparent;color:#fff;
+  font-size:14px;line-height:1;padding:0;cursor:pointer;font-family:Georgia,serif}
+#rteBar button:hover{background:rgba(255,255,255,.16)}
+#rteBar button.on{background:rgba(255,255,255,.28)}
+.fld input[type=color]{width:100%;height:28px;border:1px solid var(--ui-line);border-radius:5px;background:#fff;padding:2px}
+
+/* ---- 应用内弹窗（取代浏览器原生 confirm / alert，观感更柔） ---- */
+.mask{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;
+  padding:24px;background:rgba(24,28,34,.38);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:mkIn .15s ease-out}
+.mask.hide{display:none}
+@keyframes mkIn{from{opacity:0}to{opacity:1}}
+body.modal-open{-webkit-user-select:none;-moz-user-select:none;user-select:none}
+body.modal-open .topbar,body.modal-open .app{filter:saturate(.7) brightness(.985)}
+.dlg{width:404px;max-width:100%;background:#fff;border-radius:13px;padding:22px 24px 18px;
+  box-shadow:0 24px 60px rgba(18,24,34,.26),0 2px 8px rgba(18,24,34,.10);
+  animation:dlgIn .2s cubic-bezier(.22,.85,.3,1)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(10px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}}
+.dlg .ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;margin-bottom:13px;font-family:Georgia,serif;line-height:1}
+.dlg.warn .ic{background:#FCF4E6;color:#A8792F}
+.dlg.info .ic{background:#EDF3FB;color:#2A5D9E}
+.dlg .tt{font-size:14.5px;font-weight:600;color:#1F242B;letter-spacing:.2px;line-height:1.5}
+.dlg .mm{font-size:12.8px;line-height:1.9;color:#5A6068;margin-top:9px;white-space:pre-wrap;
+  word-break:break-word}
+.dlg .bb{display:flex;justify-content:flex-end;gap:9px;margin-top:21px}
+.dlg .bb button{padding:7px 20px;font-size:12.8px;border-radius:6px;white-space:nowrap}
+.dlg .bb.stack{flex-direction:column;align-items:stretch;gap:7px}
+.dlg .bb.stack button{width:100%;padding:10px 15px;text-align:left;display:flex;
+  align-items:center;justify-content:space-between;gap:10px}
+.dlg .bb.stack button span{font-size:11px;opacity:.72;font-variant-numeric:tabular-nums}
+
+/* ---- 长文本「放大编辑」 ---- */
+.bigcard{width:min(880px,100%);max-height:calc(100vh - 64px);background:#fff;border-radius:13px;
+  display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(18,24,34,.28);
+  animation:dlgIn .2s cubic-bezier(.22,.85,.3,1)}
+.bigcard .bg-h{display:flex;align-items:center;gap:10px;padding:16px 22px 12px;border-bottom:1px solid var(--ui-line)}
+.bigcard .bg-h .tt{font-size:13.5px;font-weight:600;color:#1F242B}
+.bigcard .bg-h .sub{font-size:11px;color:var(--ui-hint)}
+.bigcard .bg-h .sp{flex:1}
+.bigcard .bg-h .cnt{font-size:11px;color:var(--ui-hint);font-variant-numeric:tabular-nums}
+.bigcard .rte.big{flex:1;min-height:46vh;border:0;border-radius:0;background:#fff;
+  font-size:14.5px;line-height:1.95;padding:18px 22px;overflow:auto}
+.bigcard .rte.big:focus{box-shadow:none}
+.bigcard .bg-b{display:flex;align-items:center;gap:8px;padding:12px 22px;border-top:1px solid var(--ui-line);
+  background:#FCFBF7;border-radius:0 0 13px 13px}
+.bigcard .bg-b .tip{flex:1;font-size:11px;color:var(--ui-hint);line-height:1.6}
+.bigcard .bg-b button{padding:7px 18px;font-size:12.8px}
+
+.blkcard{border:1px solid var(--ui-line);border-radius:8px;margin-bottom:10px;overflow:hidden;background:#fff}
+.blkcard>.bh{display:flex;align-items:center;gap:6px;padding:7px 9px;background:#FAF8F2;
+  border-bottom:1px solid var(--ui-line2);font-size:11.5px;color:var(--ui-sub)}
+.blkcard>.bh .ty{color:var(--ui-hint);font-size:10.5px}
+.blkcard>.bh .sp{flex:1}
+.blkcard>.bh button{padding:2px 6px;font-size:11px;border-radius:4px;line-height:1.3}
+.blkcard>.bb{padding:10px}
+.hide{display:none!important}
+
+/* 右栏 */
+.stage{flex:1;overflow:auto;position:relative;background:
+  repeating-linear-gradient(45deg,#EFEBE1 0 10px,#F2EFE6 10px 20px)}
+.stage::-webkit-scrollbar{width:11px;height:11px}
+.stage::-webkit-scrollbar-thumb{background:#D3CCBA;border-radius:6px}
+.stage-tools{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;
+  padding:9px 16px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--ui-line)}
+.stage-tools .info{font-size:11.5px;color:var(--ui-hint);letter-spacing:.2px}
+.stage-tools .sp{flex:1}
+.paper-outer{padding:26px 0 60px;display:flex;justify-content:center}
+.paper-wrap{transform-origin:top center}
+#paper{box-shadow:0 8px 30px rgba(40,50,70,.16);background:#F5F1E9}
+
+/* 批注气泡 */
+#notePop{position:fixed;z-index:80;width:310px;background:#fff;border:1px solid #D8D2C2;border-radius:10px;
+  box-shadow:0 14px 40px rgba(30,40,60,.22);padding:12px;display:none}
+#notePop .np-h{font-size:11.5px;color:var(--ui-hint);margin-bottom:6px;word-break:break-all}
+#notePop textarea{width:100%;height:74px;border:1px solid var(--ui-line);border-radius:6px;padding:7px;
+  font-size:12.5px;font-family:inherit;resize:vertical;line-height:1.65}
+#notePop textarea:focus{outline:none;border-color:var(--ui-accent)}
+#notePop .np-b{display:flex;gap:6px;margin-top:8px;justify-content:flex-end}
+
+.note{border:1px solid var(--ui-line);border-left:3px solid var(--ui-gold);border-radius:6px;
+  padding:8px 10px;margin-bottom:8px;background:#FFFDF7;cursor:pointer;transition:.12s}
+.note:hover{border-color:#D8CBA8;border-left-color:var(--ui-gold)}
+.note .nl{font-size:10.5px;color:var(--ui-hint);margin-bottom:3px}
+.note .nt{font-size:12.5px;line-height:1.6;color:var(--ui-ink);white-space:pre-wrap;word-break:break-word}
+.note .nx{float:right;color:var(--ui-hint);font-size:11px;border:0;background:none;padding:0 2px}
+
+.empty{font-size:12px;color:var(--ui-hint);line-height:1.9;padding:6px 0}
+
+
+.advsub{font-size:10.5px;letter-spacing:1.6px;color:var(--ui-hint);margin:15px 0 8px;
+  padding-top:10px;border-top:1px dashed var(--ui-line2)}
+.advsub.first{border-top:0;padding-top:0;margin-top:6px}
+.fsrow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.fsrow .nm{flex:0 0 64px;font-size:11.5px;color:var(--ui-sub)}
+.fsrow input[type=range]{flex:1;min-width:0}
+.fsrow .vv{flex:0 0 38px;text-align:right;font-size:11px;color:var(--ui-hint);
+  font-variant-numeric:tabular-nums}
+.fsrow.dis{opacity:.42}
+.pre{display:flex;gap:5px;margin:2px 0 9px}
+.pre button{flex:1;padding:4px 0;font-size:11px}
+.pre button.on{border-color:var(--ui-accent);color:var(--ui-accent);background:var(--ui-accent-l);
+  font-weight:600}
+.bgrow{display:flex;gap:6px}
+.bgrow button{flex:1}
+.bgname{font-size:10.5px;color:var(--ui-hint);margin:5px 0 6px;word-break:break-all;line-height:1.5}
+.fld select{width:100%;border:1px solid var(--ui-line);border-radius:5px;padding:5px 6px;
+  font-size:12px;font-family:inherit;background:#FDFCF9;color:var(--ui-ink)}
+.chkline{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.chkline input{width:auto;margin:0}
+.chkline label{margin:0;font-size:11.5px;color:var(--ui-sub);cursor:pointer}
+
+/* ================= 海报（预览与导出共用） ================= */
+</style>
+
+<style id="posterCSS">
+
+@font-face{font-family:'NotoSerifSC';src:url('file:///C:/Windows/Fonts/NotoSerifSC-VF.ttf') format('truetype');
+  font-weight:200 900;font-style:normal;font-display:block}
+#paper{--navy1:#15386F;--navy2:#2D5A96;--cream:#F5F1E9;--ink:#1F3F77;--bodyInk:#3A3F45;
+  --muted:#9C9A94;--gold:#C4A45A;--hair:#E3D6BA;--foot:#1A3B71;
+  --fs-title:1.06;--fs-head:1.06;--fs-body:1.06;--fs-foot:1.06;--fs:1;--logo-h:66;
+  width:986px;background:var(--cream);
+  font-family:'NotoSerifSC','Noto Serif SC','Source Han Serif SC','Songti SC',SimSun,serif;
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;position:relative}
+#paper *{margin:0;padding:0;box-sizing:border-box}
+#paper .left{position:absolute;left:40px}
+
+/* ---- 页首（--fs-title） ---- */
+#paper .header{height:calc(280px * var(--fs-title));position:relative;--fs:var(--fs-title);
+  background:linear-gradient(90deg,var(--navy1),var(--navy2))}
+#paper .brand{position:absolute;top:calc(30px * var(--fs));left:40px;display:flex;align-items:center}
+#paper .brand .logo-mark{height:calc(var(--logo-h) * 1px);width:auto;display:block}
+/* 图文一体，比例由官方文件锁定，不再单独排版文字 */
+#paper .date{position:absolute;top:calc(20px * var(--fs));right:40px;text-align:right}
+#paper .date .d{font-size:calc(34px * var(--fs));font-weight:700;color:var(--gold);
+  letter-spacing:1px;line-height:1;font-family:Georgia,serif}
+#paper .date .y{font-size:calc(14.5px * var(--fs));color:#A9C3E0;margin-top:calc(9px * var(--fs));
+  letter-spacing:1.2px;font-family:Georgia,serif}
+#paper .title{position:absolute;left:40px;top:calc(116px * var(--fs));font-size:calc(59px * var(--fs));
+  font-weight:700;color:#fff;letter-spacing:calc(3px * var(--fs));line-height:1.06}
+#paper .title em,#paper .title i{font-family:Georgia,serif;font-style:italic;font-weight:700}
+#paper .subtitle{position:absolute;left:41px;top:calc(212px * var(--fs));font-size:calc(16px * var(--fs));
+  color:#A9C3E0;letter-spacing:calc(3.4px * var(--fs));font-family:Georgia,serif}
+
+/* ---- 正文（--fs-body，标题类走 --fs-head） ---- */
+#paper .main{padding:calc(30px * var(--fs-body)) 40px 0;--fs:var(--fs-body)}
+#paper .hair{height:1px;background:var(--hair)}
+#paper .sec-cn,#paper .sec-en,#paper .h2,#paper .lead,#paper .lead-en,
+#paper .close-cn,#paper .close-en{--fs:var(--fs-head)}
+/* 图文段 */
+#paper .sec-cn{font-size:calc(21px * var(--fs));font-weight:700;color:var(--ink);
+  letter-spacing:calc(1.2px * var(--fs));line-height:1.2}
+#paper .sec-en{font-size:calc(12.5px * var(--fs));color:var(--muted);margin-top:calc(6px * var(--fs));
+  letter-spacing:.5px;font-family:Georgia,serif}
+#paper .lines{margin-top:calc(18px * var(--fs))}
+#paper .ln{font-size:calc(17px * var(--fs));color:var(--bodyInk);
+  line-height:calc(31px * var(--fs));letter-spacing:.2px}
+#paper .enblock{margin-top:calc(15px * var(--fs))}
+#paper .en{font-size:calc(12.5px * var(--fs));color:var(--muted);
+  line-height:calc(18.5px * var(--fs));font-family:Georgia,serif}
+/* 信息条 */
+#paper .grid{display:grid;padding:calc(22px * var(--fs)) 0 calc(24px * var(--fs))}
+#paper .lab{font-size:calc(12.5px * var(--fs));color:var(--muted);letter-spacing:.3px}
+#paper .lab span{font-family:Georgia,serif;letter-spacing:1px}
+#paper .val{font-size:calc(17px * var(--fs));font-weight:700;color:var(--ink);
+  margin-top:calc(10px * var(--fs));line-height:1.3}
+#paper .val-en{font-size:calc(11.5px * var(--fs));color:var(--muted);
+  margin-top:calc(5px * var(--fs));line-height:1.45;font-family:Georgia,serif}
+/* 期次块 */
+#paper .session .bigline{font-size:calc(17.5px * var(--fs));font-weight:700;color:var(--ink);
+  line-height:1.5;margin-top:calc(20px * var(--fs))}
+#paper .session .bigline-en{font-size:calc(12.5px * var(--fs));color:var(--muted);
+  margin-top:calc(6px * var(--fs));line-height:1.5;font-family:Georgia,serif}
+#paper .session .item{margin-top:calc(17px * var(--fs))}
+#paper .session .item .t{font-size:calc(16.5px * var(--fs));font-weight:700;color:var(--ink);line-height:1.55}
+#paper .session .item .e{font-size:calc(12.5px * var(--fs));color:var(--muted);line-height:1.5;
+  margin-top:calc(3px * var(--fs));font-family:Georgia,serif}
+/* 章节标题 */
+#paper .h2{display:flex;align-items:baseline;margin-top:calc(30px * var(--fs))}
+#paper .h2 .no{font-size:calc(13px * var(--fs));font-weight:700;color:var(--gold);letter-spacing:1px;
+  width:calc(30px * var(--fs));flex:0 0 calc(30px * var(--fs));font-family:Georgia,serif;padding-top:2px}
+#paper .h2 .tx .cn{font-size:calc(19px * var(--fs));font-weight:700;color:var(--ink);
+  letter-spacing:calc(1px * var(--fs));line-height:1.2}
+#paper .h2 .tx .en{font-size:calc(12px * var(--fs));color:var(--muted);
+  margin-top:calc(4px * var(--fs));letter-spacing:.4px;font-family:Georgia,serif}
+/* 信息表 */
+#paper .ptable{background:#EFE9DC;padding:calc(15px * var(--fs)) calc(16px * var(--fs)) calc(14px * var(--fs));
+  margin-top:calc(16px * var(--fs))}
+#paper .prow{display:flex;align-items:baseline;font-size:calc(13.8px * var(--fs));
+  color:var(--bodyInk);line-height:1.75}
+#paper .prow+.prow{margin-top:calc(9px * var(--fs));padding-top:calc(9px * var(--fs));
+  border-top:1px solid #E6DCC6}
+#paper .prow .k{flex:0 0 calc(156px * var(--fs));font-size:calc(12.5px * var(--fs));
+  color:var(--muted);letter-spacing:.4px;white-space:nowrap}
+#paper .prow .ke,#paper .prow i{font-family:Georgia,serif;letter-spacing:.9px}
+#paper .prow>span:last-child{flex:1 1 auto;min-width:0}
+#paper .prow b{color:var(--ink);font-weight:700}
+/* 机构 */
+#paper .firmname{font-size:calc(15.5px * var(--fs));font-weight:700;color:var(--ink);
+  margin-top:calc(22px * var(--fs));letter-spacing:.5px}
+#paper .firmname span{font-size:calc(12px * var(--fs));color:var(--muted);font-weight:400;
+  font-family:Georgia,serif;letter-spacing:.4px;margin-left:calc(8px * var(--fs))}
+#paper .firmname span.fn{font-size:inherit;color:inherit;font-weight:inherit;font-family:inherit;
+  letter-spacing:inherit;margin-left:0}
+#paper .bl{position:relative;padding-left:calc(17px * var(--fs));font-size:calc(15px * var(--fs));
+  color:var(--bodyInk);line-height:1.78;margin-top:calc(5px * var(--fs))}
+#paper .bl::before{content:'';position:absolute;left:2px;top:calc(12px * var(--fs));
+  width:5px;height:5px;border-radius:50%;background:var(--gold)}
+/* 编号条目 */
+#paper .n2{display:flex;margin-top:calc(21px * var(--fs))}
+#paper .n2 .n{flex:0 0 calc(34px * var(--fs));font-size:calc(14px * var(--fs));font-weight:700;
+  color:var(--gold);font-family:Georgia,serif;line-height:1.6;padding-top:2px}
+#paper .n2 .b{flex:1}
+#paper .n2 .b .t{font-size:calc(15.6px * var(--fs));font-weight:700;color:var(--ink);
+  line-height:1.55;letter-spacing:.2px}
+#paper .n2 .b .p{font-size:calc(14.7px * var(--fs));color:var(--bodyInk);line-height:1.85;
+  margin-top:calc(5px * var(--fs));text-align:justify}
+#paper .n2 .b .p b{color:var(--ink);font-weight:700}
+/* 表格 */
+#paper .tb{width:100%;border-collapse:collapse;margin-top:calc(16px * var(--fs))}
+#paper .tb th{font-size:calc(12.5px * var(--fs));color:var(--muted);font-weight:400;text-align:left;
+  padding:0 0 calc(10px * var(--fs));letter-spacing:.4px;font-family:Georgia,serif}
+#paper .tb th:last-child{text-align:right}
+#paper .tb td{font-size:calc(14.6px * var(--fs));color:var(--bodyInk);
+  padding:calc(13px * var(--fs)) calc(12px * var(--fs)) calc(13px * var(--fs)) 0;
+  border-bottom:1px solid #E8DEC7;line-height:1.62;vertical-align:top}
+#paper .tb td.no{width:calc(36px * var(--fs));color:var(--gold);font-weight:700;font-family:Georgia,serif}
+#paper .tb td.tm{width:calc(172px * var(--fs));color:var(--ink);font-weight:700;
+  font-size:calc(13.6px * var(--fs));text-align:right;padding-right:0}
+/* 主句 / 重点 / 行动项 / 结尾 */
+#paper .lead{font-size:calc(17.5px * var(--fs));font-weight:700;color:var(--ink);
+  line-height:1.5;margin-top:calc(20px * var(--fs))}
+#paper .lead-en{font-size:calc(12.5px * var(--fs));color:var(--muted);
+  margin-top:calc(6px * var(--fs));line-height:1.5;font-family:Georgia,serif}
+#paper .its{margin-top:calc(6px * var(--fs))}
+#paper .it{margin-top:calc(16px * var(--fs))}
+#paper .it .t{font-size:calc(16.5px * var(--fs));font-weight:700;color:var(--ink);line-height:1.55}
+#paper .it .e{font-size:calc(12.5px * var(--fs));color:var(--muted);line-height:1.5;
+  margin-top:calc(3px * var(--fs));font-family:Georgia,serif}
+#paper .flag{margin-top:calc(22px * var(--fs));padding-left:calc(15px * var(--fs));
+  border-left:3px solid var(--gold);font-size:calc(15.5px * var(--fs));color:var(--bodyInk);line-height:1.7}
+#paper .flag b{color:var(--ink);font-weight:700}
+#paper .flag .f-en{font-size:calc(12px * var(--fs));color:var(--muted);line-height:1.5;
+  margin-top:calc(3px * var(--fs));font-family:Georgia,serif}
+#paper .acts{margin-top:calc(22px * var(--fs))}
+#paper .acts .h{font-size:calc(15.5px * var(--fs));font-weight:700;color:var(--ink);letter-spacing:.5px}
+#paper .act{display:flex;margin-top:calc(11px * var(--fs));font-size:calc(15px * var(--fs));
+  color:var(--bodyInk);line-height:1.62}
+#paper .act .n{color:var(--gold);font-weight:700;width:calc(26px * var(--fs));flex:0 0 calc(26px * var(--fs))}
+#paper .act .x b{color:var(--ink)}
+#paper .act .x .d{color:var(--muted);font-size:calc(12.5px * var(--fs));font-family:Georgia,serif}
+#paper .close{padding:calc(34px * var(--fs)) 0 calc(34px * var(--fs))}
+#paper .close-cn{font-size:calc(23px * var(--fs));font-weight:700;color:var(--ink);
+  letter-spacing:calc(1.5px * var(--fs))}
+#paper .close-en{font-size:calc(12.5px * var(--fs));color:var(--muted);
+  margin-top:calc(8px * var(--fs));letter-spacing:.4px;font-family:Georgia,serif}
+
+/* ---- 页脚（--fs-foot） ---- */
+#paper .foot{height:calc(122px * var(--fs-foot));background:var(--foot);display:flex;
+  align-items:center;justify-content:space-between;padding:0 40px;--fs:var(--fs-foot)}
+#paper .fl .a{font-size:calc(15px * var(--fs));font-weight:700;color:#fff;letter-spacing:.3px}
+#paper .fl .b{font-size:calc(12.6px * var(--fs));color:#A9C3E0;margin-top:calc(7px * var(--fs));
+  font-family:Georgia,serif}
+#paper .fr{text-align:right}
+#paper .fr .a{font-size:calc(15px * var(--fs));font-weight:700;color:var(--gold);letter-spacing:.3px}
+#paper .fr .b{font-size:calc(12.2px * var(--fs));color:#B99F68;margin-top:calc(7px * var(--fs));
+  font-family:Georgia,serif}
+
+/* ---- 批注态 ---- */
+#paper [data-bid]{position:relative}
+#paper .blk-mark{outline:1px dashed rgba(196,164,90,.85);outline-offset:3px}
+#paper .fld-hi{background:rgba(196,164,90,.22);box-shadow:0 0 0 2px rgba(196,164,90,.35)}
+/* 表单→预览 定位高亮（导出时会被自动剥离） */
+#paper .jump-hi{outline:2px solid rgba(196,164,90,.9);outline-offset:3px;
+  background:rgba(196,164,90,.10);transition:outline-color .18s,background .18s}
+#paper .jump-block-hi{background:rgba(196,164,90,.10);transition:background .3s}
+#paper [data-note-hover]:hover{background:rgba(24,95,165,.10);cursor:text}
+[data-note]{box-shadow:inset 0 -2px 0 rgba(196,164,90,.65)}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><h1>申同海报工坊</h1><span class="tag">本地运行 · 断网可用 · 不会上传任何内容</span></div>
+  <div class="sp"></div>
+  <div class="grp">
+    <label class="tag" style="display:flex;align-items:center;gap:5px;cursor:pointer">
+      <input type="checkbox" id="advToggle"> 高级模式
+    </label>
+    <button id="btnPNG" class="primary">导出 PNG</button>
+    <button id="btnPrint">打印 / PDF</button>
+    <button id="btnHTML">导出 HTML</button>
+    <button id="btnJSON">保存工程</button>
+    <button id="btnLoad">载入工程</button>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="panel">
+    <div class="panel-tabs">
+      <button class="on" data-tab="edit">编辑</button>
+      <button data-tab="notes" id="tabBtnNotes">批注 <b id="noteCount">0</b></button>
+      <button data-tab="help">说明</button>
+    </div>
+    <div class="panel-body" id="tabEdit">
+      <div class="sec" style="margin-top:0">
+        <div class="hd">模板</div>
+        <div class="tpl-grid" id="tplGrid"></div>
+        <div class="varbar hide" id="varBar"></div>
+      </div>
+      <div class="jumpbar">
+        <label><input type="checkbox" id="jumpFollow" checked> 跟随定位</label>
+        <span>点左边任一输入框，右边自动滚到对应位置</span>
+      </div>
+      <div id="formRoot"></div>
+
+      <div class="sec hide" id="advBox">
+        <div class="hd">高级模式 · 版式微调</div>
+
+        <div class="advsub first">配色</div>
+        <div class="fld"><label>主色（深蓝）</label><input type="color" data-var="--navy1" value="#15386F"></div>
+        <div class="fld"><label>辅色（渐变右端）</label><input type="color" data-var="--navy2" value="#2D5A96"></div>
+        <div class="fld"><label>底色（米白）</label><input type="color" data-var="--cream" value="#F5F1E9"></div>
+        <div class="fld"><label>强调色（金）</label><input type="color" data-var="--gold" value="#C4A45A"></div>
+
+        <div class="advsub">字号</div>
+        <div class="chkline">
+          <input type="checkbox" id="fsLink" checked>
+          <label for="fsLink">四个模块联动（拖一个，全部同比缩放）</label>
+        </div>
+        <div class="pre" id="fsPre">
+          <button data-fs="1">标准</button>
+          <button data-fs="1.06">较大</button>
+          <button data-fs="1.12">大</button>
+          <button data-fs="1.18">特大</button>
+        </div>
+        <div class="fsrow" data-fsrow="--fs-title"><span class="nm">页首标题</span>
+          <input type="range" id="fsTitle" min="0.88" max="1.30" step="0.01" value="1.06">
+          <span class="vv" id="fsTitleV">1.06</span></div>
+        <div class="fsrow" data-fsrow="--fs-head"><span class="nm">章节标题</span>
+          <input type="range" id="fsHead" min="0.88" max="1.30" step="0.01" value="1.06">
+          <span class="vv" id="fsHeadV">1.06</span></div>
+        <div class="fsrow" data-fsrow="--fs-body"><span class="nm">正文</span>
+          <input type="range" id="fsBody" min="0.88" max="1.30" step="0.01" value="1.06">
+          <span class="vv" id="fsBodyV">1.06</span></div>
+        <div class="fsrow" data-fsrow="--fs-foot"><span class="nm">页脚</span>
+          <input type="range" id="fsFoot" min="0.88" max="1.30" step="0.01" value="1.06">
+          <span class="vv" id="fsFootV">1.06</span></div>
+
+        <div class="advsub">品牌标志</div>
+        <div class="fsrow"><span class="nm">左上 logo</span>
+          <input type="range" id="logoRange" min="32" max="80" step="1" value="66">
+          <span class="vv" id="logoVal">66px</span></div>
+
+        <div class="advsub">背景图</div>
+        <div class="bgrow">
+          <button id="btnBgPick">选择图片</button>
+          <button id="btnBgClear">移除</button>
+        </div>
+        <div class="bgname" id="bgName">未选择</div>
+        <div class="fld"><label>作用范围</label>
+          <select id="bgRange">
+            <option value="paper">整页</option>
+            <option value="header">仅页首</option>
+            <option value="foot">仅页脚</option>
+          </select></div>
+        <div class="fld"><label>适配方式</label>
+          <select id="bgFit">
+            <option value="cover">铺满裁切</option>
+            <option value="contain">完整显示</option>
+            <option value="tile">平铺</option>
+          </select></div>
+        <div class="fsrow"><span class="nm">不透明度</span>
+          <input type="range" id="bgOp" min="0" max="1" step="0.05" value="1">
+          <span class="vv" id="bgOpV">100%</span></div>
+        <div class="fsrow"><span class="nm">遮罩浓度</span>
+          <input type="range" id="bgMask" min="0" max="0.9" step="0.05" value="0">
+          <span class="vv" id="bgMaskV">0%</span></div>
+
+        <button id="btnResetStyle" style="width:100%;margin-top:14px">恢复默认版式</button>
+      </div>
+    </div>
+
+    <div class="panel-body hide" id="tabNotes">
+      <div class="sec" style="margin-top:0">
+        <div class="hd">批注清单</div>
+        <div class="empty" id="noteEmpty">还没有批注。<br>在右侧预览里点任意一行文字或区块，即可写下「这里要改成什么」。<br>写完点「复制批注」，直接粘贴给我。</div>
+        <div id="noteList"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="primary" id="btnCopyNotes" style="flex:1">复制批注</button>
+        <button id="btnClearNotes">全部清空</button>
+      </div>
+    </div>
+
+    <div class="panel-body hide" id="tabHelp">
+      <div class="sec" style="margin-top:0">
+        <div class="hd">怎么用</div>
+        <div class="empty" style="color:#3A3F45;font-size:12.5px;line-height:2">
+          1. 左栏选模板 → 下方改文字，右侧实时预览。<br>
+          2. 每张模板下面有 <b>内容版本</b> 切换条（如「联合国大会 / 肯尼亚首会」），点一下就换整套内容，版式和你的样式设置不动；每个版本各自记住自己的改动。<br>
+          3. <b>跟随定位</b>：点左边任一输入框，右边自动滚到对应位置并加金框。<br>
+          4. <b>字体样式</b>：任意一栏都能当富文本用——<b>选中几个字</b>，旁边浮出 <b>B</b>（加粗）和 <b>I</b>（斜体强调）两个小按钮，再点一次取消。整栏外面不用写任何代码。<br>
+          5. <b>一行一条</b>：要点、正文分行这类字段，每一行一个框；回车即新增下一条，右侧 × 删掉这条。<br>
+          6. <b>放大编辑</b>：长句点栏名右侧「放大 ⤢」，居中大窗口全宽编辑，右侧海报同步更新。<br>
+          7. 内容自动保存在本机浏览器，关掉再开还在。<br>
+          8. <b>批注</b>（需先勾选顶栏「高级模式」）：点预览里的文字或区块 → 写「改成什么」→ 复制发我。<br>
+          9. 导出 PNG 支持 1x / 2x / 3x，与预览逐像素一致；「保存工程」导出 .json 可备份、可转发。<br>
+          10. 默认锁定版式，勾选「高级模式」才能改配色、字号与背景图；<b>字号</b>可按页首 / 章节 / 正文 / 页脚分别调；<b>背景图</b>可选整页 / 仅页首 / 仅页脚。
+        </div>
+      </div>
+      <div class="sec">
+        <div class="hd">注意</div>
+        <div class="empty" style="color:#6E6A60;font-size:12px;line-height:1.9">
+          · <b style="color:#B4553A">内容只存在本机浏览器里，清缓存或换电脑会丢。改完务必用「保存工程」导出 .json 备份。</b><br>
+          · 导出请用 Chrome / Edge，其它浏览器可能失败。<br>
+          · 字体用系统已装的 Noto Serif SC，换电脑若无此字体会退回宋体。<br>
+          · 本文件可任意移动、改名、发给同事，不依赖任何外部文件。
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="stage-tools">
+      <button id="zoomFit" class="ghost">适配</button>
+      <button id="zoom50" class="ghost">50%</button>
+      <button id="zoom100" class="ghost">100%</button>
+      <span class="sp"></span>
+      <span class="info" id="sizeInfo">—</span>
+    </div>
+    <div class="paper-outer"><div class="paper-wrap" id="paperWrap"><div id="paper"></div></div></div>
+  </main>
+</div>
+
+<div id="notePop">
+  <div class="np-h" id="npLabel">—</div>
+  <textarea id="npText" placeholder="例如：这里的日期改成 11 月 5 日 / 这段英文删掉 / 标题字号再大一点"></textarea>
+  <div class="np-b">
+    <button id="npDel" class="ghost">删除</button>
+    <button id="npCancel" class="ghost">取消</button>
+    <button id="npSave" class="primary">保存批注</button>
+  </div>
+</div>
+
+<div id="rteBar">
+  <button data-cmd="b" title="加粗"><b>B</b></button>
+  <button data-cmd="i" title="斜体（英文小标签）"><i>I</i></button>
+</div>
+
+<!-- 通用弹窗：确认 / 提示 -->
+<div class="mask hide" id="dlgMask">
+  <div class="dlg" id="dlgCard" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="ic" id="dlgIc">!</div>
+    <div class="tt" id="dlgTitle">提示</div>
+    <div class="mm" id="dlgMsg"></div>
+    <div class="bb" id="dlgBB"></div>
+  </div>
+</div>
+
+<!-- 长文本放大编辑 -->
+<div class="mask hide" id="bigMask">
+  <div class="bigcard" role="dialog" aria-modal="true">
+    <div class="bg-h">
+      <div class="tt" id="bigTitle">放大编辑</div>
+      <div class="sub" id="bigSub"></div>
+      <div class="sp"></div>
+      <div class="cnt" id="bigCnt">0 字</div>
+    </div>
+    <div class="rte big" contenteditable="true" spellcheck="false" id="bigInput"></div>
+    <div class="bg-b">
+      <div class="tip">选中文字，旁边会浮出 <b>B</b>（加粗）/ <b>I</b>（斜体小标签）；回车换行；Esc 或「完成」回到左栏。</div>
+      <button class="ghost" id="bigCancel">取消</button>
+      <button class="primary" id="bigOk">完成</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".json" style="display:none">
+<input type="file" id="bgFile" accept="image/*" style="display:none">
+
+<script>
+/* ==================================================================
+   0. 官方 logo（base64，反白透明底，来自所内标准文件）
+   ================================================================== */
+/* 官方图文一体标志 —— 所内标准文件《申同律师事务所LOGO-cs.svg》，文字已转曲线。
+   两版：LOGO_W 反白（深底用）/ LOGO_C 原色（浅底用）；运行时按页首主色明度自动切换。
+   一并比例 957.24 : 320.33 ≈ 2.988，高度由 --logo-h 控制，宽度自动。 */
+var LOGO_W = "data:image/svg+xml;base64,PHN2ZyBpZD0i5Zu+5bGCXzEiIGRhdGEtbmFtZT0i5Zu+5bGCIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDk1Ny4yNCAzMjAuMzMiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojRkZGRkZGO30uY2xzLTJ7ZmlsbDojRkZGRkZGO308L3N0eWxlPjwvZGVmcz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMjAuNjgsMi4zOFYxMjUuNzNhMjguMTksMjguMTksMCwwLDAsMjguMTksMjguMTloNzcuNjFhMi4zOSwyLjM5LDAsMCwwLDEuOTQtMy43N0wxMjUsMUEyLjM4LDIuMzgsMCwwLDAsMTIwLjY4LDIuMzhaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTA4LjE4LDIuMzhWMTI1LjczQTI4LjE5LDI4LjE5LDAsMCwxLDgwLDE1My45MkgyLjM4YTIuMzgsMi4zOCwwLDAsMS0xLjkzLTMuNzdMMTAzLjg3LDFBMi4zOCwyLjM4LDAsMCwxLDEwOC4xOCwyLjM4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTEwOC4xOCwzMThWMTk0LjZBMjguMTgsMjguMTgsMCwwLDAsODAsMTY2LjQySDIuMzhhMi4zNywyLjM3LDAsMCwwLTEuOTMsMy43NkwxMDMuODcsMzE5LjMzQTIuMzgsMi4zOCwwLDAsMCwxMDguMTgsMzE4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTEyMC42OCwzMThWMTk0LjZhMjguMTgsMjguMTgsMCwwLDEsMjguMTktMjguMThoNzcuNjFhMi4zOCwyLjM4LDAsMCwxLDEuOTQsMy43NkwxMjUsMzE5LjMzQTIuMzgsMi4zOCwwLDAsMSwxMjAuNjgsMzE4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI4MC41OCwyMTMuMTZsNy4xNC00LjE3YzEuNTIsMy45Myw0LjQ4LDYuNDcsOS43NSw2LjQ3LDUsMCw2Ljc4LTIuMTIsNi43OC00LjQ4LDAtMy4xNC0yLjg1LTQuMzUtOS4xNC02LjE3LTYuNDgtMS44OC0xMi43Ny00LjYtMTIuNzctMTIuNjVzNi42Ni0xMi41OSwxMy45Mi0xMi41OWExNi4xMSwxNi4xMSwwLDAsMSwxNS4xMyw5LjVsLTcsNC4wNmMtMS41MS0zLjIxLTMuODEtNS40NS04LjExLTUuNDUtMy41MSwwLTUuNTcsMS44Mi01LjU3LDQuMjQsMCwyLjYsMS42Myw0LDguMDUsNS45Myw2LjcyLDIuMTIsMTMuODYsNC4zNiwxMy44NiwxMywwLDcuOTMtNi4zNiwxMi43Ny0xNS4zNywxMi43N0MyODguNTcsMjIzLjYzLDI4Mi44OCwyMTkuNDYsMjgwLjU4LDIxMy4xNloiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0zNTQuNzksMTgwLjQydjQyLjM3aC04LjNWMjA1LjIzSDMzMC43NnYxNy41NmgtOC4zNVYxODAuNDJoOC4zNXYxNi44M2gxNS43M1YxODAuNDJaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMzkzLjUyLDIxNC44djhIMzY3LjMxVjE4MC40MmgyNS45MXY4SDM3NS42N3Y5aDE2djcuODdoLTE2djkuNVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik00MzYuOTIsMTgwLjQydjQyLjM3aC02LjM2TDQxMi40LDE5Ni44OHYyNS45MWgtOC4zNVYxODAuNDJoNi4zNmwxOC4xNSwyNS44NFYxODAuNDJaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDc3LjQ3LDE4OC40MUg0NjZ2MzQuMzhoLTguMzVWMTg4LjQxSDQ0Ni4zdi04aDMxLjE3WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTQ4Mi40MywyMDEuNmEyMiwyMiwwLDEsMSwyMiwyMkEyMS43OSwyMS43OSwwLDAsMSw0ODIuNDMsMjAxLjZabTM1LjY1LDBjMC04LjE3LTYtMTMuOTItMTMuNjgtMTMuOTJzLTEzLjY4LDUuNzUtMTMuNjgsMTMuOTJhMTMuNjgsMTMuNjgsMCwxLDAsMjcuMzYsMFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik01NjkuODMsMTgwLjQydjQyLjM3aC02LjM2bC0xOC4xNS0yNS45MXYyNS45MUg1MzdWMTgwLjQyaDYuMzZsMTguMTYsMjUuODRWMTgwLjQyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTYyMy45NCwyMDMuM2MwLDEyLjIyLTguNjYsMjAuMzMtMjAuODIsMjAuMzMtMTMuMjYsMC0yMi43LTkuODYtMjIuNy0yMmEyMS44NiwyMS44NiwwLDAsMSwyMi4yMS0yMi4wOSwyMS41MSwyMS41MSwwLDAsMSwxOC40Niw5Ljg3TDYxNCwxOTMuNTVjLTEuOTQtMy4zOS02LjIzLTUuODctMTEuMzgtNS44Ny04LjA1LDAtMTMuODYsNS45My0xMy44NiwxNCwwLDcuODcsNS42MywxMy44LDE0LjQ3LDEzLjgsNi42NSwwLDEwLjg5LTMuMiwxMi4zNC04LjA1SDYwMi42OVYyMDBoMjEuMjVaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNjc4LjgzLDIxNC44djhINjU0LjMyVjE4MC40Mmg4LjM1VjIxNC44WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTcxNC4xMiwyMTUuMTZINjk3LjIzbC0yLjU0LDcuNjNoLTlsMTQuODMtNDIuMzdoMTAuMzVsMTQuODksNDIuMzdoLTkuMDhabS0yLjYxLTcuODFMNzA1LjcsMTkwbC01LjgxLDE3LjMxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTcyOS4wNywxODAuNDJoOC43N0w3NDYsMjExLjgzbDguODQtMzEuNDFoNy4xNGw4LjksMzEuNDEsOC4xMS0zMS40MWg4Ljc3bC0xMS44Niw0Mi4zN2gtOS41bC04LTI4LTcuOTMsMjhoLTkuNVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik04MjUuMzYsMTg4LjQxdjEwaDE2LjQ2djhIODI1LjM2djE2LjM1SDgxN1YxODAuNDJoMjUuM3Y4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTg2MS40MywxODAuNDJ2NDIuMzdoLTguMzVWMTgwLjQyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTg4OC42NywyMDguMDhoLTYuMzZ2MTQuNzFIODc0VjE4MC40MmgxNi45NWExNC4wNiwxNC4wNiwwLDAsMSwxNC4xLDE0LDEzLjgxLDEzLjgxLDAsMCwxLTguMTcsMTIuMzVsOS4zOCwxNmgtOVptLTYuMzYtNy4zM2g4LjZhNi4yOCw2LjI4LDAsMCwwLDAtMTIuNTJoLTguNloiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik05NTcuMjQsMjIyLjc5SDk0OVYxOTUuMzFMOTM3LDIxNWgtMWwtMTEuOTItMTkuNjF2MjcuNDJoLTguMzZWMTgwLjQyaDguNmwxMi4xNiwyMCwxMi4xMS0yMGg4LjU5WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTU3NS42MSw3OC4yNWg5LjkydjU3LjM2aC05LjkyWm03LjgzLDc3LjQyQTcwLDcwLDAsMCwwLDU4OSwxMzguOGE5Ni43OCw5Ni43OCwwLDAsMCwxLjgyLTE5LjA3di01MWgxMS4xMXY1MS4xNGExMzguNTYsMTM4LjU2LDAsMCwxLTEuMjgsMTkuMzUsNjQuNTQsNjQuNTQsMCwwLDEtNC40NiwxNi40OVpNNjU1LjksNzAuNzlWODEuMTFINjM2LjMzdjguNmgxNy43NVYxMzdhNTEuNTcsNTEuNTcsMCwwLDEtLjQxLDcuMDgsMTUuNTUsMTUuNTUsMCwwLDEtMS43Nyw1LjQ0SDY0MWExNi4wOSwxNi4wOSwwLDAsMCwyLjI0LTUuNTQsMzYuMzcsMzYuMzcsMCwwLDAsLjU5LTd2LTM2LjdoLTh2NTUuMzRINjI1LjVWMTAwLjMzaC04djQ5LjQySDYwNy4ydi02MGgxNy41N3YtOC42SDYwNS45MlY3MC43OVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik03MTAuMjYsMTIzLjQ2di00LjExSDY3OS45NHYtOC43aDMwLjMydi0zLjQ0SDY4Mi45NFY4NS40MWgyNy4zMlY4MS44OEg2NzMuNTdWNzIuMzJoMzYuNjlWNjguNjloMTEuNDd2My42M0g3NTYuNXY5LjU2SDcyMS43M3YzLjUzaDI3Vjk5LjI0YTgsOCwwLDAsMS04LDhINzIxLjczdjMuNDRoMjguNzZ2MTEuNjZoNnYxMC40MmgtNnYuODNhMTAuOTIsMTAuOTIsMCwwLDEtMTAuOTIsMTAuOTNINzIwLjcyYTQ2LjI2LDQ2LjI2LDAsMCwxLTEuMjMsNi4xNiwzMi40OCwzMi40OCwwLDAsMS0xLjc3LDVINzAyLjg4YTQ1LjgxLDQ1LjgxLDAsMCwwLDMuMTQtNS4yNSwzOC42OSwzOC42OSwwLDAsMCwyLjQxLTUuOTNINjc5Ljk0di04LjYxaDMwLjEzYy4wNi0uNjMuMTEtMS4yOC4xNC0xLjk1czAtMS4zNiwwLTIuMDZ2LS4yOUg2NzMuNTd2LTguMTJaTTY5NC4wNSw5OS4yN2gxNi4yMXYtNkg2OTQuMDVabTQ1LjE1LDMzdi0uNjZINzIxLjczdi4yOWMwLC43LDAsMS4zOS0uMDUsMi4wNnMwLDEuMzIsMCwxLjk1aDEzLjkzQTMuNjQsMy42NCwwLDAsMCw3MzkuMiwxMzIuMjRabS0xNy40Ny0zOXY2SDczNWEyLjU1LDIuNTUsMCwwLDAsMi41NS0yLjU1VjkzLjI1Wm0wLDI2LjF2NC4xMUg3MzkuMnYtNC4xMVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik04MzIuNDMsMTEzLjljLTIuODYtMS4yMS01Ljc1LTIuNDktOC43LTMuODJzLTYtMi44MS05LjA1LTQuNGExMTMuNDQsMTEzLjQ0LDAsMCwxLTE4LjU4LDguMjJINzcyLjQzcTMuMjktMS4zNCw3LjItMy4yYzIuNi0xLjI0LDUuMjQtMi41NCw3LjkyLTMuODdzNS4yOC0yLjY5LDcuODMtNC4wNyw0Ljg4LTIuNjYsNy0zLjg3bC00LjYtMi43MnEtMi4zMi0xLjQtNC42OS0yLjkyYTExLjg3LDExLjg3LDAsMCwxLS45MS44NiwxMC4zNiwxMC4zNiwwLDAsMC0uOTEuODZINzc0cTcuNjUtNi44NywxMy45My0xMy43MWExNDcuNiwxNDcuNiwwLDAsMCwxMC40Ny0xMi41N2gxNi40OGMtMS4yMiwxLjY1LTIuNDksMy4yOC0zLjgzLDQuODdoNDIuMzRBOTcuNDcsOTcuNDcsMCwwLDEsODQxLjE3LDg3YTEzMC42MSwxMzAuNjEsMCwwLDEtMTQuNjYsMTEuNjJxMy4wOSwxLjcxLDYuOTIsMy43MnQ3Ljg3LDRxNC4wNSwyLDguMiw0YzIuNzYsMS4zLDUuMzgsMi41LDcuODcsMy41OFptLTU1LjA4LDQxLjc3YzIuMjQtMS41OSw0LjQyLTMuMyw2LjUxLTUuMTFhNzEuMjMsNzEuMjMsMCwwLDAsNi01LjgzLDUwLjc0LDUwLjc0LDAsMCwwLDUuMS02LjY1LDQ2LjA2LDQ2LjA2LDAsMCwwLDMuOTItNy41NUg3NzYuNzFWMTE5LjQ0aDI0Ljk1YTQ0LjIzLDQ0LjIzLDAsMCwwLC4yNy01aDEyLjkzYTQyLDQyLDAsMCwxLS4yOCw1aDM2LjE1djIwYzAsMS4zNC0uMDgsMi43Ni0uMjMsNC4yNmEzNS4yNiwzNS4yNiwwLDAsMS0uNzMsNC4zOSwzMS43NSwzMS43NSwwLDAsMS0xLjIzLDQuMTEsMTQuNTcsMTQuNTcsMCwwLDEtMS44MiwzLjQ5SDgzMS4zNGEyMy43NiwyMy43NiwwLDAsMCw1LTcuNDUsMjYuMzgsMjYuMzgsMCwwLDAsMi4wNS05LjU2di04LjEzSDgxMi41OGE1MC41Miw1MC41MiwwLDAsMS0zLjI4LDguMTMsNTYsNTYsMCwwLDEtNC4xNCw2Ljg4LDQzLDQzLDAsMCwxLTQuNzMsNS42NCw2MC4zMSw2MC4zMSwwLDAsMS01LDQuNDlabTI1LjU4LTcyLjU1LTQuNDYsNC43OGg1LjkyYzEuMTUuNzYsMi43LDEuNjksNC42NCwyLjc3czMuNzksMi4wNyw1LjU1LDNxMy44Mi0yLjQ5LDcuMzMtNS4yMXQ2LjQyLTUuMzFaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNODczLjU4LDE1NS42N2E1OS40MSw1OS40MSwwLDAsMCwzLjQxLTEyLjksODguMTUsODguMTUsMCwwLDAsLjg3LTEyLjI0VjcyLjIybDM1LjQxLTIuNTh2MTFsLTIzLjk0LDEuNzN2OS41NWgyMi45NHYyMi42OGExMy42NSwxMy42NSwwLDAsMS0xMy42NSwxMy42NWgtOS4yOXYyLjI5YTEwMi43OCwxMDIuNzgsMCwwLDEtLjc4LDEzLDU5LjU4LDU5LjU4LDAsMCwxLTIuODYsMTIuMTRabTE1Ljc1LTUzLjI0djE1LjI5aDYuNDdhNS43Myw1LjczLDAsMCwwLDUuNzMtNS43M3YtOS41NlptMjIuNzYsNTMuMjRhNTEsNTEsMCwwLDAsMi02Ljc4cS44Ny0zLjczLDEuNDItNy42Yy4zNi0yLjU5LjYyLTUuMS43Ny03LjU2cy4yMy00LjY2LjIzLTYuNjRWNzJsMzguNjktMi4zOXYxMWwtMjcsMS43M1Y5NC4zaDI5djEwLjloLTcuOTJ2NTAuNDdIOTM4VjEwNS4ySDkyOC4ydjIxLjg5cTAsMy40NS0uMjMsNy4yN3QtLjY4LDcuNjRjLS4zMSwyLjU1LS42OCw1LTEuMTQsNy4zNmE1Mi4xNyw1Mi4xNywwLDAsMS0xLjU5LDYuMzFaIi8+PHJlY3QgY2xhc3M9ImNscy0yIiB4PSIzOTUuMTciIHk9IjkxLjM0IiB3aWR0aD0iMzkuMTUiIGhlaWdodD0iOS43NSIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTM5Ni4wOCwxMDkuODNWMTI0LjRhMTguMiwxOC4yLDAsMCwwLDE4LjIxLDE4LjJoLjkxYTE4LjIsMTguMiwwLDAsMCwxOC4yMS0xOC4yVjEwOS44M1ptMjcsMTQuNjlhOC4zMyw4LjMzLDAsMSwxLTE2LjY2LDB2LTUuMTNoMTYuNjZaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDM0LjU5LDE1NS42N2EyOSwyOSwwLDAsMCw0LjY5LTEwLjEzLDUxLjYxLDUxLjYxLDAsMCwwLDEuNTktMTMuMTlWODEuNEgzODguNzF2NzQuMjdIMzc3LjE1VjcwLjg4aDc1LjE5djYxLjQ3YTc1LjQ1LDc1LjQ1LDAsMCwxLTEuMDksMTMuNTIsMzEsMzEsMCwwLDEtMy4yOCw5LjhaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMzIzLjU1LDc3Ljg3VjY3LjY2SDMxMC43MlY3Ny44N0gyODAuNThWMTIyLjdhMTguMjEsMTguMjEsMCwwLDAsMTguMjEsMTguMjFoMTEuOTN2MTQuNjVoMTIuODNWMTQwLjkxaDEyYTE4LjIyLDE4LjIyLDAsMCwwLDE4LjIxLTE4LjIxVjc3Ljg3Wm0tMTIuODMsNTEuOTVoLTguMzhhOS4xLDkuMSwwLDAsMS05LjEtOS4xMVYxMTMuNWgxNy40OFptMC0yNy4xMUgyOTMuMjRWODkuMDVoMTcuNDhabTMwLjQsMThhOS4xMSw5LjExLDAsMCwxLTkuMSw5LjExaC04LjQ3VjExMy41aDE0LjVWMTAyLjcxaC0xNC41Vjg5LjA1aDE3LjU3WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTQ3Mi43Niw5My4zMnE0LjI5LTYuNzksNy42Ni0xMy4wN3Q1Ljc1LTExLjczaDEyLjEyYTE0OS4xMSwxNDkuMTEsMCwwLDEtMTMuMTMsMjQuOFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik01NDEuMjQsMTE0LjQ4YTEwLjk0LDEwLjk0LDAsMCwwLDEwLjk0LTEwLjk0Vjk4LjJoNC4xVjg4LjkyaC00LjF2LTE2SDUzMC4zOVY2OC42Mkg1MTkuMTd2NC4zMUg1MDF2OS4yOGgxOC4xNHY2LjcxSDQ5OC43NVY5OC4yaDIwLjQydjYuOWgtMTh2OS4zOGgxOHY1LjkzSDUwMHY5LjQ4aDE5LjE0djUuNzRINDk3Ljg0djkuNDhoMjEuMzN2MTAuNjNoMTEuMjJWMTQ1LjExaDI1LjM0di05LjQ4SDUzMC4zOXYtNS43NGgyMy40M3YtOS40OEg1MzAuMzl2LTUuOTNaTTUzMC4zOSw4Mi4yMUg1NDEuNnY2LjcxSDUzMC4zOVptMCwxNkg1NDEuNnYzLjI1QTMuNjUsMy42NSwwLDAsMSw1MzgsMTA1LjFoLTcuNTZaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDk2LjI4LDkzLjIzSDQ4NC43MnMtLjM3LDIuODQtNSwxMi45NGExMzAuNDEsMTMwLjQxLDAsMCwxLTcuOCwxNGg4LjkzdjM1LjYxaDExLjU4VjEwNC43OUM0OTUuOTQsOTYuNzksNDk2LjI4LDkzLjIzLDQ5Ni4yOCw5My4yM1oiLz48L3N2Zz4=";
+var LOGO_C = "data:image/svg+xml;base64,PHN2ZyBpZD0i5Zu+5bGCXzEiIGRhdGEtbmFtZT0i5Zu+5bGCIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDk1Ny4yNCAzMjAuMzMiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojMjRhYWRhO30uY2xzLTJ7ZmlsbDojMDAyZjcwO308L3N0eWxlPjwvZGVmcz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMjAuNjgsMi4zOFYxMjUuNzNhMjguMTksMjguMTksMCwwLDAsMjguMTksMjguMTloNzcuNjFhMi4zOSwyLjM5LDAsMCwwLDEuOTQtMy43N0wxMjUsMUEyLjM4LDIuMzgsMCwwLDAsMTIwLjY4LDIuMzhaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTA4LjE4LDIuMzhWMTI1LjczQTI4LjE5LDI4LjE5LDAsMCwxLDgwLDE1My45MkgyLjM4YTIuMzgsMi4zOCwwLDAsMS0xLjkzLTMuNzdMMTAzLjg3LDFBMi4zOCwyLjM4LDAsMCwxLDEwOC4xOCwyLjM4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTEwOC4xOCwzMThWMTk0LjZBMjguMTgsMjguMTgsMCwwLDAsODAsMTY2LjQySDIuMzhhMi4zNywyLjM3LDAsMCwwLTEuOTMsMy43NkwxMDMuODcsMzE5LjMzQTIuMzgsMi4zOCwwLDAsMCwxMDguMTgsMzE4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTEyMC42OCwzMThWMTk0LjZhMjguMTgsMjguMTgsMCwwLDEsMjguMTktMjguMThoNzcuNjFhMi4zOCwyLjM4LDAsMCwxLDEuOTQsMy43NkwxMjUsMzE5LjMzQTIuMzgsMi4zOCwwLDAsMSwxMjAuNjgsMzE4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI4MC41OCwyMTMuMTZsNy4xNC00LjE3YzEuNTIsMy45Myw0LjQ4LDYuNDcsOS43NSw2LjQ3LDUsMCw2Ljc4LTIuMTIsNi43OC00LjQ4LDAtMy4xNC0yLjg1LTQuMzUtOS4xNC02LjE3LTYuNDgtMS44OC0xMi43Ny00LjYtMTIuNzctMTIuNjVzNi42Ni0xMi41OSwxMy45Mi0xMi41OWExNi4xMSwxNi4xMSwwLDAsMSwxNS4xMyw5LjVsLTcsNC4wNmMtMS41MS0zLjIxLTMuODEtNS40NS04LjExLTUuNDUtMy41MSwwLTUuNTcsMS44Mi01LjU3LDQuMjQsMCwyLjYsMS42Myw0LDguMDUsNS45Myw2LjcyLDIuMTIsMTMuODYsNC4zNiwxMy44NiwxMywwLDcuOTMtNi4zNiwxMi43Ny0xNS4zNywxMi43N0MyODguNTcsMjIzLjYzLDI4Mi44OCwyMTkuNDYsMjgwLjU4LDIxMy4xNloiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0zNTQuNzksMTgwLjQydjQyLjM3aC04LjNWMjA1LjIzSDMzMC43NnYxNy41NmgtOC4zNVYxODAuNDJoOC4zNXYxNi44M2gxNS43M1YxODAuNDJaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMzkzLjUyLDIxNC44djhIMzY3LjMxVjE4MC40MmgyNS45MXY4SDM3NS42N3Y5aDE2djcuODdoLTE2djkuNVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik00MzYuOTIsMTgwLjQydjQyLjM3aC02LjM2TDQxMi40LDE5Ni44OHYyNS45MWgtOC4zNVYxODAuNDJoNi4zNmwxOC4xNSwyNS44NFYxODAuNDJaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDc3LjQ3LDE4OC40MUg0NjZ2MzQuMzhoLTguMzVWMTg4LjQxSDQ0Ni4zdi04aDMxLjE3WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTQ4Mi40MywyMDEuNmEyMiwyMiwwLDEsMSwyMiwyMkEyMS43OSwyMS43OSwwLDAsMSw0ODIuNDMsMjAxLjZabTM1LjY1LDBjMC04LjE3LTYtMTMuOTItMTMuNjgtMTMuOTJzLTEzLjY4LDUuNzUtMTMuNjgsMTMuOTJhMTMuNjgsMTMuNjgsMCwxLDAsMjcuMzYsMFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik01NjkuODMsMTgwLjQydjQyLjM3aC02LjM2bC0xOC4xNS0yNS45MXYyNS45MUg1MzdWMTgwLjQyaDYuMzZsMTguMTYsMjUuODRWMTgwLjQyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTYyMy45NCwyMDMuM2MwLDEyLjIyLTguNjYsMjAuMzMtMjAuODIsMjAuMzMtMTMuMjYsMC0yMi43LTkuODYtMjIuNy0yMmEyMS44NiwyMS44NiwwLDAsMSwyMi4yMS0yMi4wOSwyMS41MSwyMS41MSwwLDAsMSwxOC40Niw5Ljg3TDYxNCwxOTMuNTVjLTEuOTQtMy4zOS02LjIzLTUuODctMTEuMzgtNS44Ny04LjA1LDAtMTMuODYsNS45My0xMy44NiwxNCwwLDcuODcsNS42MywxMy44LDE0LjQ3LDEzLjgsNi42NSwwLDEwLjg5LTMuMiwxMi4zNC04LjA1SDYwMi42OVYyMDBoMjEuMjVaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNjc4LjgzLDIxNC44djhINjU0LjMyVjE4MC40Mmg4LjM1VjIxNC44WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTcxNC4xMiwyMTUuMTZINjk3LjIzbC0yLjU0LDcuNjNoLTlsMTQuODMtNDIuMzdoMTAuMzVsMTQuODksNDIuMzdoLTkuMDhabS0yLjYxLTcuODFMNzA1LjcsMTkwbC01LjgxLDE3LjMxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTcyOS4wNywxODAuNDJoOC43N0w3NDYsMjExLjgzbDguODQtMzEuNDFoNy4xNGw4LjksMzEuNDEsOC4xMS0zMS40MWg4Ljc3bC0xMS44Niw0Mi4zN2gtOS41bC04LTI4LTcuOTMsMjhoLTkuNVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik04MjUuMzYsMTg4LjQxdjEwaDE2LjQ2djhIODI1LjM2djE2LjM1SDgxN1YxODAuNDJoMjUuM3Y4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTg2MS40MywxODAuNDJ2NDIuMzdoLTguMzVWMTgwLjQyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTg4OC42NywyMDguMDhoLTYuMzZ2MTQuNzFIODc0VjE4MC40MmgxNi45NWExNC4wNiwxNC4wNiwwLDAsMSwxNC4xLDE0LDEzLjgxLDEzLjgxLDAsMCwxLTguMTcsMTIuMzVsOS4zOCwxNmgtOVptLTYuMzYtNy4zM2g4LjZhNi4yOCw2LjI4LDAsMCwwLDAtMTIuNTJoLTguNloiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik05NTcuMjQsMjIyLjc5SDk0OVYxOTUuMzFMOTM3LDIxNWgtMWwtMTEuOTItMTkuNjF2MjcuNDJoLTguMzZWMTgwLjQyaDguNmwxMi4xNiwyMCwxMi4xMS0yMGg4LjU5WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTU3NS42MSw3OC4yNWg5LjkydjU3LjM2aC05LjkyWm03LjgzLDc3LjQyQTcwLDcwLDAsMCwwLDU4OSwxMzguOGE5Ni43OCw5Ni43OCwwLDAsMCwxLjgyLTE5LjA3di01MWgxMS4xMXY1MS4xNGExMzguNTYsMTM4LjU2LDAsMCwxLTEuMjgsMTkuMzUsNjQuNTQsNjQuNTQsMCwwLDEtNC40NiwxNi40OVpNNjU1LjksNzAuNzlWODEuMTFINjM2LjMzdjguNmgxNy43NVYxMzdhNTEuNTcsNTEuNTcsMCwwLDEtLjQxLDcuMDgsMTUuNTUsMTUuNTUsMCwwLDEtMS43Nyw1LjQ0SDY0MWExNi4wOSwxNi4wOSwwLDAsMCwyLjI0LTUuNTQsMzYuMzcsMzYuMzcsMCwwLDAsLjU5LTd2LTM2LjdoLTh2NTUuMzRINjI1LjVWMTAwLjMzaC04djQ5LjQySDYwNy4ydi02MGgxNy41N3YtOC42SDYwNS45MlY3MC43OVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik03MTAuMjYsMTIzLjQ2di00LjExSDY3OS45NHYtOC43aDMwLjMydi0zLjQ0SDY4Mi45NFY4NS40MWgyNy4zMlY4MS44OEg2NzMuNTdWNzIuMzJoMzYuNjlWNjguNjloMTEuNDd2My42M0g3NTYuNXY5LjU2SDcyMS43M3YzLjUzaDI3Vjk5LjI0YTgsOCwwLDAsMS04LDhINzIxLjczdjMuNDRoMjguNzZ2MTEuNjZoNnYxMC40MmgtNnYuODNhMTAuOTIsMTAuOTIsMCwwLDEtMTAuOTIsMTAuOTNINzIwLjcyYTQ2LjI2LDQ2LjI2LDAsMCwxLTEuMjMsNi4xNiwzMi40OCwzMi40OCwwLDAsMS0xLjc3LDVINzAyLjg4YTQ1LjgxLDQ1LjgxLDAsMCwwLDMuMTQtNS4yNSwzOC42OSwzOC42OSwwLDAsMCwyLjQxLTUuOTNINjc5Ljk0di04LjYxaDMwLjEzYy4wNi0uNjMuMTEtMS4yOC4xNC0xLjk1czAtMS4zNiwwLTIuMDZ2LS4yOUg2NzMuNTd2LTguMTJaTTY5NC4wNSw5OS4yN2gxNi4yMXYtNkg2OTQuMDVabTQ1LjE1LDMzdi0uNjZINzIxLjczdi4yOWMwLC43LDAsMS4zOS0uMDUsMi4wNnMwLDEuMzIsMCwxLjk1aDEzLjkzQTMuNjQsMy42NCwwLDAsMCw3MzkuMiwxMzIuMjRabS0xNy40Ny0zOXY2SDczNWEyLjU1LDIuNTUsMCwwLDAsMi41NS0yLjU1VjkzLjI1Wm0wLDI2LjF2NC4xMUg3MzkuMnYtNC4xMVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik04MzIuNDMsMTEzLjljLTIuODYtMS4yMS01Ljc1LTIuNDktOC43LTMuODJzLTYtMi44MS05LjA1LTQuNGExMTMuNDQsMTEzLjQ0LDAsMCwxLTE4LjU4LDguMjJINzcyLjQzcTMuMjktMS4zNCw3LjItMy4yYzIuNi0xLjI0LDUuMjQtMi41NCw3LjkyLTMuODdzNS4yOC0yLjY5LDcuODMtNC4wNyw0Ljg4LTIuNjYsNy0zLjg3bC00LjYtMi43MnEtMi4zMi0xLjQtNC42OS0yLjkyYTExLjg3LDExLjg3LDAsMCwxLS45MS44NiwxMC4zNiwxMC4zNiwwLDAsMC0uOTEuODZINzc0cTcuNjUtNi44NywxMy45My0xMy43MWExNDcuNiwxNDcuNiwwLDAsMCwxMC40Ny0xMi41N2gxNi40OGMtMS4yMiwxLjY1LTIuNDksMy4yOC0zLjgzLDQuODdoNDIuMzRBOTcuNDcsOTcuNDcsMCwwLDEsODQxLjE3LDg3YTEzMC42MSwxMzAuNjEsMCwwLDEtMTQuNjYsMTEuNjJxMy4wOSwxLjcxLDYuOTIsMy43MnQ3Ljg3LDRxNC4wNSwyLDguMiw0YzIuNzYsMS4zLDUuMzgsMi41LDcuODcsMy41OFptLTU1LjA4LDQxLjc3YzIuMjQtMS41OSw0LjQyLTMuMyw2LjUxLTUuMTFhNzEuMjMsNzEuMjMsMCwwLDAsNi01LjgzLDUwLjc0LDUwLjc0LDAsMCwwLDUuMS02LjY1LDQ2LjA2LDQ2LjA2LDAsMCwwLDMuOTItNy41NUg3NzYuNzFWMTE5LjQ0aDI0Ljk1YTQ0LjIzLDQ0LjIzLDAsMCwwLC4yNy01aDEyLjkzYTQyLDQyLDAsMCwxLS4yOCw1aDM2LjE1djIwYzAsMS4zNC0uMDgsMi43Ni0uMjMsNC4yNmEzNS4yNiwzNS4yNiwwLDAsMS0uNzMsNC4zOSwzMS43NSwzMS43NSwwLDAsMS0xLjIzLDQuMTEsMTQuNTcsMTQuNTcsMCwwLDEtMS44MiwzLjQ5SDgzMS4zNGEyMy43NiwyMy43NiwwLDAsMCw1LTcuNDUsMjYuMzgsMjYuMzgsMCwwLDAsMi4wNS05LjU2di04LjEzSDgxMi41OGE1MC41Miw1MC41MiwwLDAsMS0zLjI4LDguMTMsNTYsNTYsMCwwLDEtNC4xNCw2Ljg4LDQzLDQzLDAsMCwxLTQuNzMsNS42NCw2MC4zMSw2MC4zMSwwLDAsMS01LDQuNDlabTI1LjU4LTcyLjU1LTQuNDYsNC43OGg1LjkyYzEuMTUuNzYsMi43LDEuNjksNC42NCwyLjc3czMuNzksMi4wNyw1LjU1LDNxMy44Mi0yLjQ5LDcuMzMtNS4yMXQ2LjQyLTUuMzFaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNODczLjU4LDE1NS42N2E1OS40MSw1OS40MSwwLDAsMCwzLjQxLTEyLjksODguMTUsODguMTUsMCwwLDAsLjg3LTEyLjI0VjcyLjIybDM1LjQxLTIuNTh2MTFsLTIzLjk0LDEuNzN2OS41NWgyMi45NHYyMi42OGExMy42NSwxMy42NSwwLDAsMS0xMy42NSwxMy42NWgtOS4yOXYyLjI5YTEwMi43OCwxMDIuNzgsMCwwLDEtLjc4LDEzLDU5LjU4LDU5LjU4LDAsMCwxLTIuODYsMTIuMTRabTE1Ljc1LTUzLjI0djE1LjI5aDYuNDdhNS43Myw1LjczLDAsMCwwLDUuNzMtNS43M3YtOS41NlptMjIuNzYsNTMuMjRhNTEsNTEsMCwwLDAsMi02Ljc4cS44Ny0zLjczLDEuNDItNy42Yy4zNi0yLjU5LjYyLTUuMS43Ny03LjU2cy4yMy00LjY2LjIzLTYuNjRWNzJsMzguNjktMi4zOXYxMWwtMjcsMS43M1Y5NC4zaDI5djEwLjloLTcuOTJ2NTAuNDdIOTM4VjEwNS4ySDkyOC4ydjIxLjg5cTAsMy40NS0uMjMsNy4yN3QtLjY4LDcuNjRjLS4zMSwyLjU1LS42OCw1LTEuMTQsNy4zNmE1Mi4xNyw1Mi4xNywwLDAsMS0xLjU5LDYuMzFaIi8+PHJlY3QgY2xhc3M9ImNscy0yIiB4PSIzOTUuMTciIHk9IjkxLjM0IiB3aWR0aD0iMzkuMTUiIGhlaWdodD0iOS43NSIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTM5Ni4wOCwxMDkuODNWMTI0LjRhMTguMiwxOC4yLDAsMCwwLDE4LjIxLDE4LjJoLjkxYTE4LjIsMTguMiwwLDAsMCwxOC4yMS0xOC4yVjEwOS44M1ptMjcsMTQuNjlhOC4zMyw4LjMzLDAsMSwxLTE2LjY2LDB2LTUuMTNoMTYuNjZaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDM0LjU5LDE1NS42N2EyOSwyOSwwLDAsMCw0LjY5LTEwLjEzLDUxLjYxLDUxLjYxLDAsMCwwLDEuNTktMTMuMTlWODEuNEgzODguNzF2NzQuMjdIMzc3LjE1VjcwLjg4aDc1LjE5djYxLjQ3YTc1LjQ1LDc1LjQ1LDAsMCwxLTEuMDksMTMuNTIsMzEsMzEsMCwwLDEtMy4yOCw5LjhaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMzIzLjU1LDc3Ljg3VjY3LjY2SDMxMC43MlY3Ny44N0gyODAuNThWMTIyLjdhMTguMjEsMTguMjEsMCwwLDAsMTguMjEsMTguMjFoMTEuOTN2MTQuNjVoMTIuODNWMTQwLjkxaDEyYTE4LjIyLDE4LjIyLDAsMCwwLDE4LjIxLTE4LjIxVjc3Ljg3Wm0tMTIuODMsNTEuOTVoLTguMzhhOS4xLDkuMSwwLDAsMS05LjEtOS4xMVYxMTMuNWgxNy40OFptMC0yNy4xMUgyOTMuMjRWODkuMDVoMTcuNDhabTMwLjQsMThhOS4xMSw5LjExLDAsMCwxLTkuMSw5LjExaC04LjQ3VjExMy41aDE0LjVWMTAyLjcxaC0xNC41Vjg5LjA1aDE3LjU3WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTQ3Mi43Niw5My4zMnE0LjI5LTYuNzksNy42Ni0xMy4wN3Q1Ljc1LTExLjczaDEyLjEyYTE0OS4xMSwxNDkuMTEsMCwwLDEtMTMuMTMsMjQuOFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik01NDEuMjQsMTE0LjQ4YTEwLjk0LDEwLjk0LDAsMCwwLDEwLjk0LTEwLjk0Vjk4LjJoNC4xVjg4LjkyaC00LjF2LTE2SDUzMC4zOVY2OC42Mkg1MTkuMTd2NC4zMUg1MDF2OS4yOGgxOC4xNHY2LjcxSDQ5OC43NVY5OC4yaDIwLjQydjYuOWgtMTh2OS4zOGgxOHY1LjkzSDUwMHY5LjQ4aDE5LjE0djUuNzRINDk3Ljg0djkuNDhoMjEuMzN2MTAuNjNoMTEuMjJWMTQ1LjExaDI1LjM0di05LjQ4SDUzMC4zOXYtNS43NGgyMy40M3YtOS40OEg1MzAuMzl2LTUuOTNaTTUzMC4zOSw4Mi4yMUg1NDEuNnY2LjcxSDUzMC4zOVptMCwxNkg1NDEuNnYzLjI1QTMuNjUsMy42NSwwLDAsMSw1MzgsMTA1LjFoLTcuNTZaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDk2LjI4LDkzLjIzSDQ4NC43MnMtLjM3LDIuODQtNSwxMi45NGExMzAuNDEsMTMwLjQxLDAsMCwxLTcuOCwxNGg4LjkzdjM1LjYxaDExLjU4VjEwNC43OUM0OTUuOTQsOTYuNzksNDk2LjI4LDkzLjIzLDQ5Ni4yOCw5My4yM1oiLz48L3N2Zz4=";
+
+/* ==================================================================
+   1. 标签字典
+   ================================================================== */
+var LB = {
+  dateM:'日期（大）', dateY:'年份', title:'主标题', titleEm:'强调词（斜体，如 FAN）', titleSuf:'标题后缀', sub:'副标题',
+  cn:'标题', en:'英文', cnLines:'中文正文（一行一段）', enLines:'英文正文（一行一段）',
+  cols:'信息列', lab:'标签', lab2:'标签英文', val:'内容', valEn:'内容英文',
+  no:'编号', items:'条目', name:'机构名', bullets:'要点（一行一条）',
+  head:'表头', rows:'表格行', c1:'序号', c2:'事项', c3:'时间',
+  lead:'主句', leaden:'主句英文', t:'标题', e:'英文', p:'正文',
+  k:'条目', v:'内容',
+  h:'小标题', n:'序号', d:'时限或备注', f:'说明',
+  l1:'页脚左·主行', l2:'页脚左·次行', r1:'页脚右·主行', r2:'页脚右·次行',
+  blocks:'内容块', type:'类型'
+};
+var TYPE_NAME = {text:'图文段',grid:'信息条',session:'期次块',section:'章节标题',rows:'信息表',
+  firms:'机构',numbered:'编号条目',table:'表格',lead:'主句',items:'条目组',flag:'重点行',
+  acts:'行动项',closing:'结尾'};
+
+/* ==================================================================
+   2. 四个模板
+   ================================================================== */
+var TPL = {};
+
+/* ==================================================================
+   模板 = name + desc + 若干「内容变体」。
+   每个变体自带一份完整 data；首个变体为默认值。
+   兼容：TPL[k].data 会在下面自动指向首个变体，旧代码路径不受影响。
+   ================================================================== */
+/* ---- 1. 涉外FAN分享会 ---- */
+TPL.fan = {
+  name:'涉外FAN分享会', desc:'系列活动预告',
+  vars:[
+    {id:'s1', label:'第1期 · 张浩然', data:{
+    hero:{dateM:'10.29', dateY:'2026', title:'涉外<i>FAN</i>分享会',
+          sub:'CROSS-BORDER SHARING SESSION'},
+    blocks:[
+      {type:'text', cn:'为什么有这个小舞台', sub:'Why This',
+        cnLines:['工作间隙，留一小时聊聊','分享，是最好的复习','先说的人，先被记住'],
+        enLines:['In the gap of working hours, let us chat for 1 hour.',
+                 'Sharing is the best form of review.',
+                 'Whoever speaks first is remembered first.']},
+      {type:'grid', cols:[
+        {lab:'时间',lab2:'TIME',val:'周四 12:00-13:00',valEn:'Thu 12:00-13:00'},
+        {lab:'频次',lab2:'FREQ',val:'两周一期',valEn:'Once / Two Weeks'},
+        {lab:'形式',lab2:'FORMAT',val:'现场 + 少量场次直播',valEn:'Off-line + Live'},
+        {lab:'报名',lab2:'CONTACT',val:'武晟',valEn:'Stephanie Wu'}]},
+      {type:'session', cn:'第1期', sub:'First Session',
+        line1:'张浩然 · 2026年10月29日（周四）12:00-13:00 互相成就会议室',
+        line1en:'Haoran Zhang · Oct 29, 2026 (Thu) 12:00-13:00',
+        quote:'《从执业到深耕：一名涉商事律师的成长复盘》',
+        quoteen:'“From Junior to Senior: The Growth of a Cross-border Commercial Lawyer”',
+        line2:'红圈所与外所多年经历：成长路径、能力提升、客户服务、职业形象',
+        line2en:'Top-tier & foreign firm experiences: growth path, skills, services & image'},
+      {type:'closing', cn:'下一位分享人，是你吗？', en:'The next one: Are you ready?'}
+    ],
+    foot:{l1:'上海申同律师事务所 | 涉外法律事务部', l2:'Shentong Law Firm | Cross-border Legal Affairs Dept.',
+          r1:'智越山海，共赢未来', r2:'Legal insight beyond borders, Win-win together'}
+    }},
+    {id:'blank', label:'空模板（新一期）', data:{
+    hero:{dateM:'12.31', dateY:'2026', title:'涉外<i>FAN</i>分享会',
+          sub:'CROSS-BORDER SHARING SESSION'},
+    blocks:[
+      {type:'text', cn:'为什么有这个小舞台', sub:'Why This',
+        cnLines:['（写一句这一期为什么要讲）'],
+        enLines:['(One line on why this session.)']},
+      {type:'grid', cols:[
+        {lab:'时间',lab2:'TIME',val:'周四 12:00-13:00',valEn:'Thu 12:00-13:00'},
+        {lab:'频次',lab2:'FREQ',val:'两周一期',valEn:'Once / Two Weeks'},
+        {lab:'形式',lab2:'FORMAT',val:'现场 + 少量场次直播',valEn:'Off-line + Live'},
+        {lab:'报名',lab2:'CONTACT',val:'（联系人）',valEn:'Contact'}]},
+      {type:'session', cn:'第2期', sub:'Second Session',
+        line1:'（分享人）·（日期）（时间）·（地点）',
+        line1en:'(Speaker) · (Date) (Time) · (Venue)',
+        quote:'《（这一期的题目）》',
+        quoteen:'“(Session title in English)”',
+        line2:'（这一期会讲哪几个点）',
+        line2en:'(What this session covers)'},
+      {type:'closing', cn:'下一位分享人，是你吗？', en:'The next one: Are you ready?'}
+    ],
+    foot:{l1:'上海申同律师事务所 | 涉外法律事务部', l2:'Shentong Law Firm | Cross-border Legal Affairs Dept.',
+          r1:'智越山海，共赢未来', r2:'Legal insight beyond borders, Win-win together'}
+    }}
+  ]
+};
+
+/* ---- 2. 简约海报（成果发布） ---- */
+TPL.simple = {
+  name:'简约海报（成果发布）', desc:'单页要点',
+  vars:[
+    {id:'un', label:'联合国大会', data:{
+    hero:{dateM:'9.22', dateY:'2026', title:'第81届联合国大会',
+          sub:'一般性辩论 ｜ GENERAL DEBATE · 22–28 SEPTEMBER 2026'},
+    blocks:[
+      {type:'text', cn:'为什么值得看', sub:'Why This',
+        cnLines:['近130位国家元首和政府首脑，六天之内依次站上同一张讲台',
+                 '从加沙到乌克兰，从气候融资到人工智能治理——每个议题都在找一个能落地的答案',
+                 '今年的关键词只有两个：重建信任，管理变革'],
+        enLines:['Close to 130 Heads of State and Government, one podium, six days.',
+                 'From Gaza to Ukraine, from climate finance to AI governance — every file is looking for an answer that lands.',
+                 'Two words set the frame this year: restore trust, manage transformation.']},
+      {type:'grid', cols:[
+        {lab:'时间',lab2:'DATES',val:'9月22–26日、28日',valEn:'22–26 & 28 Sep 2026'},
+        {lab:'地点',lab2:'VENUE',val:'纽约·联合国大会堂',valEn:'GA Hall, UN HQ'},
+        {lab:'主持',lab2:'CHAIR',val:'大会主席 拉赫曼',valEn:'H.E. Khalilur Rahman'},
+        {lab:'时限',lab2:'LIMIT',val:'自愿遵守15分钟',valEn:'Voluntary 15 min'}]},
+      {type:'section', no:'', cn:'第81届 · 三大焦点', sub:'Three Focal Points'},
+      {type:'lead', cn:'重建信任，管理变革：一个为所有人带来实效的联合国',
+        en:'“Restoring trust, managing transformation: a United Nations that delivers for all”'},
+      {type:'items', items:[
+        {t:'一｜和平与安全：加沙、乌克兰与“强权即公理”之争',
+         e:'Peace and security: Gaza, Ukraine and the argument over “might makes right”'},
+        {t:'二｜气候与融资：承诺如何变成可核对的资金',
+         e:'Climate and finance: turning pledges into money that can be audited'},
+        {t:'三｜人工智能治理：谁来给新技术划线',
+         e:'AI governance: who draws the line, and where'}]},
+      {type:'flag', t:'议程安排｜9月26日（周六）后休会，9月28日（周一）续会并闭幕',
+        en:'The debate adjourns on 26 September and resumes, closing, on Monday 28 September.'},
+      {type:'acts', h:'关键时点　Key Dates', items:[
+        {n:'01', t:'秘书长介绍年度工作报告（A/81/1）', d:'— 22 Sep'},
+        {n:'02', t:'一般性辩论主体发言', d:'— 22–26 Sep'},
+        {n:'03', t:'续会与闭幕', d:'— 28 Sep'}]},
+      {type:'closing', cn:'下一站，联大会堂', en:'Next stop: the General Assembly Hall'}
+    ],
+    foot:{l1:'上海申同律师事务所 | 涉外法律事务部', l2:'Shentong Law Firm | Cross-border Legal Affairs Dept.',
+          r1:'智越山海，共赢未来', r2:'Legal insight beyond borders, Win-win together'}
+    }},
+    {id:'kenya', label:'肯尼亚首会', data:{
+    hero:{dateM:'10.28', dateY:'2026', title:'涉外合作 · 肯尼亚首会',
+          sub:'SHENTONG × WAREN LAW ADVOCATES LLP ｜ FIRST MEETING'},
+    blocks:[
+      {type:'text', cn:'这一面，为什么坐下来', sub:'Why This Meeting',
+        cnLines:['一家在长三角，一家在内罗毕——这条路，客户已经在走了',
+                 '中企赴肯、肯企来华，两端都要有人接得住',
+                 '先认识，再对齐，最后落成一份可以签的协议'],
+        enLines:['One firm in the Yangtze Delta, one in Nairobi — clients already walk that road.',
+                 'Chinese businesses entering Kenya; Kenyan businesses entering China. Both ends need a hand.',
+                 'So: meet, align, and turn it into an agreement that can be signed.']},
+      {type:'grid', cols:[
+        {lab:'时间',lab2:'TIME',val:'10月28日（周三）',valEn:'Wed, 28 Oct 2026'},
+        {lab:'双方',lab2:'SIDES',val:'申同 × Waren',valEn:'Shentong × Waren (Kenya)'},
+        {lab:'议题',lab2:'TOPICS',val:'投资·地产·知产·新能源',valEn:'Investment · Real estate · IP · Renewables'},
+        {lab:'下一步',lab2:'NEXT',val:'2027年4月访华',valEn:'Visit to China, Apr 2027'}]},
+      {type:'section', no:'', cn:'首次会谈 · 三项落定', sub:'First Meeting · Three Takeaways'},
+      {type:'lead', cn:'申同 × Waren Advocates LLP ｜ 确立跨境战略合作',
+        en:'A strategic partnership for two-way cross-border client referral is confirmed'},
+      {type:'items', items:[
+        {t:'一｜双向转介：客户互相推荐，共同服务中企赴肯、肯企来华',
+         e:'Two-way referral, serving investment flows in both directions'},
+        {t:'二｜四大优先：投资、房地产与工程、知识产权、新能源',
+         e:'Priority areas: investment, real estate & construction, IP, renewables'},
+        {t:'三｜落地三步：联合撰稿 → 线上主题分享 → 签约仪式',
+         e:'Co-authored articles → online sessions → signing ceremony'}]},
+      {type:'flag', t:'时间调整｜肯方访华由 2026年11月 推迟至 2027年4月',
+        en:'The Kenya team’s visit to China moves to April 2027.'},
+      {type:'acts', h:'行动项　Action Items', items:[
+        {n:'01', t:'首篇联合文章：Waren 出英文稿 / 申同出中文版', d:'— by end of 2026'},
+        {n:'02', t:'战略合作协议定稿；访华期间在上海办小型签约仪式', d:'— before Apr 2027'},
+        {n:'03', t:'Janice 线上分享肯尼亚本地法律实务', d:'— date TBD'}]},
+      {type:'closing', cn:'下一站，内罗毕', en:'Next stop: Nairobi'}
+    ],
+    foot:{l1:'上海申同律师事务所 | 涉外法律事务部', l2:'Shentong Law Firm | Cross-border Legal Affairs Dept.',
+          r1:'智越山海，共赢未来', r2:'Legal insight beyond borders, Win-win together'}
+    }}
+  ]
+};
+
+/* ---- 3. 会议纪要（中文） ---- */
+TPL.minzh = {
+  name:'会议纪要（中文）', desc:'汇报同步',
+  vars:[
+    {id:'un', label:'联合国大会', data:{
+    hero:{dateM:'9.22', dateY:'2026', title:'第81届联合国大会',
+          sub:'一般性辩论 ｜ GENERAL DEBATE · 81ST SESSION'},
+    blocks:[
+      {type:'section', no:'00', cn:'会议基本信息', sub:'At a Glance'},
+      {type:'rows', items:[
+        {k:'日期 <i class="ke">DATE</i>', v:'2026年9月22日（周二）— 9月26日（周六）　22–26 September 2026'},
+        {k:'续会 <i class="ke">RESUMED</i>', v:'2026年9月28日（周一）　Mon, 28 September 2026'},
+        {k:'地点 <i class="ke">VENUE</i>', v:'<b>纽约联合国总部 大会堂</b>　General Assembly Hall, UN Headquarters'},
+        {k:'主持 <i class="ke">CHAIR</i>', v:'<b>大会第81届会议主席 哈利勒·拉赫曼</b>　H.E. Mr. Khalilur Rahman'},
+        {k:'规模 <i class="ke">SCALE</i>', v:'近<b>130位</b>国家元首和政府首脑出席；联合国<b>193个</b>会员国'}]},
+      {type:'section', no:'01', cn:'会议机制', sub:'How It Works'},
+      {type:'rows', items:[
+        {k:'性质 <i class="ke">NATURE</i>', v:'每届大会开幕时的国家元首和政府首脑年度会议，通常是每届大会的首场辩论'},
+        {k:'主题 <i class="ke">THEME</i>', v:'<b>重建信任，管理变革：一个为所有人带来实效的联合国</b>'},
+        {k:'依据 <i class="ke">DOCUMENTS</i>', v:'会议安排见文件 A/INF/81/4；秘书长年度工作报告为 A/81/1'},
+        {k:'时长 <i class="ke">DURATION</i>', v:'依大会议事规则不间断进行<b>九个工作日</b>；实际操作中通常六天可容纳全部发言'},
+        {k:'时段 <i class="ke">HOURS</i>', v:'上午 9:00–14:45　｜　下午 15:00–21:00（以当日发言名单排定为准）'},
+        {k:'时限 <i class="ke">TIME LIMIT</i>', v:'发言者<b>自愿遵守15分钟</b>'}]},
+      {type:'section', no:'02', cn:'开幕日发言与看点', sub:'Opening Day'},
+      {type:'numbered', items:[
+        {t:'秘书长报告：和平、不平等、气候与人工智能四重考验',
+         p:'联合国秘书长古特雷斯在辩论开幕之际介绍《秘书长关于联合国工作的报告》（A/81/1），指出世界裂痕正在加深——战争、地缘政治分歧、不平等、气候危机与人工智能的快速发展相互交织，而全球治理体系仍在很大程度上反映一个已经改变的时代。'},
+        {t:'大会主席宣布开始',
+         p:'大会第81届会议主席哈利勒·拉赫曼宣布一般性辩论开始。按既定程序，由大会主席宣布开会、秘书长介绍年度报告后，方进入会员国发言环节；一般性辩论的发言顺序与大会其他辩论不同。'},
+        {t:'欧洲立场：面对“强权即公理”不能退让',
+         p:'法国总统马克龙表示，面对“强权即公理”的逻辑卷土重来，国际社会不能退缩，而应坚守《联合国宪章》、国际法和多边主义。当前战争与危机不断增加、权力日益集中于少数人手中，国际社会必须共同维护各国人民自由选择自身命运与发展模式的权利。'},
+        {t:'东道国发言：以“美国优先”推动国际事务',
+         p:'美国总统特朗普在一般性辩论中强调美国正处于“崛起”之中，并从经济、军事、能源、边境安全和科技等方面介绍其政府执政以来取得的成果。'},
+        {t:'中东议题集中发声',
+         p:'卡塔尔埃米尔表示海湾危机可通过外交途径解决，呼吁重返谈判；约旦国王阿卜杜拉二世指出以色列政府的扩张野心已成为地区性威胁；土耳其总统埃尔多安批评以色列在加沙和约旦河西岸的行动，呼吁国际社会施压推动停火。'}]},
+      {type:'section', no:'03', cn:'后续安排', sub:'What Follows'},
+      {type:'table', head:['序号','事项','时间'], rows:[
+        ['1','一般性辩论休会','2026年9月26日（周六）'],
+        ['2','续会并闭幕','2026年9月28日（周一）'],
+        ['3','大会常会续开，审议议程项目并通过决议','至2026年12月']]}
+    ],
+    foot:{l1:'上海申同律师事务所 | 涉外法律事务部', l2:'Shentong Law Firm | Cross-border Legal Affairs Dept.',
+          r1:'智越山海，共赢未来', r2:'Legal insight beyond borders, Win-win together'}
+    }},
+    {id:'kenya', label:'肯尼亚首会', data:{
+    hero:{dateM:'10.28', dateY:'2026', title:'涉外合作 · 肯尼亚首会',
+          sub:'SHENTONG × WAREN LAW ADVOCATES LLP ｜ MEETING RECORD'},
+    blocks:[
+      {type:'section', no:'00', cn:'会议基本信息', sub:'At a Glance'},
+      {type:'rows', items:[
+        {k:'日期 <i class="ke">DATE</i>', v:'2026年10月28日（周三）　Wed, 28 October 2026'},
+        {k:'双方 <i class="ke">PARTIES</i>', v:'<b>上海申同律师事务所</b> × <b>Waren Law Advocates LLP</b>'},
+        {k:'参会 <i class="ke">PARTICIPANTS</i>', v:'<b>Waren</b>：Ephraim、Janice、Cecilia、Jimmy　<b>申同</b>：Vicky、Stephanie、Haoran、Ruby、Eldon、Stacy'}]},
+      {type:'section', no:'01', cn:'双方机构', sub:'The Two Firms'},
+      {type:'firms', items:[
+        {name:'上海申同律师事务所 · 涉外法律事务部', sub:'Shentong Law Firm · Cross-border Legal Affairs Dept.',
+         bullets:['成立与布局　2014 年成立，总部上海；郑州、洛杉矶设分所，徐州、泰安分所筹备中；未来五年计划新设约 10 家分所',
+                  '规模　200 余名律师，18 个业务组',
+                  '部门　涉外法律事务部成立三年有余，现有近 35 人；负责人 Shannen Wu 常驻洛杉矶，副职及团队在上海执业',
+                  '业务与经验　核心执业领域涵盖跨境融资、建设工程与房地产、航运贸易、投资、家事与公司法；曾服务中资企业在博茨瓦纳、南非、刚果（金）的项目']},
+        {name:'Waren Law Advocates LLP（肯尼亚）', sub:'Nairobi, Kenya',
+         bullets:['定位　肯尼亚一线本地律师事务所，境内设 2 家分所，并拥有泛非律所网络',
+                  '业务　商业咨询、投资与税法、国际争议解决、国际贸易',
+                  '客户结构　过半客户为赴肯投资的中资企业；同时有越来越多的肯尼亚企业赴华拓展']}]},
+      {type:'section', no:'02', cn:'议题讨论与共识', sub:'Summary of Discussions'},
+      {type:'numbered', items:[
+        {t:'合作定位：双向转介，服务双向投资',
+         p:'双方确认建立跨境客户案件<b>双向转介</b>的战略合作。申同一端对接赴肯投资的中资企业，Waren 一端对接来华经营的肯尼亚企业，使双向投资流在两端都有人接应。该定位是后续优先领域选择、对外宣传与签约安排的基础。'},
+        {t:'优先领域：四项先行',
+         p:'双方确认四个优先合作领域：<b>投资、房地产与工程、知识产权、新能源</b>。四项与双方既有业务覆盖直接衔接——申同在跨境融资、建设工程与房地产领域有积累，Waren 在投资与税法、房地产与产权方面具备本地能力，具备即刻对接的条件。'},
+        {t:'访华安排：推迟至 2027 年 4 月',
+         p:'肯方团队原计划 2026 年 11 月访华，经商定<b>推迟至 2027 年 4 月</b>。与之配套，战略合作协议须在访华前完成定稿，签约仪式安排在访华期间于上海举行。'},
+        {t:'对外宣传：申同单方发布',
+         p:'申同将通过<b>全国律师微信群、客户群及官方网站</b>发布战略合作消息。此系申同一方的发布安排，不构成双方的联合声明。'},
+        {t:'实施路径：三步落地',
+         p:'① <b>联合撰稿</b>——双方共同署名发表文章；② <b>线上主题分享</b>——由 Waren 资深律师就肯尼亚本地法律实务开讲；③ <b>正式签约</b>——签署战略合作协议，并举办小型签约仪式。三步依次递进，最终落到一份可签署的文件。'}]},
+      {type:'section', no:'03', cn:'行动项', sub:'Action Items'},
+      {type:'table', head:['序号','事项','时间'], rows:[
+        ['1','完成首篇联合文章：Waren 提供英文稿，申同完成中文版','2026 年底前'],
+        ['2','组织 Waren 资深律师 Janice 就肯尼亚本地法律实务做线上分享','待定'],
+        ['3','2027 年 4 月访华前定稿战略合作协议；后续在上海举办小型签约仪式','访华前']]}
+    ],
+    foot:{l1:'上海申同律师事务所 | 涉外法律事务部', l2:'Shentong Law Firm | Cross-border Legal Affairs Dept.',
+          r1:'智越山海，共赢未来', r2:'Legal insight beyond borders, Win-win together'}
+    }}
+  ]
+};
+
+/* ---- 4. Meeting Minutes（EN） ---- */
+TPL.minen = {
+  name:'Meeting Minutes（EN）', desc:'对外纪要',
+  vars:[
+    {id:'un', label:'联合国大会', data:{
+    hero:{dateM:'9.22', dateY:'2026', title:'General Debate',
+          sub:'UNGA 81 ｜ GENERAL ASSEMBLY · 22–28 SEPTEMBER 2026'},
+    blocks:[
+      {type:'section', no:'00', cn:'At a Glance', sub:'Meeting particulars'},
+      {type:'rows', items:[
+        {k:'DATES', v:'22 – 26 September 2026 (Tue – Sat), resumed 28 September 2026 (Mon)'},
+        {k:'VENUE', v:'<b>General Assembly Hall</b>, United Nations Headquarters, New York'},
+        {k:'CHAIR', v:'<b>H.E. Mr. Khalilur Rahman</b>, President of the 81st session of the General Assembly'},
+        {k:'SCALE', v:'Close to <b>130</b> Heads of State and Government; <b>193</b> Member States'}]},
+      {type:'section', no:'01', cn:'The Mechanism', sub:'How the debate works'},
+      {type:'rows', items:[
+        {k:'NATURE', v:'The annual meeting of Heads of State and Government at the opening of each session, usually the first debate of that session'},
+        {k:'THEME', v:'<b>“Restoring trust, managing transformation: a United Nations that delivers for all”</b>'},
+        {k:'DOCUMENTS', v:'Arrangements set out in A/INF/81/4; the report of the Secretary-General on the work of the Organization in A/81/1'},
+        {k:'DURATION', v:'Nine working days without interruption under the rules of procedure; in practice six days usually suffice'},
+        {k:'HOURS', v:'9:00 – 14:45 and 15:00 – 21:00, subject to the daily list of speakers'},
+        {k:'TIME LIMIT', v:'Speakers are asked to observe a <b>voluntary 15-minute</b> limit'}]},
+      {type:'section', no:'02', cn:'Summary', sub:'Points from the opening day'},
+      {type:'numbered', items:[
+        {t:'The Secretary-General’s report: four tests for the world',
+         p:'Opening the debate, Secretary-General António Guterres presented his report on the work of the Organization (A/81/1). He noted that the world’s fractures are deepening — war, geopolitical division, inequality, the climate crisis and rapid advances in artificial intelligence are interlocking — while global governance still largely reflects an era that has changed.'},
+        {t:'The President opens the debate',
+         p:'H.E. Mr. Khalilur Rahman, President of the 81st session, opened the general debate. By established practice the President calls the meeting to order and the Secretary-General introduces the annual report before Member States take the floor; the order of speakers differs from that of other debates of the Assembly.'},
+        {t:'Europe: no retreat before “might makes right”',
+         p:'President Emmanuel Macron of France stated that the international community cannot retreat before a resurgence of the logic of “might makes right”, and must hold to the Charter of the United Nations, international law and multilateralism. With wars and crises multiplying and power concentrating in fewer hands, States must jointly uphold the right of peoples to choose their own destiny and development model.'},
+        {t:'The host country: “America First” in world affairs',
+         p:'President Donald J. Trump of the United States stressed that the country is “rising”, setting out results in the economic, military, energy, border security and technology fields.'},
+        {t:'The Middle East dominates the floor',
+         p:'The Emir of Qatar said the Gulf crisis can be resolved through diplomacy and called for a return to negotiations. King Abdullah II of Jordan described the expansionist ambitions of the Israeli government as a regional threat. President Recep Tayyip Erdoğan of Türkiye criticised Israeli operations in Gaza and the West Bank and urged international pressure towards a ceasefire.'}]},
+      {type:'section', no:'03', cn:'What Follows', sub:'Next steps'},
+      {type:'table', head:['No.','Item','Date'], rows:[
+        ['1','General debate adjourns','26 September 2026 (Sat)'],
+        ['2','Debate resumes and closes','28 September 2026 (Mon)'],
+        ['3','Regular session continues: agenda items taken up, resolutions adopted','Through December 2026']]}
+    ],
+    foot:{l1:'上海申同律师事务所 | 涉外法律事务部', l2:'Shentong Law Firm | Cross-border Legal Affairs Dept.',
+          r1:'智越山海，共赢未来', r2:'Legal insight beyond borders, Win-win together'}
+    }},
+    {id:'kenya', label:'肯尼亚首会', data:{
+    hero:{dateM:'10.28', dateY:'2026', title:'Meeting Minutes',
+          sub:'SHENTONG × WAREN LAW ADVOCATES LLP ｜ 28 OCTOBER 2026'},
+    blocks:[
+      {type:'section', no:'00', cn:'At a Glance', sub:'Meeting particulars'},
+      {type:'rows', items:[
+        {k:'DATE', v:'28 October 2026 (Wed)'},
+        {k:'PARTIES', v:'<b>Shanghai Shentong Law Firm</b> × <b>Waren Law Advocates LLP</b>'},
+        {k:'PARTICIPANTS', v:'<b>Waren</b> — Ephraim; Janice; Cecilia; Jimmy　<b>Shentong</b> — Vicky; Stephanie; Haoran; Ruby; Eldon; Stacy'}]},
+      {type:'section', no:'01', cn:'Introduction', sub:'Institutional profiles'},
+      {type:'firms', items:[
+        {name:'Shanghai Shentong Law Firm · Cross-border Legal Affairs Department', sub:'',
+         bullets:['Footprint — Founded in 2014 and headquartered in Shanghai, with branches in Zhengzhou and Los Angeles and branches in Xuzhou and Tai’an under preparation; approximately 10 new branches are planned over the next five years',
+                  'Scale — More than 200 lawyers across 18 practice groups',
+                  'Department — Established over three years ago and now close to 35 members; its head, Shannen Wu, is based in Los Angeles, while the deputy head and the rest of the team practise in Shanghai',
+                  'Practice and experience — Core practice covers cross-border financing, construction and real estate, shipping and trade, investment, family law and corporate law; prior experience serving Chinese enterprises on projects in Botswana, South Africa and the DRC']},
+        {name:'Waren Law Advocates LLP', sub:'Nairobi, Kenya',
+         bullets:['Standing — A top-tier local Kenyan law firm with two domestic branches and a pan-African law firm network',
+                  'Practice — Commercial advisory, investment and tax law, international dispute resolution and international trade',
+                  'Client base — Over half of its clients are Chinese investors entering Kenya, while a growing number of Kenyan enterprises are expanding into China']}]},
+      {type:'section', no:'02', cn:'Summary', sub:'Five points agreed'},
+      {type:'numbered', items:[
+        {t:'Position: referral with each other / serve for cross border investment',
+         p:'The two firms confirmed a strategic cooperation for the <b>mutual cross-border referral of client matters</b>. Shentong will serve Chinese enterprises investing in Kenya, while Waren will serve Kenyan enterprises operating in China, so that investment flows in both directions are covered at both ends. This positioning underpins the choice of priority areas, the promotion arrangements and the signing plan that follow.'},
+        {t:'Priority areas: four to lead',
+         p:'Four priority areas were confirmed: <b>investment, real estate and construction, intellectual property, and renewable energy</b>. Each connects directly to capability already held on both sides — Shentong’s experience in cross-border financing and in construction and real estate, and Waren’s local strength in investment and tax law and in real estate and conveyancing — so that work can begin without further groundwork.'},
+        {t:'China Visit: schedule on April 2027',
+         p:'The Kenyan team’s planned visit to China in November 2026 has been <b>postponed to April 2027</b>. Accordingly, the strategic cooperation agreement is to be finalised before the visit, with the signing ceremony to be held in Shanghai during the visit.'},
+        {t:'Promotion: announcement by Shentong',
+         p:'Shentong will announce the strategic partnership through its <b>nationwide lawyer WeChat groups, client groups and official website</b>. This is an announcement by Shentong alone and does not constitute a joint statement by the two firms.'},
+        {t:'Implementation: three steps',
+         p:'(i) <b>Co-authored articles</b> — publication under both firms’ names; (ii) <b>online thematic sharing</b> — a session by a Waren senior lawyer on Kenyan local legal practice; (iii) <b>formal signing</b> — execution of the strategic cooperation agreement, together with a small signing ceremony. The three steps run in sequence and conclude in a signable document.'}]},
+      {type:'section', no:'03', cn:'Actions', sub:'Owners and timelines'},
+      {type:'table', head:['No.','Item','Timeline'], rows:[
+        ['1','Complete the first joint article: Waren provides the English draft; Shentong prepares the Chinese version','By the end of 2026'],
+        ['2','Organise an online sharing by Waren senior lawyer Janice on Kenyan local legal practice','To be scheduled'],
+        ['3','Finalise the strategic cooperation agreement before the April 2027 visit; hold a small signing ceremony in Shanghai thereafter','Before the April 2027 visit']]}
+    ],
+    foot:{l1:'Shentong Law Firm | Cross-border Legal Affairs Dept.', l2:'上海申同律师事务所 | 涉外法律事务部',
+          r1:'Legal insight beyond borders, Win-win together', r2:'智越山海，共赢未来'}
+    }}
+  ]
+};
+
+/* 兼容旧代码：TPL[k].data 指向首个变体 */
+for(var _tk in TPL){ if(TPL[_tk].vars && TPL[_tk].vars.length) TPL[_tk].data = TPL[_tk].vars[0].data; }
+
+/* ------------------------------------------------------------------
+   标题归一化：把老的「主标题 / 强调词 / 后缀」三个字段并成一条富文本，
+   默认形态 = 涉外<i>FAN</i>分享会 —— 用户从此只需在一个框里排版，
+   想强调哪个词就选中按 I。旧工程（含 titleEm/titleSuf）载入时自动迁移。
+   ------------------------------------------------------------------ */
+function normHero(h){
+  if(!h) return h;
+  if(h.titleEm !== undefined || h.titleSuf !== undefined){
+    var add = '';
+    if(h.titleEm) add += '<i>' + String(h.titleEm) + '</i>';
+    if(h.titleSuf) add += String(h.titleSuf);
+    h.title = String(h.title||'') + add;
+    delete h.titleEm; delete h.titleSuf;
+  }
+  if(h.title == null) h.title = '';
+  return h;
+}
+function normData(d){
+  if(d && d.hero) normHero(d.hero);
+  return d;
+}
+for(var _nk in TPL){
+  (TPL[_nk].vars||[]).forEach(function(v){ normData(v.data); });
+}
+
+
+/* ==================================================================
+   3. 状态
+   ================================================================== */
+var STORE = 'shentong.poster.v1';
+var S = { tpl:'minzh', data:null, style:{}, notes:{}, adv:false,
+          vr:'',        /* 当前内容变体 id */
+          vstore:{} };  /* 各变体各自的编辑成果：{ id: {d:data, n:notes} } */
+
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function save(){
+  try{
+    localStorage.setItem(STORE, JSON.stringify(S));
+  }catch(e){
+    if(!window.__quotaWarned){
+      window.__quotaWarned = true;
+      uiAlert('本地缓存已满，本次修改没能自动保存。\n\n'
+          + '建议：换一张更小的背景图，或先点「保存工程」导出备份。', '没能自动保存');
+    }
+  }
+}
+function load(){
+  try{
+    var raw = localStorage.getItem(STORE);
+    if(!raw) return false;
+    var o = JSON.parse(raw);
+    if(!o || !o.tpl || !TPL[o.tpl]) return false;
+    S.tpl = o.tpl; S.data = normData(o.data || clone(TPL[o.tpl].data));
+    S.style = o.style || {}; S.notes = o.notes || {}; S.adv = !!o.adv;
+    S.vr = o.vr || ''; S.vstore = o.vstore || {};
+    for(var _vk in S.vstore){ if(S.vstore[_vk] && S.vstore[_vk].d) normData(S.vstore[_vk].d); }
+    var _vs = tplVars();                    /* 旧工程没有变体字段，回落到首个变体 */
+    if(_vs && !varEntry(S.vr)) S.vr = _vs[0].id;
+    if(!_vs) S.vr = '';
+    /* 旧工程只有单一 --fs，迁移到四个分模块键 */
+    if(S.style['--fs'] !== undefined){
+      var oldv = S.style['--fs'];
+      FS_KEYS.forEach(function(k){ if(S.style[k] === undefined) S.style[k] = oldv; });
+      delete S.style['--fs'];
+    }
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ==================================================================
+   4. 渲染海报
+   ================================================================== */
+function esc(s){ return String(s==null?'':s); }
+
+function rHero(h){
+  var t = '<span data-f="hero.title">' + esc(h.title) + '</span>'
+        + (h.titleEm ? '<em data-f="hero.titleEm">'+esc(h.titleEm)+'</em>' : '')
+        + (h.titleSuf ? '<span data-f="hero.titleSuf">'+esc(h.titleSuf)+'</span>' : '');
+  return '<div class="header" data-bid="hero">'
+    + '<div class="brand"><img class="logo-mark" id="logoMark" alt="申同律师事务所" src="'+LOGO_W+'"></div>'
+    + '<div class="date"><div class="d" data-f="hero.dateM">'+esc(h.dateM)+'</div>'
+    + '<div class="y" data-f="hero.dateY">'+esc(h.dateY)+'</div></div>'
+    + '<div class="title" data-f="hero.titleLine">'+t+'</div>'
+    + '<div class="subtitle" data-f="hero.sub">'+esc(h.sub)+'</div></div>';
+}
+
+function rBlock(b, i){
+  var f = 'blocks.'+i, s = '';
+  switch(b.type){
+    case 'text':
+      s += '<div class="sec-cn" data-f="'+f+'.cn">'+esc(b.cn)+'</div>';
+      s += '<div class="sec-en" data-f="'+f+'.sub">'+esc(b.sub)+'</div>';
+      s += '<div class="lines" data-f="'+f+'.cnLines">';
+      (b.cnLines||[]).forEach(function(L,j){ s += '<div class="ln" data-f="'+f+'.cnLines.'+j+'">'+esc(L)+'</div>'; });
+      s += '</div><div class="enblock" data-f="'+f+'.enLines">';
+      (b.enLines||[]).forEach(function(L,j){ s += '<div class="en" data-f="'+f+'.enLines.'+j+'">'+esc(L)+'</div>'; });
+      s += '</div>';
+      break;
+    case 'grid':
+      var n = (b.cols||[]).length;
+      s += '<div class="hair" style="margin-top:26px"></div><div class="grid" style="grid-template-columns:repeat('+n+',1fr)">';
+      (b.cols||[]).forEach(function(c,j){
+        s += '<div data-f="'+f+'.cols.'+j+'"><div class="lab" data-f="'+f+'.cols.'+j+'.lab">'+esc(c.lab)+' <span data-f="'+f+'.cols.'+j+'.lab2">'+esc(c.lab2)+'</span></div>'
+          + '<div class="val" data-f="'+f+'.cols.'+j+'.val">'+esc(c.val)+'</div>'
+          + '<div class="val-en" data-f="'+f+'.cols.'+j+'.valEn">'+esc(c.valEn)+'</div></div>';
+      });
+      s += '</div><div class="hair"></div>';
+      break;
+    case 'session':
+      s += '<div class="sec-cn" style="margin-top:30px" data-f="'+f+'.cn">'+esc(b.cn)+'</div>'
+        + '<div class="sec-en" data-f="'+f+'.sub">'+esc(b.sub)+'</div>'
+        + '<div class="session"><div class="bigline" data-f="'+f+'.line1">'+esc(b.line1)+'</div>'
+        + '<div class="bigline-en" data-f="'+f+'.line1en">'+esc(b.line1en)+'</div>'
+        + '<div class="bigline" data-f="'+f+'.quote">'+esc(b.quote)+'</div>'
+        + '<div class="bigline-en" data-f="'+f+'.quoteen">'+esc(b.quoteen)+'</div>'
+        + '<div class="item"><div class="t" data-f="'+f+'.line2">'+esc(b.line2)+'</div>'
+        + '<div class="e" data-f="'+f+'.line2en">'+esc(b.line2en)+'</div></div></div>';
+      break;
+    case 'section':
+      s += '<div class="h2">'+(b.no?'<div class="no" data-f="'+f+'.no">'+esc(b.no)+'</div>':'')
+        + '<div class="tx"><div class="cn" data-f="'+f+'.cn">'+esc(b.cn)+'</div>'
+        + '<div class="en" data-f="'+f+'.sub">'+esc(b.sub)+'</div></div></div>'
+        + '<div class="hair" style="margin-top:14px"></div>';
+      break;
+    case 'rows':
+      s += '<div class="ptable">';
+      (b.items||[]).forEach(function(r,j){
+        s += '<div class="prow" data-f="'+f+'.items.'+j+'"><span class="k" data-f="'+f+'.items.'+j+'.k">'+esc(r.k)+'</span>'
+          + '<span data-f="'+f+'.items.'+j+'.v">'+esc(r.v)+'</span></div>';
+      });
+      s += '</div>';
+      break;
+    case 'firms':
+      (b.items||[]).forEach(function(o,j){
+        s += '<div class="firmname" data-f="'+f+'.items.'+j+'">'
+          + '<span class="fn" data-f="'+f+'.items.'+j+'.name">'+esc(o.name)+'</span>'
+          + (o.sub?'<span data-f="'+f+'.items.'+j+'.sub">'+esc(o.sub)+'</span>':'')+'</div>';
+        s += '<div class="blwrap" data-f="'+f+'.items.'+j+'.bullets">';
+        (o.bullets||[]).forEach(function(t,k){
+          s += '<div class="bl" data-f="'+f+'.items.'+j+'.bullets.'+k+'">'+esc(t)+'</div>';
+        });
+        s += '</div>';
+      });
+      break;
+    case 'numbered':
+      (b.items||[]).forEach(function(o,j){
+        s += '<div class="n2" data-f="'+f+'.items.'+j+'"><div class="n" data-f="'+f+'.items.'+j+'.n">'+(j+1)+'</div><div class="b">'
+          + '<div class="t" data-f="'+f+'.items.'+j+'.t">'+esc(o.t)+'</div>'
+          + '<div class="p" data-f="'+f+'.items.'+j+'.p">'+esc(o.p)+'</div></div></div>';
+      });
+      break;
+    case 'table':
+      s += '<table class="tb"><tr data-f="'+f+'.head">';
+      (b.head||[]).forEach(function(h,j){ s += '<th data-f="'+f+'.head.'+j+'">'+esc(h)+'</th>'; });
+      s += '</tr>';
+      (b.rows||[]).forEach(function(row,j){
+        s += '<tr data-f="'+f+'.rows.'+j+'">';
+        row.forEach(function(c,k){
+          var cls = k===0?'no':(k===row.length-1?'tm':'');
+          s += '<td class="'+cls+'" data-f="'+f+'.rows.'+j+'.'+k+'">'+esc(c)+'</td>';
+        });
+        s += '</tr>';
+      });
+      s += '</table>';
+      break;
+    case 'lead':
+      s += '<div class="lead" data-f="'+f+'.cn">'+esc(b.cn)+'</div>'
+        + '<div class="lead-en" data-f="'+f+'.en">'+esc(b.en)+'</div>';
+      break;
+    case 'items':
+      s += '<div class="its">';
+      (b.items||[]).forEach(function(o,j){
+        s += '<div class="it" data-f="'+f+'.items.'+j+'"><div class="t" data-f="'+f+'.items.'+j+'.t">'+esc(o.t)+'</div>'
+          + '<div class="e" data-f="'+f+'.items.'+j+'.e">'+esc(o.e)+'</div></div>';
+      });
+      s += '</div>';
+      break;
+    case 'flag':
+      s += '<div class="flag" data-f="'+f+'.t">'+esc(b.t)
+        + '<div class="f-en" data-f="'+f+'.en">'+esc(b.en)+'</div></div>';
+      break;
+    case 'acts':
+      s += '<div class="acts"><div class="h" data-f="'+f+'.h">'+esc(b.h)+'</div>';
+      (b.items||[]).forEach(function(o,j){
+        s += '<div class="act" data-f="'+f+'.items.'+j+'"><div class="n" data-f="'+f+'.items.'+j+'.n">'+esc(o.n)+'</div><div class="x">'
+          + '<b data-f="'+f+'.items.'+j+'.t">'+esc(o.t)+'</b> '
+          + '<span class="d" data-f="'+f+'.items.'+j+'.d">'+esc(o.d)+'</span></div></div>';
+      });
+      s += '</div>';
+      break;
+    case 'closing':
+      s += '<div class="hair" style="margin-top:34px"></div><div class="close">'
+        + '<div class="close-cn" data-f="'+f+'.cn">'+esc(b.cn)+'</div>'
+        + '<div class="close-en" data-f="'+f+'.en">'+esc(b.en)+'</div></div>';
+      break;
+  }
+  return '<div class="blk" data-bid="'+i+'" data-btype="'+b.type+'">'+s+'</div>';
+}
+
+function render(){
+  var d = S.data, out = '';
+  out += rHero(d.hero);
+  out += '<div class="main">';
+  (d.blocks||[]).forEach(function(b,i){ out += rBlock(b,i); });
+  out += '<div style="height:34px"></div></div>';
+  out += '<div class="foot" data-bid="foot">'
+    + '<div class="fl"><div class="a" data-f="foot.l1">'+esc(d.foot.l1)+'</div>'
+    + '<div class="b" data-f="foot.l2">'+esc(d.foot.l2)+'</div></div>'
+    + '<div class="fr"><div class="a" data-f="foot.r1">'+esc(d.foot.r1)+'</div>'
+    + '<div class="b" data-f="foot.r2">'+esc(d.foot.r2)+'</div></div></div>';
+  var p = document.getElementById('paper');
+  p.innerHTML = out;
+  applyStyle();
+  paintNotes();
+  if(typeof applyJumpHi === 'function') applyJumpHi();
+  fitZoom();
+  document.getElementById('sizeInfo').textContent =
+    '986 × ' + p.offsetHeight + ' px　·　导出 2x = 1972 × ' + (p.offsetHeight*2);
+}
+
+/* ==================================================================
+   4b. 版式参数（字号 / logo / 背景图）
+   ================================================================== */
+var DEF = {
+  '--navy1':'#15386F','--navy2':'#2D5A96','--cream':'#F5F1E9','--gold':'#C4A45A',
+  '--fs-title':1.06, '--fs-head':1.06, '--fs-body':1.06, '--fs-foot':1.06,
+  '--logo-h':66,
+  '--bgimg':'', '--bgname':'', '--bgrange':'paper', '--bgfit':'cover', '--bgop':1, '--bgmask':0
+};
+var FS_KEYS = ['--fs-title','--fs-head','--fs-body','--fs-foot'];
+var FS_IDS = {'--fs-title':'fsTitle','--fs-head':'fsHead','--fs-body':'fsBody','--fs-foot':'fsFoot'};
+
+function num(k){
+  var v = parseFloat(S.style[k]);
+  if(isNaN(v)) v = parseFloat(DEF[k]);
+  return isNaN(v) ? 1 : v;
+}
+function hex2rgb(h){
+  h = String(h||'#F5F1E9').replace('#','');
+  if(h.length===3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var n = parseInt(h,16);
+  if(isNaN(n)) return '245,241,233';
+  return [(n>>16)&255,(n>>8)&255,n&255].join(',');
+}
+
+/* ---------- 背景图 ---------- */
+function applyBG(){
+  var p = document.getElementById('paper');
+  var img = S.style['--bgimg'] || '';
+  var range = S.style['--bgrange'] || 'paper';
+  var fit = S.style['--bgfit'] || 'cover';
+  var op = S.style['--bgop'];  op = (op  === undefined || op  === '') ? 1 : +op;
+  var mk = S.style['--bgmask']; mk = (mk === undefined || mk === '') ? 0 : +mk;
+
+  var hdr = p.querySelector('.header');
+  var ft  = p.querySelector('.foot');
+  var all = [p, hdr, ft];
+
+  all.forEach(function(el){
+    if(!el) return;
+    el.style.backgroundImage = '';
+    el.style.backgroundSize = '';
+    el.style.backgroundPosition = '';
+    el.style.backgroundRepeat = '';
+  });
+  if(!img) return;
+
+  /* 不透明度与遮罩合成一个覆盖层 alpha：a = 1 - op*(1-mask) */
+  var a = 1 - op * (1 - mk);
+  if(a < 0) a = 0; if(a > 1) a = 1;
+
+  var size = (fit === 'tile') ? 'auto' : (fit === 'contain' ? 'contain' : 'cover');
+  var pos  = (fit === 'tile') ? 'left top' : 'center';
+  var rpt  = (fit === 'tile') ? 'repeat' : 'no-repeat';
+
+  function paint(el, base){
+    var c = hex2rgb(base);
+    el.style.backgroundImage =
+      'linear-gradient(rgba(' + c + ',' + a + '),rgba(' + c + ',' + a + ')),url("' + img + '")';
+    el.style.backgroundSize = 'auto,' + size;
+    el.style.backgroundPosition = 'center,' + pos;
+    el.style.backgroundRepeat = 'no-repeat,' + rpt;
+  }
+
+  if(range === 'header'){
+    if(hdr) paint(hdr, S.style['--navy1'] || DEF['--navy1']);
+  } else if(range === 'foot'){
+    if(ft) paint(ft, '#1A3B71');
+  } else {
+    paint(p, S.style['--cream'] || DEF['--cream']);
+  }
+}
+
+function refreshBgUI(){
+  var img = S.style['--bgimg'] || '';
+  var r = document.getElementById('bgRange'); if(r) r.value = S.style['--bgrange'] || 'paper';
+  var f = document.getElementById('bgFit');   if(f) f.value = S.style['--bgfit'] || 'cover';
+  var op = S.style['--bgop'];   op = (op === undefined || op === '') ? 1 : +op;
+  var mk = S.style['--bgmask']; mk = (mk === undefined || mk === '') ? 0 : +mk;
+  var o = document.getElementById('bgOp');   if(o) o.value = op;
+  var ov = document.getElementById('bgOpV'); if(ov) ov.textContent = Math.round(op*100) + '%';
+  var m = document.getElementById('bgMask'); if(m) m.value = mk;
+  var mv = document.getElementById('bgMaskV'); if(mv) mv.textContent = Math.round(mk*100) + '%';
+  var nm = document.getElementById('bgName');
+  if(nm){
+    nm.textContent = img
+      ? ((S.style['--bgname'] || '已选图片') + '　·　' + Math.round(img.length/1024) + ' KB')
+      : '未选择（建议 1600px 以内的 JPG / PNG）';
+  }
+}
+
+/* 图片压缩：最长边 1600 → 1200 → 900，优先 WebP，回退 JPEG */
+function compressImage(file, cb){
+  var fr = new FileReader();
+  fr.onerror = function(){ uiAlert('读取图片失败，请重试。', '图片读取失败'); };
+  fr.onload = function(){
+    var im = new Image();
+    im.onerror = function(){ uiAlert('图片无法解析，请换 JPG / PNG 格式。', '图片无法解析'); };
+    im.onload = function(){
+      function make(maxSide, q){
+        var w = im.width, h = im.height;
+        var k = Math.min(1, maxSide / Math.max(w, h));
+        var cv = document.createElement('canvas');
+        cv.width  = Math.max(1, Math.round(w * k));
+        cv.height = Math.max(1, Math.round(h * k));
+        var cx = cv.getContext('2d');
+        cx.fillStyle = '#fff';
+        cx.fillRect(0, 0, cv.width, cv.height);
+        cx.drawImage(im, 0, 0, cv.width, cv.height);
+        var u = cv.toDataURL('image/webp', q);
+        if(u.indexOf('data:image/webp') !== 0) u = cv.toDataURL('image/jpeg', q);
+        return u;
+      }
+      var url = make(1600, 0.92);
+      if(url.length > 500*1024) url = make(1200, 0.80);
+      if(url.length > 500*1024) url = make(900,  0.72);
+      if(url.length > 900*1024){
+        uiAlert('这张图压缩后仍达 ' + Math.round(url.length/1024) +
+              ' KB，存入本机会超限。请换一张尺寸更小的图片。', '图片太大了');
+        return;
+      }
+      cb(url);
+    };
+    im.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+
+/* ---------- 联动 / 预设 ---------- */
+function syncFSLock(){
+  /* 联动时四条滑杆都可拖动（拖任意一条，其余同步），不做视觉禁用，
+     仅给容器打标记供样式使用，避免误读为"灰掉不能点"。 */
+  var on = document.getElementById('fsLink');
+  var linked = on ? on.checked : true;
+  var box = document.getElementById('fsPre');
+  if(box) box.dataset.linked = linked ? '1' : '0';
+  document.querySelectorAll('[data-fsrow]').forEach(function(r){
+    r.classList.remove('dis');
+    r.title = linked ? '联动中：拖动任意一条，四个模块同比变化' : '独立调节';
+  });
+}
+function markPreset(){
+  var v = num('--fs-body');
+  var allSame = FS_KEYS.every(function(k){ return Math.abs(num(k) - v) < 0.001; });
+  document.querySelectorAll('#fsPre button').forEach(function(b){
+    b.classList.toggle('on', allSame && Math.abs(parseFloat(b.dataset.fs) - v) < 0.001);
+  });
+}
+
+/* 页首主色明度决定用哪一版标志：深底用反白，浅底用原色 */
+function relLum(hex){
+  var h = String(hex || '').replace('#','').trim();
+  if(h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  if(h.length !== 6) return 0;
+  function f(c){ c /= 255; return c <= 0.03928 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); }
+  return 0.2126*f(parseInt(h.substr(0,2),16))
+       + 0.7152*f(parseInt(h.substr(2,2),16))
+       + 0.0722*f(parseInt(h.substr(4,2),16));
+}
+function syncLogoVariant(){
+  var el = document.getElementById('logoMark');
+  if(!el) return;
+  var n1 = S.style['--navy1'] || DEF['--navy1'];
+  var want = (relLum(n1) > 0.42) ? LOGO_C : LOGO_W;
+  if(el.getAttribute('src') !== want) el.setAttribute('src', want);
+}
+
+function applyStyle(){
+  var p = document.getElementById('paper');
+  for(var k in DEF){
+    if(k.indexOf('--bg') === 0) continue;
+    var v = S.style[k];
+    if(v === undefined || v === '') v = DEF[k];
+    p.style.setProperty(k, v);
+  }
+  p.style.setProperty('--fs', '1');
+  document.querySelectorAll('[data-var]').forEach(function(inp){
+    inp.value = S.style[inp.dataset.var] || DEF[inp.dataset.var] || '#000000';
+  });
+  FS_KEYS.forEach(function(k){
+    var el = document.getElementById(FS_IDS[k]);
+    var lb = document.getElementById(FS_IDS[k] + 'V');
+    var v = num(k);
+    if(el) el.value = v;
+    if(lb) lb.textContent = v.toFixed(2);
+  });
+  var lg = document.getElementById('logoRange');
+  var lv = document.getElementById('logoVal');
+  if(lg) lg.value = num('--logo-h');
+  if(lv) lv.textContent = Math.round(num('--logo-h')) + 'px';
+  applyBG();
+  refreshBgUI();
+  markPreset();
+  syncFSLock();
+  syncLogoVariant();
+}
+
+/* ==================================================================
+   5. 表单（通用遍历）
+   ================================================================== */
+function label(path, key, arrIdx){
+  var base = LB[key] || key;
+  return (arrIdx!=null ? (arrIdx+1)+'. ' : '') + base;
+}
+
+/* 当前正在遍历的块类型（保留给批注/样式判断用） */
+var WALK_TYPE = '';
+
+/* 判断这个字段要不要给"放大编辑"入口：长句、多行、正文类都给 */
+function isLongField(val, key){
+  var s = String(val == null ? '' : val);
+  if(s.indexOf('<br>') >= 0) return true;
+  if(s.length > 44) return true;
+  return key==='p' || key==='v' || key==='sub' || key==='cn' || key==='d'
+      || key==='quote' || key==='line2' || key==='en' || key==='e';
+}
+
+/* 所有文字字段统一走所见即所得输入框（选中局部可加粗 / 斜体） */
+function fieldInput(path, val, key, arrIdx){
+  return rteInput(path, val, key, arrIdx);
+}
+
+/* ---------- 所见即所得输入框 ---------- */
+function escText(t){
+  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+/* 把任意 DOM 子树改写成只含 <b> <i> <br> 的安全 HTML */
+function rteCleanNode(node){
+  var out = '';
+  for(var c = node.firstChild; c; c = c.nextSibling){
+    if(c.nodeType === 3){ out += escText(c.nodeValue); continue; }
+    if(c.nodeType !== 1) continue;
+    var tag = c.tagName;
+    if(tag === 'BR'){ out += '<br>'; }
+    else if(tag === 'B' || tag === 'STRONG'){ out += '<b>' + rteCleanNode(c) + '</b>'; }
+    else if(tag === 'I' || tag === 'EM'){ out += '<i>' + rteCleanNode(c) + '</i>'; }
+    else if(tag === 'DIV' || tag === 'P'){
+      if(out && out.slice(-4) !== '<br>') out += '<br>';
+      out += rteCleanNode(c);
+    }
+    else { out += rteCleanNode(c); }   /* 其它标签只留内容 */
+  }
+  return out;
+}
+function rteHtml(v){
+  var box = document.createElement('div');
+  box.innerHTML = String(v == null ? '' : v);
+  return rteCleanNode(box);
+}
+function plainLen(html){
+  return String(html||'').replace(/<br\s*\/?>/gi,'').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<')
+    .replace(/&gt;/g,'>').replace(/&amp;/g,'&').length;
+}
+function rteInput(path, val, key, arrIdx){
+  var id = 'f_'+path.replace(/\./g,'_');
+  var long = isLongField(val, key);
+  return '<div class="fld"><label>'+label(path,key,arrIdx)
+    + (long ? '<button class="mag" data-big="'+path+'" tabindex="-1" title="放大到居中大窗口编辑">放大 ⤢</button>' : '')
+    + '</label>'
+    + '<div class="rte'+(long?' multi':'')+'" contenteditable="true" spellcheck="false" role="textbox"'
+    + ' data-rte="'+path+'" id="'+id+'">'+rteHtml(val)+'</div></div>';
+}
+/* 「一行一条」的数组字段：每条一个输入框，可增可删，回车即新增下一条 */
+function lineArrInput(path, list, key){
+  list = list || [];
+  var idb = 'f_'+path.replace(/\./g,'_');
+  var s = '<div class="fld lnfld"><label>'+(LB[key]||key)
+        + '<span class="cnt">'+list.length+' 条</span></label><div class="lnlist">';
+  if(!list.length) s += '<div class="lnempty">还没有内容，点下面「新增一条」</div>';
+  list.forEach(function(v,i){
+    s += '<div class="lnrow"><span class="lnno">'+(i+1)+'</span>'
+       + '<div class="rte" contenteditable="true" spellcheck="false" role="textbox"'
+       + ' data-rte="'+path+'.'+i+'" data-line="'+path+'" data-li="'+i+'"'
+       + ' id="'+idb+'_'+i+'">'+rteHtml(v)+'</div>'
+       + '<button class="lnrm" data-lnrm="'+path+'" data-idx="'+i+'" tabindex="-1" title="删除这一条">×</button></div>';
+  });
+  s += '</div><button class="lnadd" data-lnadd="'+path+'" tabindex="-1">+ 新增一条</button></div>';
+  return s;
+}
+function syncRte(el){
+  var v = rteCleanNode(el);
+  var path = el.dataset.rte;
+  if(!path) return;
+  setPath(path, v);
+  if(el.id === 'bigInput'){
+    var src = document.getElementById('f_' + path.replace(/\./g,'_'));
+    if(src && src !== el) src.innerHTML = v;
+    var c = document.getElementById('bigCnt');
+    if(c) c.textContent = plainLen(v) + ' 字';
+  }
+  render(); save();
+}
+
+/* 数组字段增删 */
+function lineInsert(path, idx){
+  var arr = getPath(path);
+  if(!Array.isArray(arr)) return;
+  arr.splice(idx + 1, 0, '');
+  renderForm(); save();
+  var nx = document.querySelector('#formRoot [data-rte="'+path+'.'+(idx+1)+'"]');
+  if(nx){ nx.focus(); caretEnd(nx); }
+}
+function lineRemove(path, idx){
+  var arr = getPath(path);
+  if(!Array.isArray(arr)) return;
+  if(arr.length <= 1) arr[0] = '';
+  else arr.splice(idx, 1);
+  renderForm(); save(); render();
+}
+function caretEnd(el){
+  try{
+    var r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }catch(e){}
+}
+
+/* 回车：单行字段不换行；「一行一条」里回车 = 新增下一条 */
+document.addEventListener('keydown', function(e){
+  var t = e.target;
+  if(!t || !t.dataset || !t.dataset.rte) return;
+  if(e.key !== 'Enter') return;
+  if(t.id === 'bigInput') return;          /* 大窗口里回车正常换行 */
+  if(t.dataset.line){
+    e.preventDefault();
+    lineInsert(t.dataset.line, +t.dataset.li);
+    return;
+  }
+  e.preventDefault();
+}, true);
+
+/* 中文输入法：拼字过程中不回写，避免打断候选词 */
+var RTE_IME = false;
+document.addEventListener('compositionstart', function(e){
+  if(e.target && e.target.dataset && e.target.dataset.rte) RTE_IME = true;
+}, true);
+document.addEventListener('compositionend', function(e){
+  if(e.target && e.target.dataset && e.target.dataset.rte){ RTE_IME = false; syncRte(e.target); }
+}, true);
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(t && t.dataset && t.dataset.rte){ if(!RTE_IME) syncRte(t); }
+}, true);
+/* 粘贴一律转纯文本，防止把网页样式带进来 */
+document.addEventListener('paste', function(e){
+  var t = e.target;
+  if(!t || !t.dataset || !t.dataset.rte) return;
+  e.preventDefault();
+  var txt = (e.clipboardData || window.clipboardData).getData('text/plain');
+  if(txt) document.execCommand('insertText', false, txt);
+}, true);
+
+/* ---------- 选中文字后浮出的 B / I 小工具条 ---------- */
+var rteHost = null, rteBarT = null;
+
+function rteBarEl(){ return document.getElementById('rteBar'); }
+function rteHide(){
+  var b = rteBarEl(); if(b) b.style.display = 'none';
+  rteHost = null;
+}
+/* 选区两端共同的 <b>/<i> 祖先（用于判断"已加粗/已斜体"，再点一次取消） */
+function rteSharedWrap(range, host){
+  function chain(n){ var a = []; while(n && n !== host){ a.push(n); n = n.parentNode; } return a; }
+  var ca = chain(range.startContainer), cb = chain(range.endContainer);
+  for(var i = 0; i < ca.length; i++){
+    var e = ca[i];
+    if(e.nodeType === 1 && (e.tagName === 'B' || e.tagName === 'I') && cb.indexOf(e) >= 0) return e;
+  }
+  return null;
+}
+function rteBarUpdate(){
+  var bar = rteBarEl();
+  if(!bar) return;
+  var sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0 || sel.isCollapsed){ rteHide(); return; }
+  var range = sel.getRangeAt(0);
+  var n = range.commonAncestorContainer;
+  var box = (n.nodeType === 1) ? n : n.parentNode;
+  var rte = (box && box.closest) ? box.closest('.rte') : null;
+  if(!rte){ rteHide(); return; }
+  var rect = range.getBoundingClientRect();
+  if(!rect || (!rect.width && !rect.height)){ rteHide(); return; }
+  rteHost = rte;
+  bar.style.display = 'flex';
+  var bw = bar.offsetWidth, bh = bar.offsetHeight;
+  var x = rect.left + rect.width / 2 - bw / 2;
+  var y = rect.top - bh - 8;
+  if(y < 6) y = rect.bottom + 8;
+  x = Math.max(6, Math.min(x, window.innerWidth - bw - 6));
+  y = Math.max(6, Math.min(y, window.innerHeight - bh - 6));
+  bar.style.left = x + 'px';
+  bar.style.top = y + 'px';
+  var w = rteSharedWrap(range, rte);
+  bar.querySelector('[data-cmd="b"]').classList.toggle('on', !!w && w.tagName === 'B');
+  bar.querySelector('[data-cmd="i"]').classList.toggle('on', !!w && w.tagName === 'I');
+}
+document.addEventListener('selectionchange', function(){
+  if(rteBarT) clearTimeout(rteBarT);
+  rteBarT = setTimeout(rteBarUpdate, 12);
+});
+window.addEventListener('scroll', function(){ if(rteHost) rteBarUpdate(); else rteHide(); }, true);
+window.addEventListener('resize', function(){ if(rteHost) rteBarUpdate(); else rteHide(); });
+
+/* 加粗 / 斜体；已在同一样式内则取消 */
+function rteToggle(cmd){
+  var host = rteHost;
+  if(!host) return;
+  var sel = window.getSelection();
+  if(!sel || sel.rangeCount === 0) return;
+  var range = sel.getRangeAt(0);
+  if(range.collapsed || !host.contains(range.commonAncestorContainer)) return;
+  var want = (cmd === 'b') ? 'B' : 'I';
+  var wrap = rteSharedWrap(range, host);
+  var holder = document.createElement('div');
+  holder.appendChild(range.cloneContents());
+  var inner = rteCleanNode(holder);
+
+  if(wrap && wrap.tagName === want){
+    /* 取消：把 wrap 按选区切成「前 / 中 / 后」，只让中间那段脱掉标签，前后保留原样式 */
+    var tagL = want.toLowerCase();
+    var openT = '<' + tagL + '>', closeT = '</' + tagL + '>';
+    var rPre = document.createRange(); rPre.selectNodeContents(wrap);
+    rPre.setEnd(range.startContainer, range.startOffset);
+    var preHtml = rteCleanNode(rPre.cloneContents());
+    var rPost = document.createRange(); rPost.selectNodeContents(wrap);
+    rPost.setStart(range.endContainer, range.endOffset);
+    var postHtml = rteCleanNode(rPost.cloneContents());
+
+    var mk = 'mk' + (window.__rteSeq = (window.__rteSeq || 0) + 1);
+    var html = (preHtml ? openT + preHtml + closeT : '')
+             + '<span data-m="' + mk + '">' + inner + '</span>'
+             + (postHtml ? openT + postHtml + closeT : '');
+    var par = wrap.parentNode;
+    if(!par) return;
+    var box = document.createElement('span');
+    box.innerHTML = html;
+    while(box.firstChild) par.insertBefore(box.firstChild, wrap);
+    par.removeChild(wrap);
+
+    var mark = par.querySelector('[data-m="' + mk + '"]');
+    if(mark){
+      var fst = mark.firstChild, lst = mark.lastChild, par2 = mark.parentNode;
+      while(mark.firstChild) par2.insertBefore(mark.firstChild, mark);
+      par2.removeChild(mark);
+      if(fst && lst){
+        var rr = document.createRange();
+        rr.setStartBefore(fst);
+        rr.setEndAfter(lst);
+        sel.removeAllRanges();
+        sel.addRange(rr);
+      }
+    }
+  } else {
+    range.deleteContents();
+    var el = document.createElement(want);
+    el.innerHTML = inner;
+    range.insertNode(el);
+    var r2 = document.createRange();
+    r2.selectNodeContents(el);
+    sel.removeAllRanges();
+    sel.addRange(r2);
+  }
+  syncRte(host);
+  rteHost = host;
+  setTimeout(rteBarUpdate, 0);
+}
+(function bindRteBar(){
+  var bar = rteBarEl();
+  if(!bar) return;
+  /* 按下时阻止默认，保住选区 */
+  bar.addEventListener('mousedown', function(e){ e.preventDefault(); });
+  bar.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-cmd]');
+    if(!b) return;
+    rteToggle(b.dataset.cmd);
+  });
+})();
+/* 点别处收起浮条 */
+document.addEventListener('mousedown', function(e){
+  var bar = rteBarEl();
+  if(bar && !bar.contains(e.target)){
+    var onRte = e.target.closest && e.target.closest('.rte');
+    if(!onRte) rteHide();
+  }
+}, true);
+
+function walk(obj, path, out, key, arrIdx){
+  if(obj===null || obj===undefined) return out;
+  if(typeof obj === 'string'){
+    out.push(fieldInput(path, obj, key, arrIdx)); return out;
+  }
+  if(Array.isArray(obj)){
+    if(obj.length && typeof obj[0] === 'string'){
+      out.push(lineArrInput(path, obj, key)); return out;
+    }
+    if(obj.length && Array.isArray(obj[0])){
+      obj.forEach(function(row, j){
+        out.push('<div class="blkcard"><div class="bh"><b>第 '+(j+1)+' 行</b><span class="sp"></span>'
+          + '<button data-act="rm" data-path="'+path+'" data-idx="'+j+'">删除</button></div><div class="bb">');
+        row.forEach(function(c, k){
+          out.push('<div class="fld"><label>'+(LB['c'+(k+1)]||('第'+(k+1)+'列'))+'</label>'
+            + '<div class="rte" contenteditable="true" spellcheck="false" role="textbox"'
+            + ' data-rte="'+path+'.'+j+'.'+k+'" id="f_'+path.replace(/\./g,'_')+'_'+j+'_'+k+'">'
+            + rteHtml(c)+'</div></div>');
+        });
+        out.push('</div></div>');
+      });
+      out.push('<button data-act="add" data-path="'+path+'" style="width:100%;margin-bottom:8px">+ 新增一行</button>');
+      return out;
+    }
+    obj.forEach(function(o, j){
+      out.push('<div class="blkcard"><div class="bh"><b>'+label(path,key,j)+'</b><span class="sp"></span>'
+        + '<button data-act="rm" data-path="'+path+'" data-idx="'+j+'">删除</button></div><div class="bb">');
+      walk(o, path+'.'+j, out, key, j);
+      out.push('</div></div>');
+    });
+    out.push('<button data-act="add" data-path="'+path+'" style="width:100%;margin-bottom:8px">+ 新增一条</button>');
+    return out;
+  }
+  if(typeof obj === 'object'){
+    for(var k in obj){ if(k==='type') continue; walk(obj[k], path+'.'+k, out, k, null); }
+    return out;
+  }
+  out.push(fieldInput(path, String(obj), key, arrIdx));
+  return out;
+}
+
+function renderForm(){
+  var root = document.getElementById('formRoot'), h = '';
+
+  h += '<div class="sec"><div class="hd" data-jump="hero">页首</div>';
+  h += '<div class="rtehint">任意一栏都能当富文本用：<b>选中几个字</b>旁边就浮出 '
+     + '<b>B</b>（加粗）和 <b>I</b>（斜体强调）两个小按钮。长句可点栏名右侧的「放大 ⤢」居中大窗口编辑。</div>';
+  WALK_TYPE = '';
+  var tmp = []; walk(S.data.hero, 'hero', tmp, 'hero');
+  h += tmp.join('') + '</div>';
+
+  h += '<div class="sec"><div class="hd">内容块</div>';
+  (S.data.blocks||[]).forEach(function(b,i){
+    h += '<div class="blkcard" data-jump="blocks.'+i+'"><div class="bh">'
+      + '<b>' + (b.no? b.no+' ' : '') + (b.cn || b.type).toString().replace(/<[^>]+>/g,'').slice(0,16) + '</b>'
+      + '<span class="ty">' + (TYPE_NAME[b.type]||b.type) + '</span><span class="sp"></span>'
+      + '<button data-act="up" data-idx="'+i+'" title="上移">↑</button>'
+      + '<button data-act="down" data-idx="'+i+'" title="下移">↓</button>'
+      + '<button data-act="del" data-idx="'+i+'" title="删除">×</button>'
+      + '</div><div class="bb">';
+    WALK_TYPE = b.type || '';
+    var t2 = []; walk(b, 'blocks.'+i, t2, 'block');
+    h += t2.join('') + '</div></div>';
+  });
+  h += '</div>';
+
+  h += '<div class="sec"><div class="hd" data-jump="foot">页脚</div>';
+  WALK_TYPE = '';
+  var t3 = []; walk(S.data.foot, 'foot', t3, 'foot');
+  h += t3.join('') + '</div>';
+
+  root.innerHTML = h;
+}
+
+/* ==================================================================
+   6. 编辑事件
+   ================================================================== */
+function setPath(path, value){
+  var ks = path.split('.'), o = S.data;
+  for(var i=0;i<ks.length-1;i++){ o = o[ks[i]]; if(!o) return; }
+  o[ks[ks.length-1]] = value;
+}
+function getPath(path){
+  var ks = path.split('.'), o = S.data;
+  for(var i=0;i<ks.length-1;i++){ o = o[ks[i]]; if(!o) return ''; }
+  return o[ks[ks.length-1]];
+}
+
+document.addEventListener('input', function(e){
+  var t = e.target;
+  if(t.dataset && t.dataset.path){
+    var v = t.value;
+    if(t.dataset.join) v = v.split('\n').map(function(x){return x.replace(/\s+$/,'')});
+    setPath(t.dataset.path, v);
+    render(); save();
+  }
+  if(t.dataset && t.dataset.var){
+    S.style[t.dataset.var] = t.value;
+    applyStyle(); save();
+  }
+});
+
+/* ---------- 字号 / logo / 背景图 控件事件 ---------- */
+FS_KEYS.forEach(function(k){
+  var el = document.getElementById(FS_IDS[k]);
+  if(!el) return;
+  el.addEventListener('input', function(){
+    var v = this.value;
+    var link = document.getElementById('fsLink');
+    if(link && link.checked){
+      FS_KEYS.forEach(function(x){ S.style[x] = v; });
+    } else {
+      S.style[k] = v;
+    }
+    applyStyle(); save();
+  });
+});
+
+(function(){
+  var lk = document.getElementById('fsLink');
+  if(lk) lk.addEventListener('change', function(){ syncFSLock(); save(); });
+})();
+
+document.querySelectorAll('#fsPre button').forEach(function(b){
+  b.addEventListener('click', function(){
+    var v = b.dataset.fs;
+    FS_KEYS.forEach(function(x){ S.style[x] = v; });
+    applyStyle(); save();
+  });
+});
+
+(function(){
+  var lg = document.getElementById('logoRange');
+  if(lg) lg.addEventListener('input', function(){
+    S.style['--logo-h'] = this.value; applyStyle(); save();
+  });
+})();
+
+(function(){
+  var pick = document.getElementById('btnBgPick');
+  var clear = document.getElementById('btnBgClear');
+  var fi = document.getElementById('bgFile');
+  if(pick) pick.addEventListener('click', function(){ fi.click(); });
+  if(fi) fi.addEventListener('change', function(e){
+    var f = e.target.files && e.target.files[0];
+    if(!f) return;
+    compressImage(f, function(url){
+      S.style['--bgimg']  = url;
+      S.style['--bgname'] = f.name;
+      applyStyle(); save();
+    });
+    this.value = '';
+  });
+  if(clear) clear.addEventListener('click', function(){
+    S.style['--bgimg'] = ''; S.style['--bgname'] = '';
+    applyStyle(); save();
+  });
+
+  var rg = document.getElementById('bgRange');
+  if(rg) rg.addEventListener('change', function(){
+    S.style['--bgrange'] = this.value; applyStyle(); save();
+  });
+  var ft = document.getElementById('bgFit');
+  if(ft) ft.addEventListener('change', function(){
+    S.style['--bgfit'] = this.value; applyStyle(); save();
+  });
+  var op = document.getElementById('bgOp');
+  if(op) op.addEventListener('input', function(){
+    S.style['--bgop'] = this.value; applyStyle(); save();
+  });
+  var mk = document.getElementById('bgMask');
+  if(mk) mk.addEventListener('input', function(){
+    S.style['--bgmask'] = this.value; applyStyle(); save();
+  });
+})();
+
+document.getElementById('formRoot').addEventListener('click', function(e){
+  /* 放大编辑 */
+  var mg = e.target.closest('button[data-big]');
+  if(mg){ e.preventDefault(); bigOpen(mg.dataset.big); return; }
+  /* 一行一条：删 / 增 */
+  var rm = e.target.closest('button[data-lnrm]');
+  if(rm){ e.preventDefault(); lineRemove(rm.dataset.lnrm, +rm.dataset.idx); return; }
+  var ad = e.target.closest('button[data-lnadd]');
+  if(ad){
+    e.preventDefault();
+    var arr0 = getPath(ad.dataset.lnadd) || [];
+    lineInsert(ad.dataset.lnadd, arr0.length - 1);
+    return;
+  }
+
+  var b = e.target.closest('button[data-act]'); if(!b) return;
+  var act = b.dataset.act;
+  var arrPath = b.dataset.path, idx = +b.dataset.idx;
+  if(act==='add' || act==='rm'){
+    var ks = arrPath.split('.'), o = S.data;
+    for(var i=0;i<ks.length-1;i++) o = o[ks[i]];
+    var arr = o[ks[ks.length-1]];
+    if(act==='rm'){ arr.splice(idx,1); }
+    else{
+      var proto = arr.length ? clone(arr[arr.length-1]) : {};
+      if(typeof proto === 'object' && !Array.isArray(proto)){
+        for(var k in proto) if(typeof proto[k]==='string') proto[k]='';
+      }
+      arr.push(proto);
+    }
+  } else {
+    var blocks = S.data.blocks;
+    if(act==='del'){ blocks.splice(idx,1); }
+    if(act==='up' && idx>0){ var a=blocks[idx-1]; blocks[idx-1]=blocks[idx]; blocks[idx]=a; }
+    if(act==='down' && idx<blocks.length-1){ var c=blocks[idx+1]; blocks[idx+1]=blocks[idx]; blocks[idx]=c; }
+  }
+  renderForm(); render(); save();
+});
+
+/* ==================================================================
+   6b. 表单 → 预览 定位联动
+   ================================================================== */
+var JUMP = { on:true, key:'' };
+
+/* 路径 -> 预览节点
+   策略：精确命中 → 逐级去掉末段收窄（blocks.3.items.1.bullets → blocks.3.items.1 → …）
+        → 最后才退到整块 / 页首 / 页脚。
+   之所以要逐级收窄，是为了让「要点」这类数组字段落到底层条目上，
+   而不是一路掉到整块，导致看起来像"上级模块被挪过来了"。 */
+function jumpTarget(path){
+  if(!path) return null;
+  var p = String(path), guard = 0, el = null;
+  while(p && guard++ < 14){
+    try{ el = document.querySelector('#paper [data-f="' + p.replace(/"/g,'') + '"]'); }catch(e){ el = null; }
+    if(el) return el;
+    var i = p.lastIndexOf('.');
+    if(i < 0) break;
+    p = p.slice(0, i);
+  }
+  var m = String(path).match(/^blocks\.(\d+)/);
+  if(m){
+    return document.querySelector('#paper [data-bid="' + m[1] + '"]')
+        || document.querySelector('#paper [data-f^="blocks.' + m[1] + '."]');
+  }
+  if(path.indexOf('hero') === 0) return document.querySelector('#paper [data-bid="hero"]');
+  if(path.indexOf('foot') === 0) return document.querySelector('#paper [data-bid="foot"]');
+  return null;
+}
+
+/* 在预览滚动区内把元素滚到纵向居中（预览有 scale()，必须按 rect 换算）
+   —— 已处在舒适区就不动，避免"哆嗦一下又回来"的观感；
+   —— 平滑滚动结束后做一次落点校正，抵消渲染导致的版面位移。 */
+var jumpSeq = 0, jumpSettleT = [];
+function jumpTo(el, smooth){
+  if(!el) return;
+  var stage = document.getElementById('stage');
+  if(!stage) return;
+  var eR = el.getBoundingClientRect();
+  if(!eR.height && !eR.width) return;
+  var H = stage.clientHeight;
+  var stR = stage.getBoundingClientRect();
+  var vTop = eR.top - stR.top, vBot = vTop + eR.height;
+
+  /* 目标已经在视野中部且不太高：不滚 */
+  if(eR.height < H * 0.55 && vTop >= H * 0.16 && vBot <= H * 0.84) return;
+
+  var calm = function(){
+    var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    var top = stage.scrollTop + (r.top - s.top) - stage.clientHeight / 2 + r.height / 2;
+    var max = Math.max(0, stage.scrollHeight - stage.clientHeight);
+    return Math.max(0, Math.min(top, max));
+  };
+
+  var seq = ++jumpSeq;
+  var want = calm();
+  try{ stage.scrollTo({ top: want, behavior: smooth ? 'smooth' : 'auto' }); }
+  catch(e){ stage.scrollTop = want; }
+
+  jumpSettleT.forEach(clearTimeout); jumpSettleT = [];
+  if(smooth){
+    [320, 620].forEach(function(ms){
+      jumpSettleT.push(setTimeout(function(){
+        if(seq !== jumpSeq) return;
+        var w = calm();
+        if(Math.abs(stage.scrollTop - w) > 18) stage.scrollTop = w;
+      }, ms));
+    });
+  }
+}
+
+function clearJumpHi(){
+  document.querySelectorAll('#paper .jump-hi').forEach(function(x){ x.classList.remove('jump-hi') });
+  document.querySelectorAll('#paper .jump-block-hi').forEach(function(x){ x.classList.remove('jump-block-hi') });
+}
+
+/* render() 会重建 #paper，所以每次渲染后要把当前字段的高亮补回去 */
+function applyJumpHi(){
+  clearJumpHi();
+  if(!JUMP.on || !JUMP.key) return;
+  var t = jumpTarget(JUMP.key);
+  if(t) t.classList.add('jump-hi');
+}
+
+/* 点块标题：把整块底色提亮一下再滚过去 */
+function flashBlock(i){
+  clearJumpHi();
+  var els = document.querySelectorAll('#paper [data-f^="blocks.' + i + '."]');
+  els.forEach(function(x){ x.classList.add('jump-block-hi') });
+  setTimeout(function(){ els.forEach(function(x){ x.classList.remove('jump-block-hi') }); }, 1500);
+}
+
+(function bindJump(){
+  var root = document.getElementById('formRoot');
+  if(!root) return;
+
+  /* 输入框获得焦点 -> 定位 */
+  root.addEventListener('focusin', function(e){
+    if(!JUMP.on) return;
+    var d = (e.target && e.target.dataset) ? e.target.dataset : {};
+    var p = d.path || d.rte || '';
+    if(!p) return;
+    JUMP.key = p;
+    var el = jumpTarget(p);
+    if(!el) return;
+    applyJumpHi();
+    jumpTo(el, true);
+  });
+
+  /* 点输入框（已聚焦时不会再触发 focusin） -> 也定位 */
+  root.addEventListener('mousedown', function(e){
+    if(!JUMP.on) return;
+    var d2 = (e.target && e.target.dataset) ? e.target.dataset : {};
+    var p = d2.path || d2.rte || '';
+    if(!p || p === JUMP.key) return;
+    JUMP.key = p;
+  }, true);
+
+  /* 点「页首 / 页脚」标题、点内容块卡片标题行 -> 滚到该区域 */
+  root.addEventListener('click', function(e){
+    if(e.target.closest('button')) return;          /* 不干扰 上移/下移/删除 */
+    var j = e.target.closest('[data-jump]');
+    if(!j) return;
+    var key = j.dataset.jump, m = key.match(/^blocks\.(\d+)$/);
+    var el = jumpTarget(key);
+    if(!el) return;
+    if(m){ JUMP.key = ''; flashBlock(m[1]); }
+    else  { JUMP.key = ''; clearJumpHi(); }
+    jumpTo(el, true);
+  });
+
+  /* 开关 */
+  var tg = document.getElementById('jumpFollow');
+  if(tg){
+    var saved = null;
+    try{ saved = localStorage.getItem('st_jump_follow'); }catch(e){}
+    JUMP.on = (saved === null) ? true : (saved === '1');
+    tg.checked = JUMP.on;
+    tg.addEventListener('change', function(){
+      JUMP.on = this.checked;
+      try{ localStorage.setItem('st_jump_follow', JUMP.on ? '1' : '0'); }catch(e){}
+      if(!JUMP.on) clearJumpHi();
+    });
+  }
+})();
+
+/* ==================================================================
+   7. 模板切换 + 内容变体
+   ================================================================== */
+function tplVars(k){
+  var t = TPL[k || S.tpl];
+  return (t && t.vars && t.vars.length) ? t.vars : null;
+}
+function varEntry(vid){
+  var vs = tplVars();
+  if(!vs) return null;
+  for(var i = 0; i < vs.length; i++) if(vs[i].id === vid) return vs[i];
+  return null;
+}
+/* 换模板时重置变体状态：回到首个变体，清掉旧变体缓存 */
+function resetVarState(){
+  var vs = tplVars();
+  S.vr = vs ? vs[0].id : '';
+  S.vstore = {};
+}
+/* 切换变体：先存当前变体的改动，再装目标变体（有缓存就用缓存） */
+function switchVar(vid){
+  var vs = tplVars();
+  if(!vs || vid === S.vr) return;
+  var hit = varEntry(vid);
+  if(!hit) return;
+  if(S.vr) S.vstore[S.vr] = { d: clone(S.data), n: clone(S.notes) };
+  S.vr = vid;
+  var cache = S.vstore[vid];
+  S.data  = cache ? clone(cache.d) : clone(hit.data);
+  S.notes = cache ? clone(cache.n) : {};
+  JUMP.key = '';
+  renderVarBar(); renderForm(); render(); renderNoteList(); paintNoteCount(); save();
+}
+function renderVarBar(){
+  var bar = document.getElementById('varBar');
+  if(!bar) return;
+  var vs = tplVars();
+  if(!vs || vs.length < 2){ bar.classList.add('hide'); bar.innerHTML = ''; return; }
+  bar.classList.remove('hide');
+  var h = '<span class="vl">内容版本</span>';
+  vs.forEach(function(v){
+    h += '<button data-vid="' + v.id + '"' + (v.id === S.vr ? ' class="on"' : '') + '>'
+       + v.label + '</button>';
+  });
+  bar.innerHTML = h;
+}
+
+function renderTplGrid(){
+  var g = document.getElementById('tplGrid'), h = '';
+  for(var k in TPL){
+    h += '<div class="tpl'+(k===S.tpl?' on':'')+'" data-tpl="'+k+'">'
+      + '<div class="sw"><i></i><u></u></div>'
+      + '<div class="nm">'+TPL[k].name+'<br><span style="color:#B0AA9C">'+TPL[k].desc+'</span>'
+      + ((TPL[k].vars && TPL[k].vars.length > 1)
+          ? '<br><span class="vc">'+TPL[k].vars.length+' 个版本</span>' : '')
+      + '</div></div>';
+  }
+  g.innerHTML = h;
+}
+document.getElementById('tplGrid').addEventListener('click', function(e){
+  var el = e.target.closest('[data-tpl]'); if(!el) return;
+  var k = el.dataset.tpl; if(k===S.tpl) return;
+  uiConfirm('切换到「' + TPL[k].name + '」后，当前模板里改过的文字会被替换。\n'
+          + '想留住现在这一版，先点顶栏「保存工程」导出一份 .json 备份。',
+            '切换模板').then(function(ok){
+    if(!ok) return;
+    S.tpl = k; resetVarState(); S.data = clone(TPL[k].data); S.notes = {};
+    renderTplGrid(); renderVarBar(); renderForm(); render(); save(); paintNoteCount();
+  });
+});
+
+document.getElementById('varBar').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-vid]');
+  if(!b) return;
+  switchVar(b.dataset.vid);
+});
+
+/* ==================================================================
+   8. 批注
+   ================================================================== */
+var pop = document.getElementById('notePop'), curKey = null;
+
+function locator(el){
+  var f = el.closest('[data-f]');
+  if(f) return {key:f.dataset.f, el:f, scope:'field'};
+  var b = el.closest('[data-bid]');
+  if(b) return {key:'B:'+b.dataset.bid, el:b, scope:'block'};
+  return null;
+}
+function labelOf(key){
+  if(key.indexOf('B:')===0){
+    var i = key.slice(2);
+    if(i==='hero') return '页首';
+    if(i==='foot') return '页脚';
+    var b = (S.data.blocks||[])[+i];
+    return '区块 '+(+i+1)+(b? '（'+(TYPE_NAME[b.type]||'')+'）':'');
+  }
+  var ks = key.split('.'), out = [];
+  ks.forEach(function(k,i){
+    if(/^\d+$/.test(k)) out.push('第'+(+k+1)+'项');
+    else out.push(LB[k]||k);
+  });
+  return out.join(' / ');
+}
+
+document.getElementById('paper').addEventListener('click', function(e){
+  if(!S.adv) return;                 /* 批注仅高级模式可用 */
+  var r = locator(e.target); if(!r) return;
+  curKey = r.key;
+  document.querySelectorAll('#paper .fld-hi').forEach(function(x){x.classList.remove('fld-hi')});
+  r.el.classList.add('fld-hi');
+  document.getElementById('npLabel').textContent = '批注：' + labelOf(r.key);
+  document.getElementById('npText').value = (S.notes[r.key] && S.notes[r.key].text) || '';
+  var rect = r.el.getBoundingClientRect();
+  pop.style.display = 'block';
+  var top = rect.bottom + 8, left = Math.min(rect.left, window.innerWidth - 330);
+  if(top + 210 > window.innerHeight) top = Math.max(60, rect.top - 218);
+  pop.style.top = top + 'px'; pop.style.left = Math.max(10,left) + 'px';
+  document.getElementById('npText').focus();
+});
+
+document.getElementById('npSave').addEventListener('click', function(){
+  var v = document.getElementById('npText').value.trim();
+  if(v){ S.notes[curKey] = {text:v, label:labelOf(curKey), ts:Date.now()}; }
+  else { delete S.notes[curKey]; }
+  pop.style.display='none';
+  document.querySelectorAll('#paper .fld-hi').forEach(function(x){x.classList.remove('fld-hi')});
+  paintNotes(); paintNoteCount(); renderNoteList(); save();
+});
+document.getElementById('npDel').addEventListener('click', function(){
+  delete S.notes[curKey]; pop.style.display='none';
+  paintNotes(); paintNoteCount(); renderNoteList(); save();
+});
+document.getElementById('npCancel').addEventListener('click', function(){
+  pop.style.display='none';
+  document.querySelectorAll('#paper .fld-hi').forEach(function(x){x.classList.remove('fld-hi')});
+});
+
+function paintNotes(){
+  document.querySelectorAll('#paper [data-note-hover]').forEach(function(x){x.removeAttribute('data-note-hover')});
+  document.querySelectorAll('#paper [data-note]').forEach(function(x){x.removeAttribute('data-note')});
+  document.querySelectorAll('#paper .blk-mark').forEach(function(x){x.classList.remove('blk-mark')});
+  if(!S.adv) return;                 /* 批注标记仅高级模式可见，数据保留不删 */
+  for(var k in S.notes){
+    var el = (k.indexOf('B:')===0)
+      ? document.querySelector('#paper [data-bid="'+k.slice(2)+'"]')
+      : document.querySelector('#paper [data-f="'+k+'"]');
+    if(!el) continue;
+    if(k.indexOf('B:')===0) el.classList.add('blk-mark');
+    else { el.setAttribute('data-note-hover','1'); el.setAttribute('data-note','1'); }
+  }
+}
+function paintNoteCount(){
+  document.getElementById('noteCount').textContent = Object.keys(S.notes).length;
+}
+
+/* 高级模式开关联动：批注入口 / 批注面板 / 批注标记 / 气泡 一起显隐 */
+function applyAdvVisibility(){
+  var adv = !!S.adv;
+  var btnN = document.getElementById('tabBtnNotes');
+  var panelN = document.getElementById('tabNotes');
+  var btnE = document.querySelector('.panel-tabs button[data-tab="edit"]');
+
+  if(btnN) btnN.classList.toggle('hide', !adv);
+
+  if(!adv){
+    /* 收起：若正停在批注页，切回编辑 */
+    if(btnN && btnN.classList.contains('on')){
+      btnN.classList.remove('on');
+      if(btnE) btnE.classList.add('on');
+      document.getElementById('tabEdit').classList.remove('hide');
+    }
+    if(panelN) panelN.classList.add('hide');
+    var pop = document.getElementById('notePop');
+    if(pop) pop.style.display = 'none';
+    document.querySelectorAll('#paper .fld-hi').forEach(function(x){ x.classList.remove('fld-hi') });
+  }
+  paintNotes();
+  paintNoteCount();
+}
+function renderNoteList(){
+  var box = document.getElementById('noteList'), keys = Object.keys(S.notes);
+  document.getElementById('noteEmpty').style.display = keys.length? 'none':'block';
+  box.innerHTML = keys.map(function(k,i){
+    var n = S.notes[k];
+    return '<div class="note" data-k="'+k+'"><button class="nx" data-del="'+k+'">×</button>'
+      + '<div class="nl">'+(i+1)+'. '+esc(n.label||labelOf(k))+'</div>'
+      + '<div class="nt">'+esc(n.text)+'</div></div>';
+  }).join('');
+}
+document.getElementById('noteList').addEventListener('click', function(e){
+  var d = e.target.closest('[data-del]');
+  if(d){ delete S.notes[d.dataset.del]; renderNoteList(); paintNotes(); paintNoteCount(); save(); return; }
+  var n = e.target.closest('[data-k]'); if(!n) return;
+  var k = n.dataset.k;
+  var el = (k.indexOf('B:')===0)
+    ? document.querySelector('#paper [data-bid="'+k.slice(2)+'"]')
+    : document.querySelector('#paper [data-f="'+k+'"]');
+  if(el){ el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.classList.add('fld-hi'); setTimeout(function(){el.classList.remove('fld-hi')},1600); }
+});
+document.getElementById('btnClearNotes').addEventListener('click', function(){
+  uiConfirm('清空全部批注？此操作不能撤销。', '清空批注').then(function(ok){
+    if(!ok) return;
+    S.notes = {}; renderNoteList(); paintNotes(); paintNoteCount(); save();
+  });
+});
+document.getElementById('btnCopyNotes').addEventListener('click', function(){
+  var keys = Object.keys(S.notes);
+  if(!keys.length){
+    uiAlert('还没有批注。\n在右侧预览里点任意一行文字或区块，就能写下「这里要改成什么」。', '暂无批注');
+    return;
+  }
+  var t = '【海报修改批注】模板：' + TPL[S.tpl].name + '\n时间：' +
+    new Date().toLocaleString('zh-CN') + '\n\n';
+  keys.forEach(function(k,i){
+    t += (i+1) + '. ' + (S.notes[k].label || labelOf(k)) + '\n   → ' + S.notes[k].text + '\n\n';
+  });
+  var ta = document.createElement('textarea');
+  ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  var okCopy = false;
+  try{ okCopy = document.execCommand('copy'); }catch(e){ okCopy = false; }
+  document.body.removeChild(ta);
+  if(okCopy) uiAlert('已复制 ' + keys.length + ' 条批注，直接粘贴给我即可。', '已复制');
+  else uiAlert('浏览器拦住了自动复制。请改用「保存工程」导出 .json 发我，或手动抄一下。', '复制失败');
+});
+
+/* ==================================================================
+   9. 缩放
+   ================================================================== */
+function setZoom(z){
+  var w = document.getElementById('paper').offsetWidth || 986;
+  document.getElementById('paperWrap').style.transform = 'scale('+z+')';
+  document.getElementById('paperWrap').style.height = (document.getElementById('paper').offsetHeight*z)+'px';
+  document.getElementById('sizeInfo').dataset.zoom = z;
+}
+function fitZoom(){
+  var st = document.getElementById('stage');
+  var avail = st.clientWidth - 80;
+  var z = Math.min(1, avail/986);
+  z = Math.max(0.3, Math.round(z*100)/100);
+  setZoom(z);
+}
+document.getElementById('zoomFit').onclick = fitZoom;
+document.getElementById('zoom50').onclick = function(){ setZoom(0.5); };
+document.getElementById('zoom100').onclick = function(){ setZoom(1); };
+window.addEventListener('resize', fitZoom);
+
+/* ==================================================================
+   10. 导出
+   ================================================================== */
+function posterSVG(){
+  var paper = document.getElementById('paper');
+  var w = 986, h = paper.offsetHeight;
+  var css = document.getElementById('posterCSS').textContent;
+  var clone = paper.cloneNode(true);
+  clone.style.transform = 'none';
+  clone.querySelectorAll('.fld-hi').forEach(function(x){x.classList.remove('fld-hi')});
+  clone.querySelectorAll('.jump-hi').forEach(function(x){x.classList.remove('jump-hi')});
+  clone.querySelectorAll('.jump-block-hi').forEach(function(x){x.classList.remove('jump-block-hi')});
+  clone.querySelectorAll('.blk-mark').forEach(function(x){x.classList.remove('blk-mark')});
+  clone.querySelectorAll('[data-note]').forEach(function(x){x.removeAttribute('data-note')});
+  clone.querySelectorAll('[data-note-hover]').forEach(function(x){x.removeAttribute('data-note-hover')});
+  var xml = new XMLSerializer().serializeToString(clone);
+  return {w:w, h:h, svg:'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+    + '<foreignObject x="0" y="0" width="'+w+'" height="'+h+'">'
+    + '<div xmlns="http://www.w3.org/1999/xhtml"><style>'+css+'</style>'+xml+'</div>'
+    + '</foreignObject></svg>'};
+}
+
+function exportPNG(scale){
+  var d = posterSVG();
+  var img = new Image();
+  img.onload = function(){
+    var cv = document.createElement('canvas');
+    cv.width = d.w*scale; cv.height = d.h*scale;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = (S.style['--cream']||'#F5F1E9');
+    ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.drawImage(img,0,0,cv.width,cv.height);
+    try{
+      cv.toBlob(function(blob){
+        if(!blob){ uiAlert('导出失败：浏览器拒绝生成图片，请改用「打印 / PDF」。', '导出失败'); return; }
+        var a=document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = fileName() + (scale>1? '@'+scale+'x':'') + '.png';
+        a.click(); setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
+      }, 'image/png');
+    }catch(e){ uiAlert('导出失败：'+e.message+'\n请改用「打印 / PDF」。', '导出失败'); }
+  };
+  img.onerror = function(){ uiAlert('渲染失败，请改用「打印 / PDF」或换用 Chrome / Edge。', '渲染失败'); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(d.svg);
+}
+
+function fileName(){
+  var d = S.data.hero;
+  var t = String(d.title||'').replace(/<[^>]+>/g,'') + String(d.titleEm||'') + String(d.titleSuf||'');
+  return (t + '_' + (d.dateM||'')).replace(/[\\/:*?"<>|\s]/g,'');
+}
+
+document.getElementById('btnPNG').onclick = function(){
+  uiPick('导出 PNG', '选一个清晰度。发微信、朋友圈用 2x 就够；要拿去印刷选 3x。', [
+    { label:'标准 1x',  note:'986 × 高 px',   value:1 },
+    { label:'高清 2x（推荐）', note:'1972 × 高 px', value:2, primary:true },
+    { label:'印刷 3x',  note:'2958 × 高 px',  value:3 }
+  ]).then(function(v){ if(v) exportPNG(v); });
+};
+document.getElementById('btnPrint').onclick = function(){
+  var w = window.open('', '_blank');
+  var css = document.getElementById('posterCSS').textContent;
+  var html = document.getElementById('paper').outerHTML.replace(/ class="fld-hi"/g,'').replace(/ class="blk-mark"/g,'').replace(/ data-note="1"/g,'').replace(/ data-note-hover="1"/g,'');
+  w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>'+css
+    +'@page{size:986px auto;margin:0}body{margin:0}#paper{box-shadow:none}</style></head><body>'
+    + html + '</body></html>');
+  w.document.close();
+  setTimeout(function(){ w.focus(); w.print(); }, 500);
+};
+document.getElementById('btnHTML').onclick = function(){
+  var css = document.getElementById('posterCSS').textContent;
+  var html = document.getElementById('paper').outerHTML.replace(/ class="fld-hi"/g,'').replace(/ class="blk-mark"/g,'')
+    .replace(/ data-note="1"/g,'').replace(/ data-note-hover="1"/g,'')
+    .replace(/ data-f="[^"]*"/g,'').replace(/ data-bid="[^"]*"/g,'').replace(/ data-btype="[^"]*"/g,'');
+  var doc = '<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>'
+    + fileName() + '</title><style>body{margin:0;background:#F5F1E9}' + css
+    + '</style></head><body>' + html + '</body></html>';
+  dl(new Blob([doc],{type:'text/html'}), fileName()+'.html');
+};
+document.getElementById('btnJSON').onclick = function(){
+  dl(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}), fileName()+'.json');
+};
+document.getElementById('btnLoad').onclick = function(){ document.getElementById('fileInput').click(); };
+document.getElementById('fileInput').onchange = function(e){
+  var f = e.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try{
+      var o = JSON.parse(r.result);
+      if(!o.tpl || !TPL[o.tpl]) throw new Error('模板不认识');
+      S.tpl=o.tpl; S.data=normData(o.data); S.style=o.style||{}; S.notes=o.notes||{}; S.adv=!!o.adv;
+      S.vr = o.vr || ''; S.vstore = o.vstore || {};
+      var _vs2 = tplVars();
+      if(_vs2 && !varEntry(S.vr)) S.vr = _vs2[0].id;
+      if(!_vs2) S.vr = '';
+      if(S.style['--fs'] !== undefined){
+        var oldv = S.style['--fs'];
+        FS_KEYS.forEach(function(k){ if(S.style[k] === undefined) S.style[k] = oldv; });
+        delete S.style['--fs'];
+      }
+      document.getElementById('advToggle').checked = !!S.adv;
+      document.getElementById('advBox').classList.toggle('hide', !S.adv);
+      applyAdvVisibility();
+      renderTplGrid(); renderVarBar(); renderForm(); render(); renderNoteList(); paintNoteCount(); save();
+      uiAlert('已载入：' + TPL[S.tpl].name
+            + (varEntry(S.vr) ? '\n内容版本：' + varEntry(S.vr).label : ''), '工程已载入');
+    }catch(err){ uiAlert('载入失败：' + err.message, '工程载入失败'); }
+  };
+  r.readAsText(f);
+};
+function dl(blob, name){
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},3000);
+}
+
+/* ==================================================================
+   10b. 应用内弹窗（取代浏览器原生 alert / confirm）
+   ================================================================== */
+var DLG = {
+  mask:  document.getElementById('dlgMask'),
+  card:  document.getElementById('dlgCard'),
+  ic:    document.getElementById('dlgIc'),
+  title: document.getElementById('dlgTitle'),
+  msg:   document.getElementById('dlgMsg'),
+  bb:    document.getElementById('dlgBB')
+};
+var dlgResolve = null, dlgPrev = null;
+
+/* 统一开窗：按 spec 动态生成底部按钮 */
+function dlgShow(o){
+  var btns = o.buttons || [];
+  DLG.card.className = 'dlg ' + (o.kind || 'info');
+  DLG.ic.textContent = (o.kind === 'warn') ? '!' : 'i';
+  DLG.title.textContent = o.title || '提示';
+  DLG.msg.textContent = o.msg || '';
+  DLG.msg.style.display = o.msg ? '' : 'none';
+  DLG.bb.innerHTML = '';
+  DLG.bb.className = 'bb' + (o.stack ? ' stack' : '');
+  btns.forEach(function(it){
+    var b = document.createElement('button');
+    b.className = it.primary ? 'primary' : 'ghost';
+    if(it.note){
+      var t = document.createElement('span');
+      t.textContent = it.label; b.appendChild(t);
+      var n = document.createElement('span'); n.textContent = it.note; b.appendChild(n);
+    } else {
+      b.textContent = it.label;
+    }
+    b.addEventListener('click', function(){ dlgClose(it.value); });
+    DLG.bb.appendChild(b);
+  });
+  dlgPrev = document.activeElement;
+  DLG.mask.classList.remove('hide');
+  document.body.classList.add('modal-open');
+  setTimeout(function(){
+    var f = DLG.bb.querySelector('.primary') || DLG.bb.querySelector('button');
+    try{ f.focus(); }catch(e){}
+  }, 40);
+  return new Promise(function(res){ dlgResolve = res; });
+}
+function dlgClose(val){
+  if(!dlgResolve) return;
+  DLG.mask.classList.add('hide');
+  document.body.classList.remove('modal-open');
+  var r = dlgResolve; dlgResolve = null;
+  try{ if(dlgPrev && dlgPrev.focus) dlgPrev.focus(); }catch(e){}
+  r(val);
+}
+/* 确认：Promise<boolean> */
+function uiConfirm(msg, title){
+  return dlgShow({
+    kind:'warn', title: title || '请确认', msg: msg,
+    buttons: [{label:'取消', value:false}, {label:'确定', value:true, primary:true}]
+  });
+}
+/* 提示：Promise<void> */
+function uiAlert(msg, title){
+  return dlgShow({
+    kind:'info', title: title || '提示', msg: msg,
+    buttons: [{label:'知道了', value:true, primary:true}]
+  });
+}
+/* 多选一：items = [{label, note, value, primary}]，返回选中值；取消返回 null */
+function uiPick(title, msg, items){
+  var btns = items.map(function(it){
+    return { label: it.label, note: it.note || '', value: it.value, primary: !!it.primary };
+  });
+  btns.push({ label:'取消', note:'', value:null });
+  return dlgShow({ kind:'info', title: title, msg: msg, buttons: btns, stack:true });
+}
+DLG.mask.addEventListener('mousedown', function(e){ if(e.target === DLG.mask) dlgClose(null); });
+document.addEventListener('keydown', function(e){
+  if(!dlgResolve) return;
+  if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); dlgClose(null); }
+  else if(e.key === 'Enter'){
+    var f = DLG.bb.querySelector('.primary') || DLG.bb.querySelector('button');
+    if(f){ e.preventDefault(); e.stopPropagation(); f.click(); }
+  }
+}, true);
+
+/* ==================================================================
+   10c. 长文本「放大编辑」
+   ================================================================== */
+var BIG = { mask:null, input:null, path:'', orig:'', src:null };
+BIG.mask  = document.getElementById('bigMask');
+BIG.input = document.getElementById('bigInput');
+
+/* 把 blocks.5.items.2.p 翻成人话 */
+function prettyPath(path){
+  var m = /^blocks\.(\d+)(?:\.items\.(\d+))?/.exec(path || '');
+  if(!m) return path.indexOf('hero') === 0 ? '页首' : (path.indexOf('foot') === 0 ? '页脚' : '');
+  var s = '第 ' + (+m[1] + 1) + ' 块';
+  if(m[2] != null) s += ' · 第 ' + (+m[2] + 1) + ' 条';
+  return s;
+}
+function bigOpen(path){
+  if(!path) return;
+  var src = document.getElementById('f_' + path.replace(/\./g,'_'));
+  var val = getPath(path);
+  BIG.path = path; BIG.src = src; BIG.orig = String(val == null ? '' : val);
+  BIG.input.dataset.rte = path;              /* 复用同一套回写逻辑 */
+  BIG.input.innerHTML = rteHtml(val);
+  var lb = (src && src.closest('.fld') && src.closest('.fld').querySelector('label'))
+            ? src.closest('.fld').querySelector('label').textContent.replace(/放大 ⤢|[\d]+ 条/g,'').trim()
+            : '';
+  document.getElementById('bigTitle').textContent = lb || '放大编辑';
+  document.getElementById('bigSub').textContent   = prettyPath(path);
+  document.getElementById('bigCnt').textContent   = plainLen(rteHtml(val)) + ' 字';
+  BIG.mask.classList.remove('hide');
+  document.body.classList.add('modal-open');
+  setTimeout(function(){ BIG.input.focus(); caretEnd(BIG.input); }, 40);
+}
+function bigClose(keep){
+  if(!keep){
+    setPath(BIG.path, BIG.orig);
+    if(BIG.src) BIG.src.innerHTML = rteHtml(BIG.orig);
+    render(); save();
+  }
+  BIG.mask.classList.add('hide');
+  document.body.classList.remove('modal-open');
+  BIG.input.dataset.rte = '';
+  var s = BIG.src;
+  if(s){ try{ s.focus(); }catch(e){} }
+}
+document.getElementById('bigOk').addEventListener('click', function(){ bigClose(true); });
+document.getElementById('bigCancel').addEventListener('click', function(){ bigClose(false); });
+BIG.mask.addEventListener('mousedown', function(e){ if(e.target === BIG.mask) bigClose(true); });
+document.addEventListener('keydown', function(e){
+  if(BIG.mask.classList.contains('hide')) return;
+  if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); bigClose(true); }
+}, true);
+
+/* ==================================================================
+   11. 高级模式 / 标签页
+   ================================================================== */
+document.getElementById('advToggle').onchange = function(){
+  S.adv = this.checked;
+  document.getElementById('advBox').classList.toggle('hide', !S.adv);
+  applyAdvVisibility();
+  save();
+};
+document.getElementById('btnResetStyle').onclick = function(){
+  uiConfirm('配色、字号、logo 尺寸与背景图都会回退到出厂设置。\n文字内容不受影响。', '恢复默认版式')
+    .then(function(ok){ if(!ok) return; S.style = {}; applyStyle(); save(); });
+};
+document.querySelectorAll('.panel-tabs button').forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll('.panel-tabs button').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');
+    var k = b.dataset.tab;
+    document.getElementById('tabEdit').classList.toggle('hide', k!=='edit');
+    document.getElementById('tabNotes').classList.toggle('hide', k!=='notes');
+    document.getElementById('tabHelp').classList.toggle('hide', k!=='help');
+  };
+});
+
+/* ==================================================================
+   12. 启动
+   ================================================================== */
+(function init(){
+  var had = load();
+  if(!had){ S.tpl='minzh'; resetVarState(); S.data = clone(TPL.minzh.data); }
+  else if(!S.vr){ var _vs3 = tplVars(); S.vr = _vs3 ? _vs3[0].id : ''; }
+  renderTplGrid();
+  renderVarBar();
+  renderForm();
+  render();
+  renderNoteList();
+  paintNoteCount();
+  document.getElementById('advToggle').checked = !!S.adv;
+  document.getElementById('advBox').classList.toggle('hide', !S.adv);
+  applyAdvVisibility();
+  window.__READY__ = true;
+  if(location.hash === '#selftest'){
+    setTimeout(function(){
+      try{
+        var d = posterSVG();
+        var im = new Image();
+        im.onload = function(){
+          var cv = document.createElement('canvas');
+          cv.width = d.w; cv.height = d.h;
+          cv.getContext('2d').drawImage(im,0,0);
+          try{ var u = cv.toDataURL(); document.title = 'SELFTEST-OK '+u.length; }
+          catch(e){ document.title = 'SELFTEST-TAINT '+e.message; }
+        };
+        im.onerror = function(){ document.title = 'SELFTEST-IMGFAIL'; };
+        im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(d.svg);
+      }catch(e){ document.title = 'SELFTEST-ERR ' + e.message; }
+    }, 900);
+  }
+})();
+</script>
+</body>
+</html>
