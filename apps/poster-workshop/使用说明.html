@@ -234,7 +234,7 @@ td:first-child{color:var(--ink); font-weight:600}
       <span>可任意转发</span><span>不上传任何内容</span>
     </div>
   </div>
-  <div class="ver">GUIDE rev.1.0 — for APP v1.0.1</div>
+  <div class="ver">GUIDE rev.1.1 — for APP v1.1.0</div>
 </div>
 
 <div class="wrap">
@@ -537,16 +537,20 @@ td:first-child{color:var(--ink); font-weight:600}
         <div class="num">04</div>
         <div>
           <h2>改内容</h2>
-          <div class="note">Edit content · 三种输入方式</div>
+          <div class="note">Edit content · 四种输入方式</div>
         </div>
       </div>
-      <p>左栏「编辑」页从上到下是 <strong>模板 → 内容版本 → 页首 → 内容块 → 页脚</strong>，和海报从上到下的顺序一致。</p>
+      <p>左栏「编辑」页从上到下是 <strong>模板 → 内容版本 → 页首 → 内容块 → 页脚</strong>，和海报从上到下的顺序一致。<strong>也可以不回左栏，直接在海报上改。</strong></p>
 
-      <h3>三种输入方式，各管一类内容</h3>
+      <h3>四种输入方式，各管一类内容</h3>
       <div class="modes">
         <div class="mode">
+          <div class="l">直接改海报<span>EDIT IN PLACE</span></div>
+          <div class="r">顶栏勾上 <kbd>直改海报</kbd> 后，<strong>点右边海报上的字就能改</strong>，不用回左栏找。改完点空白处即生效，左栏对应框会同步。选中文字同样浮出 <kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd>。</div>
+        </div>
+        <div class="mode">
           <div class="l">普通富文本<span>RICH TEXT</span></div>
-          <div class="r">短句、标题、日期、机构名。直接改字，<strong>选中几个字</strong>就会在旁边浮出 <kbd>B</kbd> <kbd>I</kbd> 两个小按钮，点一下加粗 / 斜体，再点一下取消。<b>不用写任何代码。</b></div>
+          <div class="r">短句、标题、日期、机构名。直接改字，<strong>选中几个字</strong>就会在旁边浮出 <kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd> 三个小按钮，点一下加粗 / 斜体 / 下划线，再点一下取消。<b>不用写任何代码。</b></div>
         </div>
         <div class="mode">
           <div class="l">一行一条<span>ONE PER LINE</span></div>
@@ -558,19 +562,24 @@ td:first-child{color:var(--ink); font-weight:600}
         </div>
       </div>
 
-      <h3>怎么加粗 / 斜体（重点）</h3>
+      <div class="new">
+        <span class="lbl">默认文字会被标出来</span>
+        海报上<strong>还是模板原样的文字</strong>，会带一层淡金底 + 金线（页首深蓝区只显示金线），一眼能看出哪里还没填。你只要动过它，标记就自动消失。这个标记<strong>只在编辑时显示，不会被导出</strong>。
+      </div>
+
+      <h3>怎么加粗 / 斜体 / 下划线（重点）</h3>
       <div class="steps">
         <div class="step">
           <div class="st">先用鼠标选中要强调的那几个字</div>
-          <div class="sd">拖选即可，选中的部分会变蓝底。</div>
+          <div class="sd">拖选即可，选中的部分会变蓝底。左栏的框里、右边的海报上，都能选。</div>
         </div>
         <div class="step">
-          <div class="st">松手，旁边浮出 B 和 I</div>
+          <div class="st">松手，旁边浮出 B、I、U</div>
           <div class="sd">就浮在选区附近，不用去顶栏找按钮。</div>
         </div>
         <div class="step">
-          <div class="st">点 B 加粗，点 I 斜体</div>
-          <div class="sd">右边的海报立刻同步。想取消，把同一段字再选中，再点一次那个按钮。</div>
+          <div class="st">点 B 加粗，I 斜体，U 加下划线</div>
+          <div class="sd">海报立刻同步。想取消，把同一段字再选中，再点一次那个按钮。</div>
         </div>
       </div>
       <table>
@@ -578,6 +587,7 @@ td:first-child{color:var(--ink); font-weight:600}
         <tbody>
           <tr><td><kbd>B</kbd></td><td>加粗，颜色压深</td><td>强调关键结论、数字、结论句</td></tr>
           <tr><td><kbd>I</kbd></td><td>Georgia 斜体 + 字距略微放宽</td><td>标题里的英文强调词（如 <em style="font-family:Georgia,serif;font-style:italic;font-weight:700;color:#1F3F77">FAN</em>）、英文小标签</td></tr>
+          <tr><td><kbd>U</kbd></td><td>下划线，线色跟随文字颜色</td><td>需要圈出「重点看这一句」时；比加粗轻，不打断阅读节奏</td></tr>
         </tbody>
       </table>
       <div class="tip">
@@ -592,7 +602,9 @@ td:first-child{color:var(--ink); font-weight:600}
       <h3>增删和排序</h3>
       <ul>
         <li><strong>内容块卡片右上角</strong>有 <code>↑</code> <code>↓</code> <code>×</code>：上移、下移、删除整块</li>
-        <li>卡片底部 <strong>+ 新增一条</strong>：按同结构复制一个空块</li>
+        <li><strong>块与块之间</strong>有 <kbd>＋ 插入区块</kbd>，内容块区域底部有 <kbd>＋ 添加区块</kbd>：可选<strong>章节标题 / 信息表 / 编号条目 / 图文段 / 表格 / 条目组</strong>六种类型新建一个空区块</li>
+        <li><strong>删光了也能加回来</strong>：区块全删掉时，左侧会提示「这一页还没有内容块」，底部「＋ 添加区块」仍在，不会走进死路</li>
+        <li>卡片内部 <strong>+ 新增一条</strong>：按同结构复制一个空条目</li>
         <li><strong>表格类</strong>（行动项）：每行有「删除」，底部有「+ 新增一行」</li>
         <li><strong>一行一条的字段</strong>：回车新增、<code>×</code> 删除，顺序就是海报上的顺序</li>
       </ul>
@@ -700,6 +712,10 @@ td:first-child{color:var(--ink); font-weight:600}
         <span class="lbl">选哪个</span>
         发微信群 → <strong>PNG 2x</strong>；发邮件给领导或外方 → <strong>PDF</strong>；要交给同事接手改 → <strong>导出 HTML 或保存工程</strong>。
       </div>
+      <div class="new">
+        <span class="lbl">导出前会拦一下</span>
+        如果<strong>一处都没改过</strong>就点导出，会先弹一个确认框——因为那意味着出的是一张通用样张，不像正式通知。确认后照常导出，也可以取消回去接着改。改过任何一处就不会再拦。
+      </div>
       <div class="warn">
         <span class="lbl">导出失败怎么办</span>
         请用 <strong>Chrome 或 Edge</strong>。部分浏览器不支持把网页转成图片，会提示失败。实在导不出，改用<kbd>打印 / PDF</kbd>，这条路兼容性最好。
@@ -806,6 +822,12 @@ td:first-child{color:var(--ink); font-weight:600}
         </div>
       </div>
       <div class="faq">
+        <details><summary>点海报上的字没反应，改不了</summary>
+          <div class="a">先看顶栏的 <kbd>直改海报</kbd> 是不是被取消了——勾上之后才能在右侧直接改。另外<strong>整块大标题的外框</strong>点上去不会进入编辑，要点到字本身（光标变成竖线时就能打字）。</div>
+        </details>
+        <details><summary>海报上那些淡黄色的底纹是什么</summary>
+          <div class="a">那是提示「<strong>这处还是模板原话，没填过</strong>」。改过之后自动消失，导出时也不会带上。不想看这些提示，取消勾选顶栏的「直改海报」即可，内容不受影响。</div>
+        </details>
         <details><summary>怎么给几个字加粗？找不到按钮</summary>
           <div class="a"><strong>先在框里把那几个字选中</strong>（拖选，变蓝底），松手后旁边就会浮出 <kbd>B</kbd> <kbd>I</kbd>。不选中是不出现的——这是故意的，避免满屏按钮干扰。</div>
         </details>
@@ -880,7 +902,7 @@ td:first-child{color:var(--ink); font-weight:600}
 
 <div class="foot">
   <div class="in">
-    <div>申同海报工坊 · 使用说明　<b>对应应用 v1.0.1</b>　2026.11</div>
+    <div>申同海报工坊 · 使用说明　<b>对应应用 v1.1.0</b>　2026.11</div>
     <div>上海申同律师事务所 · 涉外法律事务部</div>
   </div>
 </div>
