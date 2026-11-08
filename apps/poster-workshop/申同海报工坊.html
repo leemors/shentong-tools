@@ -73,6 +73,38 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .varbar button.on{background:#15386F;border-color:#15386F;color:#fff;font-weight:600}
 .varbar button:hover:not(.on){background:#FBF9F3;border-color:#D9D2C2}
 
+/* 内容版本：默认折叠成一行，点开才展开 */
+.varfold{margin-top:10px}
+.varfold.hide{display:none}
+.vf-head{display:flex;align-items:center;gap:7px;width:100%;padding:7px 9px;
+  border:1px solid var(--ui-line);border-radius:7px;background:#F4F1E8;cursor:pointer;
+  font:inherit;font-size:11.5px;color:#8C877C;text-align:left;transition:.12s}
+.vf-head:hover{border-color:#D9D2C2;background:#F7F4EC}
+.vf-head b{color:#3A3F45;font-weight:600;font-size:12px}
+.vf-head .vf-n{font-size:10.5px;color:var(--ui-hint);background:#fff;
+  border:1px solid var(--ui-line);border-radius:20px;padding:0 7px;line-height:16px}
+.vf-head .sp{flex:1}
+.vf-head .vf-ar{font-style:normal;font-size:10px;color:var(--ui-hint);
+  transition:transform .15s;display:inline-block}
+.varfold.open .vf-ar{transform:rotate(180deg)}
+.vf-body{margin-top:6px}
+.vitem{display:flex;align-items:center;gap:3px;flex:1 1 62px;min-width:62px}
+.vitem>button[data-vid]{flex:1 1 auto;min-width:0}
+.vmore{flex:0 0 auto;width:20px;min-width:20px;padding:0!important;
+  border-color:transparent!important;background:transparent!important;
+  color:var(--ui-hint)!important;font-size:13px;line-height:1}
+.vmore:hover{background:#EFEAE0!important;color:#3A3F45!important}
+.vf-acts{display:flex;gap:6px;margin-top:6px}
+.vf-acts button{flex:1;padding:6px 8px;border:1px dashed var(--ui-line);border-radius:6px;
+  background:#fff;color:#6E6A60;font-size:11.5px;cursor:pointer;transition:.12s}
+.vf-acts button:hover{border-color:var(--ui-gold);background:#FBF6E8;color:#8A6D22}
+
+/* 弹窗里的单行输入（重命名 / 新建版本） */
+.dlg .mm-in{margin:12px 0 2px}
+.dlg .mm-in input{width:100%;padding:8px 11px;border:1px solid #DCD5C7;border-radius:7px;
+  font:inherit;font-size:13.5px;color:#1F2937;background:#fff;outline:none;box-sizing:border-box}
+.dlg .mm-in input:focus{border-color:#185FA5;box-shadow:0 0 0 3px rgba(24,95,165,.12)}
+
 .sec{margin-top:20px}
 .sec>.hd{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ui-hint);
   letter-spacing:1px;margin-bottom:9px}
@@ -414,30 +446,42 @@ body.modal-open .topbar,body.modal-open .app{filter:saturate(.7) brightness(.985
 /* ---- 海报直改态（顶栏「直改海报」开启时生效） ---- */
 #paper u{text-decoration:underline;text-decoration-thickness:1.5px;
   text-underline-offset:3px;text-decoration-color:currentColor}
+/* 可编辑：平时完全干净，鼠标移上去才给一点反馈 */
 #paper.editmode [data-f]{cursor:text;border-radius:2px;
-  transition:background .12s,box-shadow .12s}
-#paper.editmode [data-f]:hover{background:rgba(24,95,165,.07);
-  box-shadow:inset 0 0 0 1px rgba(24,95,165,.26)}
-#paper.editmode [data-f]:focus{outline:none;background:rgba(255,255,255,.62);
-  box-shadow:inset 0 0 0 1.5px rgba(24,95,165,.55)}
-/* 仍是模板默认文字：淡金底 + 底线，提示「这里还没改」 */
-#paper.editmode [data-f].ph{background:rgba(196,164,90,.13);
-  box-shadow:inset 0 -2px 0 rgba(196,164,90,.55)}
-#paper.editmode [data-f].ph:hover{background:rgba(196,164,90,.24)}
-#paper.editmode [data-f].ph:focus{background:rgba(255,255,255,.62);
-  box-shadow:inset 0 0 0 1.5px rgba(196,164,90,.9)}
-/* 深色页首 / 页脚上不铺底色，只留金线，免得显脏 */
-#paper.editmode .header [data-f].ph,
-#paper.editmode .foot [data-f].ph{background:transparent;
-  box-shadow:inset 0 -2px 0 rgba(196,164,90,.8)}
-#paper.editmode .header [data-f].ph:hover,
-#paper.editmode .foot [data-f].ph:hover{background:rgba(255,255,255,.12)}
+  transition:background .12s,outline-color .12s}
+#paper.editmode [data-f]:hover{background:rgba(24,95,165,.07)}
+#paper.editmode [data-f]:focus{outline:1.5px solid rgba(24,95,165,.8);
+  outline-offset:2px;background:rgba(255,255,255,.62)}
+
+/* 待填字段（仍是模板原话）：虚线框 = 表单里「待填」的通用语言。
+   刻意不用下划线——下划线在网页里是超链接，会被误认为「可以点走」。 */
+#paper.editmode.showph [data-f].ph{
+  outline:1px dashed rgba(196,164,90,.60);
+  outline-offset:2px;
+  background:rgba(196,164,90,.055)}
+#paper.editmode.showph [data-f].ph:hover{
+  outline:1.5px solid rgba(24,95,165,.55);
+  background:rgba(24,95,165,.06)}
+#paper.editmode.showph [data-f].ph:focus{
+  outline:1.5px solid rgba(24,95,165,.85);
+  background:rgba(255,255,255,.70)}
+
+/* 深色页首 / 页脚上只描虚线，不铺底色（铺了发灰显脏） */
+#paper.editmode.showph .header [data-f].ph,
+#paper.editmode.showph .foot [data-f].ph{
+  outline-color:rgba(196,164,90,.80);
+  background:transparent}
+#paper.editmode.showph .header [data-f].ph:hover,
+#paper.editmode.showph .foot [data-f].ph:hover{
+  outline-color:rgba(255,255,255,.75);
+  background:rgba(255,255,255,.10)}
 #paper.editmode .header [data-f]:hover,
-#paper.editmode .foot [data-f]:hover{background:rgba(255,255,255,.10);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-/* 直改态的提示条（在舞台工具条上，不进导出图） */
-.live-tip{font-size:11.5px;color:#8A6D22;background:#FBF4E2;border:1px solid #EADBB8;
-  border-radius:20px;padding:3px 11px;letter-spacing:.3px;white-space:nowrap}
+#paper.editmode .foot [data-f]:hover{background:rgba(255,255,255,.10)}
+/* 直改态的提示 / 待填开关（在舞台工具条上，不进导出图） */
+.live-tip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:#8A6D22;
+  background:#FBF4E2;border:1px solid #EADBB8;border-radius:20px;padding:3px 11px;
+  letter-spacing:.3px;white-space:nowrap;cursor:pointer;user-select:none}
+.live-tip input{margin:0;cursor:pointer}
 .live-tip.off{display:none}
 
 </style>
@@ -446,7 +490,7 @@ body.modal-open .topbar,body.modal-open .app{filter:saturate(.7) brightness(.985
 
 <div class="topbar">
   <div class="brand"><h1>申同海报工坊</h1><span class="tag">本地运行 · 断网可用 · 不会上传任何内容</span>
-    <span class="ver" title="仓库 shentong-tools 中的版本号">v1.1.0</span></div>
+    <span class="ver" title="仓库 shentong-tools 中的版本号">v1.2.0</span></div>
   <div class="sp"></div>
   <div class="grp">
     <label class="tag" style="display:flex;align-items:center;gap:5px;cursor:pointer"
@@ -475,7 +519,16 @@ body.modal-open .topbar,body.modal-open .app{filter:saturate(.7) brightness(.985
       <div class="sec" style="margin-top:0">
         <div class="hd">模板</div>
         <div class="tpl-grid" id="tplGrid"></div>
-        <div class="varbar hide" id="varBar"></div>
+        <div class="varfold hide" id="varFold">
+          <button class="vf-head" id="varToggle" type="button">
+            <span>内容版本</span>
+            <b id="varCur">—</b>
+            <span class="vf-n" id="varCount">0</span>
+            <span class="sp"></span>
+            <i class="vf-ar">▾</i>
+          </button>
+          <div class="varbar vf-body hide" id="varBar"></div>
+        </div>
       </div>
       <div class="jumpbar">
         <label><input type="checkbox" id="jumpFollow" checked> 跟随定位</label>
@@ -567,16 +620,16 @@ body.modal-open .topbar,body.modal-open .app{filter:saturate(.7) brightness(.985
         <div class="hd">怎么用</div>
         <div class="empty" style="color:#3A3F45;font-size:12.5px;line-height:2">
           1. <b>直接改</b>：顶栏勾上「直改海报」后，<b>点右边海报上的字就能改</b>，不用回左栏找。改完点空白处即生效。<br>
-          2. <b>没改过的地方会标出来</b>：仍是模板原样的文字，带淡金底 + 底线（页首深蓝区只显示金线），一眼看出哪里还没填。填过就自动消失。<br>
+          2. <b>没改过的地方会标出来</b>：仍是模板原样的文字，外面套一圈<b>金色虚线框</b>（页首深蓝区只有虚线、不铺底），一眼看出哪里还没填。填过就自动消失。工具条上的「标出待填位置」可以一键关掉。<br>
           3. <b>字体样式</b>：在任一栏里<b>选中几个字</b>，旁边浮出 <b>B</b> 加粗 / <b>I</b> 斜体 / <b>U</b> 下划线，再点一次取消。左栏、海报里都能用。<br>
           4. 左栏也能改：选模板 → 下方改文字，右侧实时预览。<b>跟随定位</b> 会在你点左栏输入框时把海报滚到对应位置并加金框。<br>
-          5. 每张模板下面有 <b>内容版本</b> 切换条（如「联合国大会 / 肯尼亚首会」），点一下换整套内容，版式和你的样式设置不动；每个版本各自记住自己的改动。<br>
+          5. <b>内容版本</b>收成一行「内容版本 ▾」，点开才展开。可以<b>自建版本</b>（复制当前或从空白开始）、重命名、删除；展开区底部还有「应用到其他模板」，把这套内容整体写进别的模板当新版本，原模板已有版本不动。<br>
           6. <b>区块自主增删</b>：每块右上角 <b>↑ ↓ ×</b> 移动或删除；块与块之间有「＋ 插入区块」，底部有「＋ 添加区块」，可选章节标题 / 信息表 / 编号条目 / 图文段 / 表格 / 条目组。<b>块全删光了也还能加回来。</b><br>
           7. <b>一行一条</b>：要点、正文分行这类字段，每一行一个框；回车即新增下一条，右侧 × 删掉这条。<br>
           8. <b>放大编辑</b>：长句点栏名右侧「放大 ⤢」，居中大窗口全宽编辑。<br>
           9. <b>导出前会提醒</b>：如果一处都没改过就点导出，会先弹窗确认，避免把样张当成品发出去。<br>
           10. <b>批注</b>（需先勾选顶栏「高级模式」）：点预览里的文字或区块 → 写「改成什么」→ 复制发我。<br>
-          11. 导出 PNG 支持 1x / 2x / 3x，与预览逐像素一致（占位标记不会被导出）；「保存工程」导出 .json 可备份、可转发。<br>
+          11. 导出 PNG 支持 1x / 2x / 3x，与预览逐像素一致（占位标记不会被导出）；<b>打印 / PDF</b> 会自动按海报实际尺寸设好纸张并强制输出背景色，打印对话框里<b>边距选「无」、缩放选 100%</b> 即可；「保存工程」导出 .json 可备份、可转发。<br>
           12. 默认锁定版式，勾选「高级模式」才能改配色、字号与背景图；<b>字号</b>可按页首 / 章节 / 正文 / 页脚分别调；<b>背景图</b>可选整页 / 仅页首 / 仅页脚。
         </div>
       </div>
@@ -597,7 +650,9 @@ body.modal-open .topbar,body.modal-open .app{filter:saturate(.7) brightness(.985
       <button id="zoomFit" class="ghost">适配</button>
       <button id="zoom50" class="ghost">50%</button>
       <button id="zoom100" class="ghost">100%</button>
-      <span class="live-tip" id="liveTip">直改中 · 点海报上的字就能改，选中可加粗 / 斜体 / 下划线</span>
+      <label class="live-tip" id="liveTip" title="勾上后可直接点右侧海报上的文字修改，选中文字可加粗 / 斜体 / 下划线">
+        <input type="checkbox" id="phToggle" checked> 标出待填位置
+      </label>
       <span class="sp"></span>
       <span class="info" id="sizeInfo">—</span>
     </div>
@@ -626,8 +681,9 @@ body.modal-open .topbar,body.modal-open .app{filter:saturate(.7) brightness(.985
   <div class="dlg" id="dlgCard" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <div class="ic" id="dlgIc">!</div>
     <div class="tt" id="dlgTitle">提示</div>
-    <div class="mm" id="dlgMsg"></div>
-    <div class="bb" id="dlgBB"></div>
+      <div class="mm" id="dlgMsg"></div>
+      <div class="mm-in hide" id="dlgInWrap"><input id="dlgInput" type="text" autocomplete="off"></div>
+      <div class="bb" id="dlgBB"></div>
   </div>
 </div>
 
@@ -1057,8 +1113,9 @@ for(var _nk in TPL){
    3. 状态
    ================================================================== */
 var STORE = 'shentong.poster.v1';
-var S = { tpl:'minzh', data:null, style:{}, notes:{}, adv:false, live:true,
+var S = { tpl:'minzh', data:null, style:{}, notes:{}, adv:false, live:true, phMark:true,
           vr:'',        /* 当前内容变体 id */
+          cvars:{},     /* 用户自建的内容版本：{ 模板key: [{id,label,data}] } */
           vstore:{} };  /* 各变体各自的编辑成果：{ id: {d:data, n:notes} } */
 
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -1082,6 +1139,8 @@ function load(){
     S.tpl = o.tpl; S.data = normData(o.data || clone(TPL[o.tpl].data));
     S.style = o.style || {}; S.notes = o.notes || {}; S.adv = !!o.adv;
     S.live = (o.live === undefined) ? true : !!o.live;
+    S.phMark = (o.phMark === undefined) ? true : !!o.phMark;
+    S.cvars = o.cvars || {};
     S.vr = o.vr || ''; S.vstore = o.vstore || {};
     for(var _vk in S.vstore){ if(S.vstore[_vk] && S.vstore[_vk].d) normData(S.vstore[_vk].d); }
     var _vs = tplVars();                    /* 旧工程没有变体字段，回落到首个变体 */
@@ -1286,8 +1345,11 @@ function applyLive(){
   if(!p) return;
   var live = !!S.live;
   p.classList.toggle('editmode', live);
+  p.classList.toggle('showph', live && S.phMark !== false);
   var tip = document.getElementById('liveTip');
   if(tip) tip.classList.toggle('off', !live);
+  var pht = document.getElementById('phToggle');
+  if(pht) pht.checked = (S.phMark !== false);
   p.querySelectorAll('[data-f]').forEach(function(el){
     var leaf = !el.querySelector('[data-f]');
     if(live && leaf){
@@ -1330,6 +1392,13 @@ function phCount(){
   var p = document.getElementById('paper');
   return p ? p.querySelectorAll('[data-f].ph').length : 0;
 }
+
+var _phEl = document.getElementById('phToggle');
+if(_phEl) _phEl.onchange = function(){
+  S.phMark = this.checked;
+  applyLive();
+  save();
+};
 
 var _liveEl = document.getElementById('liveToggle');
 if(_liveEl) _liveEl.onchange = function(){
@@ -2231,9 +2300,21 @@ function flashBlock(i){
 /* ==================================================================
    7. 模板切换 + 内容变体
    ================================================================== */
+/* 用户自建的内容版本（存在 S.cvars，不污染模板定义） */
+function customVars(k){
+  var key = k || S.tpl;
+  if(!S.cvars) S.cvars = {};
+  return S.cvars[key] || [];
+}
 function tplVars(k){
-  var t = TPL[k || S.tpl];
-  return (t && t.vars && t.vars.length) ? t.vars : null;
+  var key = k || S.tpl;
+  var t = TPL[key];
+  var base = (t && t.vars && t.vars.length) ? t.vars.slice() : [];
+  if(!base.length) return null;
+  var cust = customVars(key).map(function(v){
+    return { id: v.id, label: v.label, data: v.data, _custom: true };
+  });
+  return base.concat(cust);
 }
 function varEntry(vid){
   var vs = tplVars();
@@ -2262,17 +2343,143 @@ function switchVar(vid){
   renderVarBar(); renderForm(); render(); renderNoteList(); paintNoteCount(); save();
 }
 function renderVarBar(){
+  var fold = document.getElementById('varFold');
   var bar = document.getElementById('varBar');
-  if(!bar) return;
-  var vs = tplVars();
-  if(!vs || vs.length < 2){ bar.classList.add('hide'); bar.innerHTML = ''; return; }
-  bar.classList.remove('hide');
-  var h = '<span class="vl">内容版本</span>';
+  if(!fold || !bar) return;
+  var vs = tplVars() || [];
+  if(!vs.length){ fold.classList.add('hide'); bar.innerHTML = ''; return; }
+  fold.classList.remove('hide');
+
+  var cur = varEntry(S.vr);
+  var elCur = document.getElementById('varCur');
+  var elCnt = document.getElementById('varCount');
+  if(elCur) elCur.textContent = cur ? cur.label : '未选择';
+  if(elCnt) elCnt.textContent = vs.length;
+
+  var h = '';
   vs.forEach(function(v){
-    h += '<button data-vid="' + v.id + '"' + (v.id === S.vr ? ' class="on"' : '') + '>'
-       + v.label + '</button>';
+    h += '<span class="vitem"><button data-vid="' + v.id + '"'
+       + (v.id === S.vr ? ' class="on"' : '') + '>' + esc(v.label) + '</button>'
+       + (v._custom ? '<button class="vmore" data-vmore="' + v.id + '" title="重命名 / 删除">⋯</button>' : '')
+       + '</span>';
   });
+  h += '<div class="vf-acts">'
+     + '<button type="button" id="varNew">＋ 新建版本</button>'
+     + '<button type="button" id="varApply">应用到其他模板…</button>'
+     + '</div>';
   bar.innerHTML = h;
+}
+
+/* 折叠 / 展开内容版本 */
+document.getElementById('varToggle').addEventListener('click', function(){
+  var fold = document.getElementById('varFold');
+  var bar = document.getElementById('varBar');
+  var open = fold.classList.toggle('open');
+  bar.classList.toggle('hide', !open);
+});
+
+/* 新建内容版本 */
+function varNew(){
+  uiPick('新建内容版本', '新版本会加在「' + TPL[S.tpl].name + '」下面，原有版本不受影响。', [
+    { label:'复制当前内容', note:'以现在这一版为起点接着改', value:'copy', primary:true },
+    { label:'从空白开始',   note:'只留一个空章节和页脚', value:'blank' }
+  ]).then(function(mode){
+    if(!mode) return;
+    uiPrompt('给这个版本起个名字', '比如「第 2 期」「11 月场」，以后切换条上就显示这个名字。',
+             '', '例：11 月场').then(function(name){
+      if(name === null) return;
+      name = String(name).trim();
+      if(!name){ uiAlert('名字不能为空。', '没有新建'); return; }
+      var id = 'c' + Date.now().toString(36);
+      var seed = (mode === 'copy')
+        ? clone(S.data)
+        : { hero:{ dateM:'', dateY:'', title:'', sub:'' },
+            blocks:[ blankBlock('section') ],
+            foot: clone(S.data.foot) };
+      if(!S.cvars) S.cvars = {};
+      if(!S.cvars[S.tpl]) S.cvars[S.tpl] = [];
+      S.cvars[S.tpl].push({ id:id, label:name, data:seed });
+      if(S.vr) S.vstore[S.vr] = { d: clone(S.data), n: clone(S.notes) };
+      S.vr = id; S.data = clone(seed); S.notes = {}; JUMP.key = '';
+      renderVarBar(); renderForm(); render(); renderNoteList(); paintNoteCount(); save();
+    });
+  });
+}
+
+/* 自建版本的重命名 / 删除 */
+function varMenu(vid){
+  var hit = null, arr = customVars();
+  for(var i = 0; i < arr.length; i++) if(arr[i].id === vid) hit = arr[i];
+  if(!hit) return;
+  uiPick('「' + hit.label + '」', '这是你自己建的版本，可以改名或删掉。', [
+    { label:'重命名', note:'只改显示名，内容不动', value:'rename', primary:true },
+    { label:'删除这个版本', note:'内容一并删除，不能恢复', value:'del' }
+  ]).then(function(act){
+    if(!act) return;
+    if(act === 'rename'){
+      uiPrompt('重命名', '改完在切换条上立即生效。', hit.label, '版本名').then(function(name){
+        if(name === null) return;
+        name = String(name).trim();
+        if(!name){ uiAlert('名字不能为空。', '没有改动'); return; }
+        hit.label = name;
+        renderVarBar(); save();
+      });
+      return;
+    }
+    uiConfirm('删除「' + hit.label + '」？\n这个版本的内容会一起删掉，不能撤销。', '删除内容版本')
+      .then(function(ok){
+        if(!ok) return;
+        var list = S.cvars[S.tpl] || [];
+        for(var i = 0; i < list.length; i++){
+          if(list[i].id === vid){ list.splice(i, 1); break; }
+        }
+        delete S.vstore[vid];
+        if(S.vr === vid){
+          var vs = tplVars();
+          S.vr = vs && vs.length ? vs[0].id : '';
+          var e = varEntry(S.vr);
+          S.data = e ? clone(e.data) : clone(TPL[S.tpl].data);
+          S.notes = {};
+        }
+        renderVarBar(); renderForm(); render(); renderNoteList(); paintNoteCount(); save();
+      });
+  });
+}
+
+/* 把这套内容整体搬到另一个模板（新建版本，不覆盖任何已有内容） */
+function varApply(){
+  var items = [], nBlk = (S.data.blocks || []).length;
+  for(var k in TPL){
+    if(k === S.tpl) continue;
+    items.push({ label: TPL[k].name, note: TPL[k].desc, value: k });
+  }
+  uiPick('应用到其他模板',
+         '当前这 ' + nBlk + ' 个区块会写成目标模板下的一个新版本，原模板已有版本不会被覆盖。\n'
+         + '版式跟着内容走——目标模板会按当前这套区块结构显示。', items)
+  .then(function(tk){
+    if(!tk) return;
+    var tname = TPL[tk].name;
+    var have = (tplVars(tk) || []).length;
+    uiConfirm('即将写入「' + tname + '」，新建一个版本。\n\n'
+            + '· 它现有的 ' + have + ' 个版本：不动\n'
+            + '· 新增版本包含 ' + nBlk + ' 个区块\n'
+            + '· 版式会变成当前这套结构\n\n继续吗？', '写入「' + tname + '」')
+    .then(function(ok){
+      if(!ok) return;
+      uiPrompt('给这个新版本起个名字', '它会出现在「' + tname + '」的内容版本切换条里。',
+               TPL[S.tpl].name, '版本名').then(function(name){
+        if(name === null) return;
+        name = String(name).trim();
+        if(!name){ uiAlert('名字不能为空。', '没有写入'); return; }
+        if(!S.cvars) S.cvars = {};
+        if(!S.cvars[tk]) S.cvars[tk] = [];
+        S.cvars[tk].push({ id:'c' + Date.now().toString(36), label:name, data: clone(S.data) });
+        save();
+        uiAlert('已写入「' + tname + '」。\n切到那个模板，「内容版本」里就能看到「' + name + '」。',
+                '写入完成');
+      });
+    });
+  });
 }
 
 function renderTplGrid(){
@@ -2281,8 +2488,7 @@ function renderTplGrid(){
     h += '<div class="tpl'+(k===S.tpl?' on':'')+'" data-tpl="'+k+'">'
       + '<div class="sw"><i></i><u></u></div>'
       + '<div class="nm">'+TPL[k].name+'<br><span style="color:#B0AA9C">'+TPL[k].desc+'</span>'
-      + ((TPL[k].vars && TPL[k].vars.length > 1)
-          ? '<br><span class="vc">'+TPL[k].vars.length+' 个版本</span>' : '')
+      + ((function(n){ return n > 1 ? '<br><span class="vc">'+n+' 个版本</span>' : ''; })((tplVars(k)||[]).length))
       + '</div></div>';
   }
   g.innerHTML = h;
@@ -2300,6 +2506,10 @@ document.getElementById('tplGrid').addEventListener('click', function(e){
 });
 
 document.getElementById('varBar').addEventListener('click', function(e){
+  if(e.target.closest('#varNew')){ varNew(); return; }
+  if(e.target.closest('#varApply')){ varApply(); return; }
+  var more = e.target.closest('button[data-vmore]');
+  if(more){ varMenu(more.dataset.vmore); return; }
   var b = e.target.closest('button[data-vid]');
   if(!b) return;
   switchVar(b.dataset.vid);
@@ -2553,16 +2763,70 @@ document.getElementById('btnPNG').onclick = function(){
     ]).then(function(v){ if(v) exportPNG(v); });
   });
 };
+/* 打印用页面级样式：颜色强制输出 + 纸张等于海报实际尺寸 + 隐藏编辑器
+   之所以改成在主页面打印（不再开新窗口），是因为新窗口里 @font-face 的
+   file:// 字体拿不到、背景色也容易丢，打出来和屏幕完全两样。 */
+function withPrintStyle(){
+  var paper = document.getElementById('paper');
+  var h = paper.offsetHeight;
+  var wmm = (986 / 96 * 25.4).toFixed(2);
+  var hmm = (h / 96 * 25.4).toFixed(2);
+  var st = document.getElementById('printCSS');
+  if(!st){
+    st = document.createElement('style');
+    st.id = 'printCSS';
+    document.head.appendChild(st);
+  }
+  st.textContent =
+      '@page{size:' + wmm + 'mm ' + hmm + 'mm;margin:0}'
+    + 'html,body{margin:0!important;padding:0!important;background:#F5F1E9!important;'
+    +   'width:' + wmm + 'mm!important;overflow:visible!important}'
+    + '*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}'
+    + '.topbar,.panel,.stage-tools,.mask,#rteBar,#notePop,.hint{display:none!important}'
+    + '.app{display:block!important;height:auto!important;overflow:visible!important}'
+    + '.stage{display:block!important;overflow:visible!important;padding:0!important;'
+    +   'background:none!important;height:auto!important}'
+    + '.paper-outer,.paper-wrap{transform:none!important;height:auto!important;'
+    +   'margin:0!important;padding:0!important;display:block!important}'
+    + '#paper{box-shadow:none!important;margin:0!important;width:986px!important;'
+    +   'page-break-after:avoid;break-after:avoid}'
+    + '#paper [data-note]{box-shadow:none!important}'
+    + '#paper .blk-mark{outline:none!important}'
+    + '#paper [data-f]{outline:none!important;background:none!important}';
+  return st;
+}
+
 document.getElementById('btnPrint').onclick = function(){
   guardExport(function(){
-    var w = window.open('', '_blank');
-    var css = document.getElementById('posterCSS').textContent;
-    var html = cleanPaperHTML().outerHTML;
-    w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>'+css
-      +'@page{size:986px auto;margin:0}body{margin:0}#paper{box-shadow:none}</style></head><body>'
-      + html + '</body></html>');
-    w.document.close();
-    setTimeout(function(){ w.focus(); w.print(); }, 500);
+    var tipKey = 'shentong.print.tip';
+    var shown = false;
+    try{ shown = localStorage.getItem(tipKey) === '1'; }catch(e){}
+    var go = function(){
+      var liveWas = S.live;
+      S.live = false; applyLive();          /* 打印的是成品：摘掉编辑态 */
+      withPrintStyle();
+      var restore = function(){
+        S.live = liveWas; applyLive();
+        var st = document.getElementById('printCSS');
+        if(st) st.textContent = '';
+      };
+      window.addEventListener('afterprint', restore, { once:true });
+      setTimeout(function(){
+        window.print();
+        setTimeout(restore, 2000);           /* 兜底：个别浏览器不触发 afterprint */
+      }, 120);
+    };
+    if(shown){ go(); return; }
+    uiConfirm('接下来会打开打印窗口。为了让打印结果和屏幕一致：\n\n'
+            + '· 边距选「无」\n'
+            + '· 缩放选「默认」或 100%，不要选「适合页面」\n'
+            + '· 纸张已按海报尺寸自动设好，不用改\n\n'
+            + '对话框里选「另存为 PDF」就能拿到 PDF。', '打印设置提示')
+      .then(function(ok){
+        if(!ok) return;
+        try{ localStorage.setItem(tipKey, '1'); }catch(e){}
+        go();
+      });
   });
 };
 document.getElementById('btnHTML').onclick = function(){
@@ -2589,6 +2853,8 @@ document.getElementById('fileInput').onchange = function(e){
       if(!o.tpl || !TPL[o.tpl]) throw new Error('模板不认识');
       S.tpl=o.tpl; S.data=normData(o.data); S.style=o.style||{}; S.notes=o.notes||{}; S.adv=!!o.adv;
       S.live = (o.live === undefined) ? true : !!o.live;
+      S.phMark = (o.phMark === undefined) ? true : !!o.phMark;
+      S.cvars = o.cvars || {};
       S.vr = o.vr || ''; S.vstore = o.vstore || {};
       var _vs2 = tplVars();
       if(_vs2 && !varEntry(S.vr)) S.vr = _vs2[0].id;
@@ -2637,6 +2903,16 @@ function dlgShow(o){
   DLG.msg.style.display = o.msg ? '' : 'none';
   DLG.bb.innerHTML = '';
   DLG.bb.className = 'bb' + (o.stack ? ' stack' : '');
+  var inWrap = document.getElementById('dlgInWrap');
+  var inEl = document.getElementById('dlgInput');
+  if(o.input && inWrap && inEl){
+    inWrap.classList.remove('hide');
+    inEl.value = o.input.value || '';
+    inEl.placeholder = o.input.placeholder || '';
+  } else if(inWrap){
+    inWrap.classList.add('hide');
+    if(inEl) inEl.value = '';
+  }
   btns.forEach(function(it){
     var b = document.createElement('button');
     b.className = it.primary ? 'primary' : 'ghost';
@@ -2647,13 +2923,19 @@ function dlgShow(o){
     } else {
       b.textContent = it.label;
     }
-    b.addEventListener('click', function(){ dlgClose(it.value); });
+    b.addEventListener('click', function(){
+      dlgClose(it.value === '__input__' ? (inEl ? inEl.value : '') : it.value);
+    });
     DLG.bb.appendChild(b);
   });
   dlgPrev = document.activeElement;
   DLG.mask.classList.remove('hide');
   document.body.classList.add('modal-open');
   setTimeout(function(){
+    if(o.input && inEl){
+      try{ inEl.focus(); inEl.select(); }catch(e){}
+      return;
+    }
     var f = DLG.bb.querySelector('.primary') || DLG.bb.querySelector('button');
     try{ f.focus(); }catch(e){}
   }, 40);
@@ -2688,6 +2970,17 @@ function uiPick(title, msg, items){
   });
   btns.push({ label:'取消', note:'', value:null });
   return dlgShow({ kind:'info', title: title, msg: msg, buttons: btns, stack:true });
+}
+/* 单行文本输入：Promise<string|null>，取消为 null */
+function uiPrompt(title, msg, defVal, placeholder){
+  return dlgShow({
+    kind:'info', title: title, msg: msg,
+    input: { value: defVal || '', placeholder: placeholder || '' },
+    buttons: [
+      { label:'取消', value:null },
+      { label:'确定', value:'__input__', primary:true }
+    ]
+  });
 }
 DLG.mask.addEventListener('mousedown', function(e){ if(e.target === DLG.mask) dlgClose(null); });
 document.addEventListener('keydown', function(e){

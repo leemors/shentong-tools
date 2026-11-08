@@ -234,7 +234,7 @@ td:first-child{color:var(--ink); font-weight:600}
       <span>可任意转发</span><span>不上传任何内容</span>
     </div>
   </div>
-  <div class="ver">GUIDE rev.1.1 — for APP v1.1.0</div>
+  <div class="ver">GUIDE rev.1.2 — for APP v1.2.0</div>
 </div>
 
 <div class="wrap">
@@ -489,7 +489,7 @@ td:first-child{color:var(--ink); font-weight:600}
       </div>
 
       <h3>「内容版本」是什么</h3>
-      <p>选中模板后，卡片下面会多出一条<strong>「内容版本」</strong>切换条，比如 <kbd class="g">第1期 · 张浩然</kbd> <kbd>空模板（新一期）</kbd>。点右边那个，整张海报的内容瞬间换成另一套。</p>
+      <p>选中模板后，卡片下面会出现<strong>折叠的一行</strong>：<kbd class="g">内容版本 ▾ 联合国大会 ②</kbd>。平时收着不占地方，点一下才展开版本按钮。</p>
       <table>
         <thead><tr><th style="width:26%">它会变</th><th style="width:26%">它不会变</th><th>为什么这样设计</th></tr></thead>
         <tbody>
@@ -505,14 +505,30 @@ td:first-child{color:var(--ink); font-weight:600}
           </tr>
         </tbody>
       </table>
+
+      <h3>自己建版本</h3>
+      <p>展开后底部有两个按钮：</p>
+      <ul>
+        <li><kbd>＋ 新建版本</kbd> —— 起个名字，选「复制当前内容」或「从空白开始」。建好后就是这张模板下的一个新版本，原来的不受影响。</li>
+        <li>自建版本旁边有 <code>⋯</code>，可以<strong>重命名</strong>或<strong>删除</strong>。预置的两个版本没有 <code>⋯</code>，不能删。</li>
+      </ul>
+
+      <h3>把这套内容用到别的模板</h3>
+      <p>点 <kbd>应用到其他模板…</kbd> → 选目标模板 → 确认 → 起个名字。它会写成目标模板下的<strong>一个新版本</strong>，目标模板原有的版本一个都不动。</p>
+      <div class="warn">
+        <span class="lbl">版式是跟着内容走的</span>
+        海报的版式由区块结构决定，内容搬过去，结构也跟着过去。所以「会议纪要套到简约海报」的结果，是简约海报模板里出现纪要那套版式，<strong>不会自动重排成简约海报的样子</strong>。如果需要那个版式，就在目标模板里从空白版本重填。
+      </div>
       <div class="tip">
         <span class="lbl">典型用法</span>
-        FAN 分享会每月一期。上个月做完「第1期」，这个月点 <kbd class="g">空模板（新一期）</kbd> 从空白开始填，上个月那套内容原样留着，想回头查随时切回去。
+        FAN 分享会每月一期。上个月做完「第1期」，这个月<kbd>＋ 新建版本</kbd>选「从空白开始」填新内容，上个月那套原样留着，想回头查随时切回去。<br>
+        同一份纪要既要做中文版又要做英文版时，先在中文模板里写好，再用「应用到其他模板」写进英文模板，然后只需翻译文字。
       </div>
       <div class="warn">
         <span class="lbl">注意两层覆盖关系</span>
         <strong>切内容版本</strong>只换文字，不弹确认，可以放心点。<br>
-        <strong>切模板</strong>（换另一张卡片）会重置内容且清掉版本缓存，会弹确认卡片——已经改了很多字就先<kbd>保存工程</kbd>。
+        <strong>切模板</strong>（换另一张卡片）会重置内容且清掉版本缓存，会弹确认卡片——已经改了很多字就先<kbd>保存工程</kbd>。<br>
+        <strong>自建版本跟着模板走</strong>：切到别的模板再切回来，你建的那些版本还在；但换模板时的重置只清缓存，不删你的版本。
       </div>
 
       <h3>按场景挑</h3>
@@ -563,8 +579,9 @@ td:first-child{color:var(--ink); font-weight:600}
       </div>
 
       <div class="new">
-        <span class="lbl">默认文字会被标出来</span>
-        海报上<strong>还是模板原样的文字</strong>，会带一层淡金底 + 金线（页首深蓝区只显示金线），一眼能看出哪里还没填。你只要动过它，标记就自动消失。这个标记<strong>只在编辑时显示，不会被导出</strong>。
+        <span class="lbl">默认文字会被套上虚线框</span>
+        海报上<strong>还是模板原样的文字</strong>，外面会套一圈<strong>金色虚线框</strong>（页首深蓝区只有虚线、不铺底色）。虚线是表单里「待填」的意思，不是下划线，不会被误当成链接。改动过的位置框自动消失。<br>
+        工具条上的 <kbd>标出待填位置</kbd> 可以一键关掉——只想看成品效果时用。这个标记<strong>只在编辑时显示，导出时会被完全剥掉</strong>。
       </div>
 
       <h3>怎么加粗 / 斜体 / 下划线（重点）</h3>
@@ -690,7 +707,7 @@ td:first-child{color:var(--ink); font-weight:600}
           </tr>
           <tr>
             <td>打印 / PDF</td><td>浏览器打印窗口，可「另存为 PDF」</td><td>正式邮件附件、需要归档的定稿</td>
-            <td>纸张选「无」或自定义，边距设「无」，勾选「背景图形」</td>
+            <td>纸张已按海报实际尺寸自动设好，不用改；<strong>边距选「无」、缩放选 100%</strong></td>
           </tr>
           <tr>
             <td>导出 HTML</td><td>一个可双击打开的网页</td><td>交给别人继续改、长期存档、防止字体差异</td>
@@ -715,6 +732,11 @@ td:first-child{color:var(--ink); font-weight:600}
       <div class="new">
         <span class="lbl">导出前会拦一下</span>
         如果<strong>一处都没改过</strong>就点导出，会先弹一个确认框——因为那意味着出的是一张通用样张，不像正式通知。确认后照常导出，也可以取消回去接着改。改过任何一处就不会再拦。
+      </div>
+      <div class="new">
+        <span class="lbl">打印 / PDF 已修好</span>
+        以前打印出来的 PDF 是<strong>白底黑字</strong>——深蓝页首、米白纸底、页脚全丢了，纸还变回 A4 把整页缩小。原因是浏览器默认<strong>不打印背景色</strong>，纸张也没按海报尺寸走。<br>
+        现在会自动按海报实际尺寸（986 × 实际高度 px）设好纸张，并强制输出背景色与背景图，打出来和屏幕<strong>一致</strong>，且不会分页。
       </div>
       <div class="warn">
         <span class="lbl">导出失败怎么办</span>
@@ -902,7 +924,7 @@ td:first-child{color:var(--ink); font-weight:600}
 
 <div class="foot">
   <div class="in">
-    <div>申同海报工坊 · 使用说明　<b>对应应用 v1.1.0</b>　2026.11</div>
+    <div>申同海报工坊 · 使用说明　<b>对应应用 v1.2.0</b>　2026.11</div>
     <div>上海申同律师事务所 · 涉外法律事务部</div>
   </div>
 </div>
