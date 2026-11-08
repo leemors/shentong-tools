@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>涉外部例会 · 议程与纪要</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#EDEAE3;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:#1F2937;-webkit-font-smoothing:antialiased}
+.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:18px;
+  padding:12px 24px;background:#fff;border-bottom:1px solid #E3D6BA;
+  box-shadow:0 1px 0 rgba(160,140,110,.08)}
+.bar .bd{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-size:15px;
+  font-weight:700;color:#15386F;letter-spacing:.5px;white-space:nowrap}
+.bar .bd span{font-family:Georgia,serif;font-size:11.5px;color:#B0AA9C;
+  letter-spacing:1.6px;margin-left:8px;font-weight:400}
+.tabs{display:flex;gap:6px;background:#F5F1E9;padding:3px;border-radius:8px}
+.tabs button{border:0;background:transparent;cursor:pointer;font:inherit;font-size:13px;
+  color:#6E6A60;padding:7px 16px;border-radius:6px;letter-spacing:.3px;transition:.15s}
+.tabs button:hover{color:#15386F}
+.tabs button.on{background:#15386F;color:#fff;font-weight:600}
+.acts{margin-left:auto;display:flex;gap:8px}
+.acts button{border:1px solid #D9D3C6;background:#fff;cursor:pointer;font:inherit;
+  font-size:13px;color:#3A3F45;padding:8px 16px;border-radius:7px;transition:.15s;
+  letter-spacing:.3px}
+.acts button:hover{border-color:#C4A45A;color:#15386F}
+.acts button.primary{background:#185FA5;border-color:#185FA5;color:#fff;font-weight:600}
+.acts button.primary:hover{background:#14508C;border-color:#14508C}
+.stage{padding:34px 0 70px;display:flex;justify-content:center}
+.wrap{zoom:1}
+.wrap.hide{display:none}
+.hint{position:fixed;right:22px;bottom:18px;z-index:40;font-size:12px;color:#8E8A80;
+  background:rgba(255,255,255,.92);border:1px solid #E3D6BA;border-radius:8px;
+  padding:8px 14px;letter-spacing:.3px;box-shadow:0 2px 10px rgba(40,50,70,.07)}
+@media print{
+  .bar,.hint{display:none!important}
+  body{background:#fff}
+  .stage{padding:0}
+  .wrap{zoom:1!important}
+  .wrap.hide{display:none!important}
+  .paper{box-shadow:none!important}
+  @page{size:986px auto;margin:0}
+}
+</style>
+<style id="posterCSS">
+
+@font-face{font-family:'NotoSerifSC';src:url('file:///C:/Windows/Fonts/NotoSerifSC-VF.ttf') format('truetype');
+  font-weight:200 900;font-style:normal;font-display:block}
+.paper{--navy1:#15386F;--navy2:#2D5A96;--cream:#F5F1E9;--ink:#1F3F77;--bodyInk:#3A3F45;
+  --muted:#9C9A94;--gold:#C4A45A;--hair:#E3D6BA;--foot:#1A3B71;
+  --fs-title:1.06;--fs-head:1.06;--fs-body:1.06;--fs-foot:1.06;--fs:1;--logo-h:66;
+  width:986px;background:var(--cream);
+  font-family:'NotoSerifSC','Noto Serif SC','Source Han Serif SC','Songti SC',SimSun,serif;
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;position:relative}
+.paper *{margin:0;padding:0;box-sizing:border-box}
+.paper .left{position:absolute;left:40px}
+
+/* ---- 页首（--fs-title） ---- */
+.paper .header{height:calc(280px * var(--fs-title));position:relative;--fs:var(--fs-title);
+  background:linear-gradient(90deg,var(--navy1),var(--navy2))}
+.paper .brand{position:absolute;top:calc(30px * var(--fs));left:40px;display:flex;align-items:center}
+.paper .brand .logo-mark{height:calc(var(--logo-h) * 1px);width:auto;display:block}
+/* 图文一体，比例由官方文件锁定，不再单独排版文字 */
+.paper .date{position:absolute;top:calc(20px * var(--fs));right:40px;text-align:right}
+.paper .date .d{font-size:calc(34px * var(--fs));font-weight:700;color:var(--gold);
+  letter-spacing:1px;line-height:1;font-family:Georgia,serif}
+.paper .date .y{font-size:calc(14.5px * var(--fs));color:#A9C3E0;margin-top:calc(9px * var(--fs));
+  letter-spacing:1.2px;font-family:Georgia,serif}
+.paper .title{position:absolute;left:40px;top:calc(116px * var(--fs));font-size:calc(59px * var(--fs));
+  font-weight:700;color:#fff;letter-spacing:calc(3px * var(--fs));line-height:1.06}
+.paper .title em,.paper .title i{font-family:Georgia,serif;font-style:italic;font-weight:700}
+.paper .subtitle{position:absolute;left:41px;top:calc(212px * var(--fs));font-size:calc(16px * var(--fs));
+  color:#A9C3E0;letter-spacing:calc(3.4px * var(--fs));font-family:Georgia,serif}
+
+/* ---- 正文（--fs-body，标题类走 --fs-head） ---- */
+.paper .main{padding:calc(30px * var(--fs-body)) 40px 0;--fs:var(--fs-body)}
+.paper .hair{height:1px;background:var(--hair)}
+.paper .sec-cn,.paper .sec-en,.paper .h2,.paper .lead,.paper .lead-en,
+.paper .close-cn,.paper .close-en{--fs:var(--fs-head)}
+/* 图文段 */
+.paper .sec-cn{font-size:calc(21px * var(--fs));font-weight:700;color:var(--ink);
+  letter-spacing:calc(1.2px * var(--fs));line-height:1.2}
+.paper .sec-en{font-size:calc(12.5px * var(--fs));color:var(--muted);margin-top:calc(6px * var(--fs));
+  letter-spacing:.5px;font-family:Georgia,serif}
+.paper .lines{margin-top:calc(18px * var(--fs))}
+.paper .ln{font-size:calc(17px * var(--fs));color:var(--bodyInk);
+  line-height:calc(31px * var(--fs));letter-spacing:.2px}
+.paper .enblock{margin-top:calc(15px * var(--fs))}
+.paper .en{font-size:calc(12.5px * var(--fs));color:var(--muted);
+  line-height:calc(18.5px * var(--fs));font-family:Georgia,serif}
+/* 信息条 */
+.paper .grid{display:grid;padding:calc(22px * var(--fs)) 0 calc(24px * var(--fs))}
+.paper .lab{font-size:calc(12.5px * var(--fs));color:var(--muted);letter-spacing:.3px}
+.paper .lab span{font-family:Georgia,serif;letter-spacing:1px}
+.paper .val{font-size:calc(17px * var(--fs));font-weight:700;color:var(--ink);
+  margin-top:calc(10px * var(--fs));line-height:1.3}
+.paper .val-en{font-size:calc(11.5px * var(--fs));color:var(--muted);
+  margin-top:calc(5px * var(--fs));line-height:1.45;font-family:Georgia,serif}
+/* 期次块 */
+.paper .session .bigline{font-size:calc(17.5px * var(--fs));font-weight:700;color:var(--ink);
+  line-height:1.5;margin-top:calc(20px * var(--fs))}
+.paper .session .bigline-en{font-size:calc(12.5px * var(--fs));color:var(--muted);
+  margin-top:calc(6px * var(--fs));line-height:1.5;font-family:Georgia,serif}
+.paper .session .item{margin-top:calc(17px * var(--fs))}
+.paper .session .item .t{font-size:calc(16.5px * var(--fs));font-weight:700;color:var(--ink);line-height:1.55}
+.paper .session .item .e{font-size:calc(12.5px * var(--fs));color:var(--muted);line-height:1.5;
+  margin-top:calc(3px * var(--fs));font-family:Georgia,serif}
+/* 章节标题 */
+.paper .h2{display:flex;align-items:baseline;margin-top:calc(30px * var(--fs))}
+.paper .h2 .no{font-size:calc(13px * var(--fs));font-weight:700;color:var(--gold);letter-spacing:1px;
+  width:calc(30px * var(--fs));flex:0 0 calc(30px * var(--fs));font-family:Georgia,serif;padding-top:2px}
+.paper .h2 .tx .cn{font-size:calc(19px * var(--fs));font-weight:700;color:var(--ink);
+  letter-spacing:calc(1px * var(--fs));line-height:1.2}
+.paper .h2 .tx .en{font-size:calc(12px * var(--fs));color:var(--muted);
+  margin-top:calc(4px * var(--fs));letter-spacing:.4px;font-family:Georgia,serif}
+/* 信息表 */
+.paper .ptable{background:#EFE9DC;padding:calc(15px * var(--fs)) calc(16px * var(--fs)) calc(14px * var(--fs));
+  margin-top:calc(16px * var(--fs))}
+.paper .prow{display:flex;align-items:baseline;font-size:calc(13.8px * var(--fs));
+  color:var(--bodyInk);line-height:1.75}
+.paper .prow+.prow{margin-top:calc(9px * var(--fs));padding-top:calc(9px * var(--fs));
+  border-top:1px solid #E6DCC6}
+.paper .prow .k{flex:0 0 calc(156px * var(--fs));font-size:calc(12.5px * var(--fs));
+  color:var(--muted);letter-spacing:.4px;white-space:nowrap}
+.paper .prow .ke,.paper .prow i{font-family:Georgia,serif;letter-spacing:.9px}
+.paper .prow>span:last-child{flex:1 1 auto;min-width:0}
+.paper .prow b{color:var(--ink);font-weight:700}
+/* 机构 */
+.paper .firmname{font-size:calc(15.5px * var(--fs));font-weight:700;color:var(--ink);
+  margin-top:calc(22px * var(--fs));letter-spacing:.5px}
+.paper .firmname span{font-size:calc(12px * var(--fs));color:var(--muted);font-weight:400;
+  font-family:Georgia,serif;letter-spacing:.4px;margin-left:calc(8px * var(--fs))}
+.paper .firmname span.fn{font-size:inherit;color:inherit;font-weight:inherit;font-family:inherit;
+  letter-spacing:inherit;margin-left:0}
+.paper .bl{position:relative;padding-left:calc(17px * var(--fs));font-size:calc(15px * var(--fs));
+  color:var(--bodyInk);line-height:1.78;margin-top:calc(5px * var(--fs))}
+.paper .bl::before{content:'';position:absolute;left:2px;top:calc(12px * var(--fs));
+  width:5px;height:5px;border-radius:50%;background:var(--gold)}
+/* 编号条目 */
+.paper .n2{display:flex;margin-top:calc(21px * var(--fs))}
+.paper .n2 .n{flex:0 0 calc(34px * var(--fs));font-size:calc(14px * var(--fs));font-weight:700;
+  color:var(--gold);font-family:Georgia,serif;line-height:1.6;padding-top:2px}
+.paper .n2 .b{flex:1}
+.paper .n2 .b .t{font-size:calc(15.6px * var(--fs));font-weight:700;color:var(--ink);
+  line-height:1.55;letter-spacing:.2px}
+.paper .n2 .b .p{font-size:calc(14.7px * var(--fs));color:var(--bodyInk);line-height:1.85;
+  margin-top:calc(5px * var(--fs));text-align:justify}
+.paper .n2 .b .p b{color:var(--ink);font-weight:700}
+/* 表格 */
+.paper .tb{width:100%;border-collapse:collapse;margin-top:calc(16px * var(--fs))}
+.paper .tb th{font-size:calc(12.5px * var(--fs));color:var(--muted);font-weight:400;text-align:left;
+  padding:0 0 calc(10px * var(--fs));letter-spacing:.4px;font-family:Georgia,serif}
+.paper .tb th:last-child{text-align:right}
+.paper .tb td{font-size:calc(14.6px * var(--fs));color:var(--bodyInk);
+  padding:calc(13px * var(--fs)) calc(12px * var(--fs)) calc(13px * var(--fs)) 0;
+  border-bottom:1px solid #E8DEC7;line-height:1.62;vertical-align:top}
+.paper .tb td.no{width:calc(36px * var(--fs));color:var(--gold);font-weight:700;font-family:Georgia,serif}
+.paper .tb td.tm{width:calc(172px * var(--fs));color:var(--ink);font-weight:700;
+  font-size:calc(13.6px * var(--fs));text-align:right;padding-right:0}
+/* 主句 / 重点 / 行动项 / 结尾 */
+.paper .lead{font-size:calc(17.5px * var(--fs));font-weight:700;color:var(--ink);
+  line-height:1.5;margin-top:calc(20px * var(--fs))}
+.paper .lead-en{font-size:calc(12.5px * var(--fs));color:var(--muted);
+  margin-top:calc(6px * var(--fs));line-height:1.5;font-family:Georgia,serif}
+.paper .its{margin-top:calc(6px * var(--fs))}
+.paper .it{margin-top:calc(16px * var(--fs))}
+.paper .it .t{font-size:calc(16.5px * var(--fs));font-weight:700;color:var(--ink);line-height:1.55}
+.paper .it .e{font-size:calc(12.5px * var(--fs));color:var(--muted);line-height:1.5;
+  margin-top:calc(3px * var(--fs));font-family:Georgia,serif}
+.paper .flag{margin-top:calc(22px * var(--fs));padding-left:calc(15px * var(--fs));
+  border-left:3px solid var(--gold);font-size:calc(15.5px * var(--fs));color:var(--bodyInk);line-height:1.7}
+.paper .flag b{color:var(--ink);font-weight:700}
+.paper .flag .f-en{font-size:calc(12px * var(--fs));color:var(--muted);line-height:1.5;
+  margin-top:calc(3px * var(--fs));font-family:Georgia,serif}
+.paper .acts{margin-top:calc(22px * var(--fs))}
+.paper .acts .h{font-size:calc(15.5px * var(--fs));font-weight:700;color:var(--ink);letter-spacing:.5px}
+.paper .act{display:flex;margin-top:calc(11px * var(--fs));font-size:calc(15px * var(--fs));
+  color:var(--bodyInk);line-height:1.62}
+.paper .act .n{color:var(--gold);font-weight:700;width:calc(26px * var(--fs));flex:0 0 calc(26px * var(--fs))}
+.paper .act .x b{color:var(--ink)}
+.paper .act .x .d{color:var(--muted);font-size:calc(12.5px * var(--fs));font-family:Georgia,serif}
+.paper .close{padding:calc(34px * var(--fs)) 0 calc(34px * var(--fs))}
+.paper .close-cn{font-size:calc(23px * var(--fs));font-weight:700;color:var(--ink);
+  letter-spacing:calc(1.5px * var(--fs))}
+.paper .close-en{font-size:calc(12.5px * var(--fs));color:var(--muted);
+  margin-top:calc(8px * var(--fs));letter-spacing:.4px;font-family:Georgia,serif}
+
+/* ---- 页脚（--fs-foot） ---- */
+.paper .foot{height:calc(122px * var(--fs-foot));background:var(--foot);display:flex;
+  align-items:center;justify-content:space-between;padding:0 40px;--fs:var(--fs-foot)}
+.paper .fl .a{font-size:calc(15px * var(--fs));font-weight:700;color:#fff;letter-spacing:.3px}
+.paper .fl .b{font-size:calc(12.6px * var(--fs));color:#A9C3E0;margin-top:calc(7px * var(--fs));
+  font-family:Georgia,serif}
+.paper .fr{text-align:right}
+.paper .fr .a{font-size:calc(15px * var(--fs));font-weight:700;color:var(--gold);letter-spacing:.3px}
+.paper .fr .b{font-size:calc(12.2px * var(--fs));color:#B99F68;margin-top:calc(7px * var(--fs));
+  font-family:Georgia,serif}
+
+/* ---- 批注态 ---- */
+.paper [data-bid]{position:relative}
+.paper .blk-mark{outline:1px dashed rgba(196,164,90,.85);outline-offset:3px}
+.paper .fld-hi{background:rgba(196,164,90,.22);box-shadow:0 0 0 2px rgba(196,164,90,.35)}
+/* 表单→预览 定位高亮（导出时会被自动剥离） */
+.paper .jump-hi{outline:2px solid rgba(196,164,90,.9);outline-offset:3px;
+  background:rgba(196,164,90,.10);transition:outline-color .18s,background .18s}
+.paper .jump-block-hi{background:rgba(196,164,90,.10);transition:background .3s}
+.paper [data-note-hover]:hover{background:rgba(24,95,165,.10);cursor:text}
+[data-note]{box-shadow:inset 0 -2px 0 rgba(196,164,90,.65)}
+
+/* 只用于独立文件：去掉空的英文占位，避免多出空白间距 */
+.paper .enblock:empty{display:none}
+
+/* 只用于独立文件：text 块在这里当「小节」用，收小字号、拉开层级、编号走金色 */
+.paper .blk[data-btype="text"] .sec-cn{
+  font-size:calc(16.2px * var(--fs));margin-top:calc(26px * var(--fs));letter-spacing:.5px}
+.paper .blk[data-btype="text"] .sec-cn .sn{
+  font-family:Georgia,serif;font-style:normal;color:var(--gold);
+  font-size:calc(14.6px * var(--fs));letter-spacing:1.2px;margin-right:calc(10px * var(--fs))}
+.paper .blk[data-btype="text"] .sec-en:empty{display:none}
+.paper .blk[data-btype="text"] .lines{margin-top:calc(11px * var(--fs))}
+.paper .blk[data-btype="text"] .ln{
+  font-size:calc(15.6px * var(--fs));line-height:1.95}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bd">涉外部例会<span>SHENTONG · CROSS-BORDER</span></div>
+  <nav class="tabs">
+    <button data-tab="agenda" class="on">议程 · 11.11</button>
+    <button data-tab="minutes">纪要 · 11.04</button>
+  </nav>
+  <div class="acts">
+    <button id="btnPNG" class="primary">导出 PNG</button>
+    <button id="btnPrint">打印 / PDF</button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="wrap"><div class="paper" id="paperA"></div></div>
+  <div class="wrap hide"><div class="paper" id="paperM"></div></div>
+</main>
+
+<div class="hint" id="hint">—</div>
+
+<script>
+var LOGO_W = "data:image/svg+xml;base64,PHN2ZyBpZD0i5Zu+5bGCXzEiIGRhdGEtbmFtZT0i5Zu+5bGCIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDk1Ny4yNCAzMjAuMzMiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojRkZGRkZGO30uY2xzLTJ7ZmlsbDojRkZGRkZGO308L3N0eWxlPjwvZGVmcz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMjAuNjgsMi4zOFYxMjUuNzNhMjguMTksMjguMTksMCwwLDAsMjguMTksMjguMTloNzcuNjFhMi4zOSwyLjM5LDAsMCwwLDEuOTQtMy43N0wxMjUsMUEyLjM4LDIuMzgsMCwwLDAsMTIwLjY4LDIuMzhaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTA4LjE4LDIuMzhWMTI1LjczQTI4LjE5LDI4LjE5LDAsMCwxLDgwLDE1My45MkgyLjM4YTIuMzgsMi4zOCwwLDAsMS0xLjkzLTMuNzdMMTAzLjg3LDFBMi4zOCwyLjM4LDAsMCwxLDEwOC4xOCwyLjM4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTEwOC4xOCwzMThWMTk0LjZBMjguMTgsMjguMTgsMCwwLDAsODAsMTY2LjQySDIuMzhhMi4zNywyLjM3LDAsMCwwLTEuOTMsMy43NkwxMDMuODcsMzE5LjMzQTIuMzgsMi4zOCwwLDAsMCwxMDguMTgsMzE4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTEyMC42OCwzMThWMTk0LjZhMjguMTgsMjguMTgsMCwwLDEsMjguMTktMjguMThoNzcuNjFhMi4zOCwyLjM4LDAsMCwxLDEuOTQsMy43NkwxMjUsMzE5LjMzQTIuMzgsMi4zOCwwLDAsMSwxMjAuNjgsMzE4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI4MC41OCwyMTMuMTZsNy4xNC00LjE3YzEuNTIsMy45Myw0LjQ4LDYuNDcsOS43NSw2LjQ3LDUsMCw2Ljc4LTIuMTIsNi43OC00LjQ4LDAtMy4xNC0yLjg1LTQuMzUtOS4xNC02LjE3LTYuNDgtMS44OC0xMi43Ny00LjYtMTIuNzctMTIuNjVzNi42Ni0xMi41OSwxMy45Mi0xMi41OWExNi4xMSwxNi4xMSwwLDAsMSwxNS4xMyw5LjVsLTcsNC4wNmMtMS41MS0zLjIxLTMuODEtNS40NS04LjExLTUuNDUtMy41MSwwLTUuNTcsMS44Mi01LjU3LDQuMjQsMCwyLjYsMS42Myw0LDguMDUsNS45Myw2LjcyLDIuMTIsMTMuODYsNC4zNiwxMy44NiwxMywwLDcuOTMtNi4zNiwxMi43Ny0xNS4zNywxMi43N0MyODguNTcsMjIzLjYzLDI4Mi44OCwyMTkuNDYsMjgwLjU4LDIxMy4xNloiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0zNTQuNzksMTgwLjQydjQyLjM3aC04LjNWMjA1LjIzSDMzMC43NnYxNy41NmgtOC4zNVYxODAuNDJoOC4zNXYxNi44M2gxNS43M1YxODAuNDJaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMzkzLjUyLDIxNC44djhIMzY3LjMxVjE4MC40MmgyNS45MXY4SDM3NS42N3Y5aDE2djcuODdoLTE2djkuNVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik00MzYuOTIsMTgwLjQydjQyLjM3aC02LjM2TDQxMi40LDE5Ni44OHYyNS45MWgtOC4zNVYxODAuNDJoNi4zNmwxOC4xNSwyNS44NFYxODAuNDJaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDc3LjQ3LDE4OC40MUg0NjZ2MzQuMzhoLTguMzVWMTg4LjQxSDQ0Ni4zdi04aDMxLjE3WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTQ4Mi40MywyMDEuNmEyMiwyMiwwLDEsMSwyMiwyMkEyMS43OSwyMS43OSwwLDAsMSw0ODIuNDMsMjAxLjZabTM1LjY1LDBjMC04LjE3LTYtMTMuOTItMTMuNjgtMTMuOTJzLTEzLjY4LDUuNzUtMTMuNjgsMTMuOTJhMTMuNjgsMTMuNjgsMCwxLDAsMjcuMzYsMFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik01NjkuODMsMTgwLjQydjQyLjM3aC02LjM2bC0xOC4xNS0yNS45MXYyNS45MUg1MzdWMTgwLjQyaDYuMzZsMTguMTYsMjUuODRWMTgwLjQyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTYyMy45NCwyMDMuM2MwLDEyLjIyLTguNjYsMjAuMzMtMjAuODIsMjAuMzMtMTMuMjYsMC0yMi43LTkuODYtMjIuNy0yMmEyMS44NiwyMS44NiwwLDAsMSwyMi4yMS0yMi4wOSwyMS41MSwyMS41MSwwLDAsMSwxOC40Niw5Ljg3TDYxNCwxOTMuNTVjLTEuOTQtMy4zOS02LjIzLTUuODctMTEuMzgtNS44Ny04LjA1LDAtMTMuODYsNS45My0xMy44NiwxNCwwLDcuODcsNS42MywxMy44LDE0LjQ3LDEzLjgsNi42NSwwLDEwLjg5LTMuMiwxMi4zNC04LjA1SDYwMi42OVYyMDBoMjEuMjVaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNjc4LjgzLDIxNC44djhINjU0LjMyVjE4MC40Mmg4LjM1VjIxNC44WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTcxNC4xMiwyMTUuMTZINjk3LjIzbC0yLjU0LDcuNjNoLTlsMTQuODMtNDIuMzdoMTAuMzVsMTQuODksNDIuMzdoLTkuMDhabS0yLjYxLTcuODFMNzA1LjcsMTkwbC01LjgxLDE3LjMxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTcyOS4wNywxODAuNDJoOC43N0w3NDYsMjExLjgzbDguODQtMzEuNDFoNy4xNGw4LjksMzEuNDEsOC4xMS0zMS40MWg4Ljc3bC0xMS44Niw0Mi4zN2gtOS41bC04LTI4LTcuOTMsMjhoLTkuNVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik04MjUuMzYsMTg4LjQxdjEwaDE2LjQ2djhIODI1LjM2djE2LjM1SDgxN1YxODAuNDJoMjUuM3Y4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTg2MS40MywxODAuNDJ2NDIuMzdoLTguMzVWMTgwLjQyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTg4OC42NywyMDguMDhoLTYuMzZ2MTQuNzFIODc0VjE4MC40MmgxNi45NWExNC4wNiwxNC4wNiwwLDAsMSwxNC4xLDE0LDEzLjgxLDEzLjgxLDAsMCwxLTguMTcsMTIuMzVsOS4zOCwxNmgtOVptLTYuMzYtNy4zM2g4LjZhNi4yOCw2LjI4LDAsMCwwLDAtMTIuNTJoLTguNloiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik05NTcuMjQsMjIyLjc5SDk0OVYxOTUuMzFMOTM3LDIxNWgtMWwtMTEuOTItMTkuNjF2MjcuNDJoLTguMzZWMTgwLjQyaDguNmwxMi4xNiwyMCwxMi4xMS0yMGg4LjU5WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTU3NS42MSw3OC4yNWg5LjkydjU3LjM2aC05LjkyWm03LjgzLDc3LjQyQTcwLDcwLDAsMCwwLDU4OSwxMzguOGE5Ni43OCw5Ni43OCwwLDAsMCwxLjgyLTE5LjA3di01MWgxMS4xMXY1MS4xNGExMzguNTYsMTM4LjU2LDAsMCwxLTEuMjgsMTkuMzUsNjQuNTQsNjQuNTQsMCwwLDEtNC40NiwxNi40OVpNNjU1LjksNzAuNzlWODEuMTFINjM2LjMzdjguNmgxNy43NVYxMzdhNTEuNTcsNTEuNTcsMCwwLDEtLjQxLDcuMDgsMTUuNTUsMTUuNTUsMCwwLDEtMS43Nyw1LjQ0SDY0MWExNi4wOSwxNi4wOSwwLDAsMCwyLjI0LTUuNTQsMzYuMzcsMzYuMzcsMCwwLDAsLjU5LTd2LTM2LjdoLTh2NTUuMzRINjI1LjVWMTAwLjMzaC04djQ5LjQySDYwNy4ydi02MGgxNy41N3YtOC42SDYwNS45MlY3MC43OVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik03MTAuMjYsMTIzLjQ2di00LjExSDY3OS45NHYtOC43aDMwLjMydi0zLjQ0SDY4Mi45NFY4NS40MWgyNy4zMlY4MS44OEg2NzMuNTdWNzIuMzJoMzYuNjlWNjguNjloMTEuNDd2My42M0g3NTYuNXY5LjU2SDcyMS43M3YzLjUzaDI3Vjk5LjI0YTgsOCwwLDAsMS04LDhINzIxLjczdjMuNDRoMjguNzZ2MTEuNjZoNnYxMC40MmgtNnYuODNhMTAuOTIsMTAuOTIsMCwwLDEtMTAuOTIsMTAuOTNINzIwLjcyYTQ2LjI2LDQ2LjI2LDAsMCwxLTEuMjMsNi4xNiwzMi40OCwzMi40OCwwLDAsMS0xLjc3LDVINzAyLjg4YTQ1LjgxLDQ1LjgxLDAsMCwwLDMuMTQtNS4yNSwzOC42OSwzOC42OSwwLDAsMCwyLjQxLTUuOTNINjc5Ljk0di04LjYxaDMwLjEzYy4wNi0uNjMuMTEtMS4yOC4xNC0xLjk1czAtMS4zNiwwLTIuMDZ2LS4yOUg2NzMuNTd2LTguMTJaTTY5NC4wNSw5OS4yN2gxNi4yMXYtNkg2OTQuMDVabTQ1LjE1LDMzdi0uNjZINzIxLjczdi4yOWMwLC43LDAsMS4zOS0uMDUsMi4wNnMwLDEuMzIsMCwxLjk1aDEzLjkzQTMuNjQsMy42NCwwLDAsMCw3MzkuMiwxMzIuMjRabS0xNy40Ny0zOXY2SDczNWEyLjU1LDIuNTUsMCwwLDAsMi41NS0yLjU1VjkzLjI1Wm0wLDI2LjF2NC4xMUg3MzkuMnYtNC4xMVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik04MzIuNDMsMTEzLjljLTIuODYtMS4yMS01Ljc1LTIuNDktOC43LTMuODJzLTYtMi44MS05LjA1LTQuNGExMTMuNDQsMTEzLjQ0LDAsMCwxLTE4LjU4LDguMjJINzcyLjQzcTMuMjktMS4zNCw3LjItMy4yYzIuNi0xLjI0LDUuMjQtMi41NCw3LjkyLTMuODdzNS4yOC0yLjY5LDcuODMtNC4wNyw0Ljg4LTIuNjYsNy0zLjg3bC00LjYtMi43MnEtMi4zMi0xLjQtNC42OS0yLjkyYTExLjg3LDExLjg3LDAsMCwxLS45MS44NiwxMC4zNiwxMC4zNiwwLDAsMC0uOTEuODZINzc0cTcuNjUtNi44NywxMy45My0xMy43MWExNDcuNiwxNDcuNiwwLDAsMCwxMC40Ny0xMi41N2gxNi40OGMtMS4yMiwxLjY1LTIuNDksMy4yOC0zLjgzLDQuODdoNDIuMzRBOTcuNDcsOTcuNDcsMCwwLDEsODQxLjE3LDg3YTEzMC42MSwxMzAuNjEsMCwwLDEtMTQuNjYsMTEuNjJxMy4wOSwxLjcxLDYuOTIsMy43MnQ3Ljg3LDRxNC4wNSwyLDguMiw0YzIuNzYsMS4zLDUuMzgsMi41LDcuODcsMy41OFptLTU1LjA4LDQxLjc3YzIuMjQtMS41OSw0LjQyLTMuMyw2LjUxLTUuMTFhNzEuMjMsNzEuMjMsMCwwLDAsNi01LjgzLDUwLjc0LDUwLjc0LDAsMCwwLDUuMS02LjY1LDQ2LjA2LDQ2LjA2LDAsMCwwLDMuOTItNy41NUg3NzYuNzFWMTE5LjQ0aDI0Ljk1YTQ0LjIzLDQ0LjIzLDAsMCwwLC4yNy01aDEyLjkzYTQyLDQyLDAsMCwxLS4yOCw1aDM2LjE1djIwYzAsMS4zNC0uMDgsMi43Ni0uMjMsNC4yNmEzNS4yNiwzNS4yNiwwLDAsMS0uNzMsNC4zOSwzMS43NSwzMS43NSwwLDAsMS0xLjIzLDQuMTEsMTQuNTcsMTQuNTcsMCwwLDEtMS44MiwzLjQ5SDgzMS4zNGEyMy43NiwyMy43NiwwLDAsMCw1LTcuNDUsMjYuMzgsMjYuMzgsMCwwLDAsMi4wNS05LjU2di04LjEzSDgxMi41OGE1MC41Miw1MC41MiwwLDAsMS0zLjI4LDguMTMsNTYsNTYsMCwwLDEtNC4xNCw2Ljg4LDQzLDQzLDAsMCwxLTQuNzMsNS42NCw2MC4zMSw2MC4zMSwwLDAsMS01LDQuNDlabTI1LjU4LTcyLjU1LTQuNDYsNC43OGg1LjkyYzEuMTUuNzYsMi43LDEuNjksNC42NCwyLjc3czMuNzksMi4wNyw1LjU1LDNxMy44Mi0yLjQ5LDcuMzMtNS4yMXQ2LjQyLTUuMzFaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNODczLjU4LDE1NS42N2E1OS40MSw1OS40MSwwLDAsMCwzLjQxLTEyLjksODguMTUsODguMTUsMCwwLDAsLjg3LTEyLjI0VjcyLjIybDM1LjQxLTIuNTh2MTFsLTIzLjk0LDEuNzN2OS41NWgyMi45NHYyMi42OGExMy42NSwxMy42NSwwLDAsMS0xMy42NSwxMy42NWgtOS4yOXYyLjI5YTEwMi43OCwxMDIuNzgsMCwwLDEtLjc4LDEzLDU5LjU4LDU5LjU4LDAsMCwxLTIuODYsMTIuMTRabTE1Ljc1LTUzLjI0djE1LjI5aDYuNDdhNS43Myw1LjczLDAsMCwwLDUuNzMtNS43M3YtOS41NlptMjIuNzYsNTMuMjRhNTEsNTEsMCwwLDAsMi02Ljc4cS44Ny0zLjczLDEuNDItNy42Yy4zNi0yLjU5LjYyLTUuMS43Ny03LjU2cy4yMy00LjY2LjIzLTYuNjRWNzJsMzguNjktMi4zOXYxMWwtMjcsMS43M1Y5NC4zaDI5djEwLjloLTcuOTJ2NTAuNDdIOTM4VjEwNS4ySDkyOC4ydjIxLjg5cTAsMy40NS0uMjMsNy4yN3QtLjY4LDcuNjRjLS4zMSwyLjU1LS42OCw1LTEuMTQsNy4zNmE1Mi4xNyw1Mi4xNywwLDAsMS0xLjU5LDYuMzFaIi8+PHJlY3QgY2xhc3M9ImNscy0yIiB4PSIzOTUuMTciIHk9IjkxLjM0IiB3aWR0aD0iMzkuMTUiIGhlaWdodD0iOS43NSIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTM5Ni4wOCwxMDkuODNWMTI0LjRhMTguMiwxOC4yLDAsMCwwLDE4LjIxLDE4LjJoLjkxYTE4LjIsMTguMiwwLDAsMCwxOC4yMS0xOC4yVjEwOS44M1ptMjcsMTQuNjlhOC4zMyw4LjMzLDAsMSwxLTE2LjY2LDB2LTUuMTNoMTYuNjZaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDM0LjU5LDE1NS42N2EyOSwyOSwwLDAsMCw0LjY5LTEwLjEzLDUxLjYxLDUxLjYxLDAsMCwwLDEuNTktMTMuMTlWODEuNEgzODguNzF2NzQuMjdIMzc3LjE1VjcwLjg4aDc1LjE5djYxLjQ3YTc1LjQ1LDc1LjQ1LDAsMCwxLTEuMDksMTMuNTIsMzEsMzEsMCwwLDEtMy4yOCw5LjhaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMzIzLjU1LDc3Ljg3VjY3LjY2SDMxMC43MlY3Ny44N0gyODAuNThWMTIyLjdhMTguMjEsMTguMjEsMCwwLDAsMTguMjEsMTguMjFoMTEuOTN2MTQuNjVoMTIuODNWMTQwLjkxaDEyYTE4LjIyLDE4LjIyLDAsMCwwLDE4LjIxLTE4LjIxVjc3Ljg3Wm0tMTIuODMsNTEuOTVoLTguMzhhOS4xLDkuMSwwLDAsMS05LjEtOS4xMVYxMTMuNWgxNy40OFptMC0yNy4xMUgyOTMuMjRWODkuMDVoMTcuNDhabTMwLjQsMThhOS4xMSw5LjExLDAsMCwxLTkuMSw5LjExaC04LjQ3VjExMy41aDE0LjVWMTAyLjcxaC0xNC41Vjg5LjA1aDE3LjU3WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTQ3Mi43Niw5My4zMnE0LjI5LTYuNzksNy42Ni0xMy4wN3Q1Ljc1LTExLjczaDEyLjEyYTE0OS4xMSwxNDkuMTEsMCwwLDEtMTMuMTMsMjQuOFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik01NDEuMjQsMTE0LjQ4YTEwLjk0LDEwLjk0LDAsMCwwLDEwLjk0LTEwLjk0Vjk4LjJoNC4xVjg4LjkyaC00LjF2LTE2SDUzMC4zOVY2OC42Mkg1MTkuMTd2NC4zMUg1MDF2OS4yOGgxOC4xNHY2LjcxSDQ5OC43NVY5OC4yaDIwLjQydjYuOWgtMTh2OS4zOGgxOHY1LjkzSDUwMHY5LjQ4aDE5LjE0djUuNzRINDk3Ljg0djkuNDhoMjEuMzN2MTAuNjNoMTEuMjJWMTQ1LjExaDI1LjM0di05LjQ4SDUzMC4zOXYtNS43NGgyMy40M3YtOS40OEg1MzAuMzl2LTUuOTNaTTUzMC4zOSw4Mi4yMUg1NDEuNnY2LjcxSDUzMC4zOVptMCwxNkg1NDEuNnYzLjI1QTMuNjUsMy42NSwwLDAsMSw1MzgsMTA1LjFoLTcuNTZaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDk2LjI4LDkzLjIzSDQ4NC43MnMtLjM3LDIuODQtNSwxMi45NGExMzAuNDEsMTMwLjQxLDAsMCwxLTcuOCwxNGg4LjkzdjM1LjYxaDExLjU4VjEwNC43OUM0OTUuOTQsOTYuNzksNDk2LjI4LDkzLjIzLDQ5Ni4yOCw5My4yM1oiLz48L3N2Zz4=";
+function esc(s){ return String(s==null?'':s); }
+
+function rHero(h){
+  var t = '<span data-f="hero.title">' + esc(h.title) + '</span>'
+        + (h.titleEm ? '<em data-f="hero.titleEm">'+esc(h.titleEm)+'</em>' : '')
+        + (h.titleSuf ? '<span data-f="hero.titleSuf">'+esc(h.titleSuf)+'</span>' : '');
+  return '<div class="header" data-bid="hero">'
+    + '<div class="brand"><img class="logo-mark" alt="申同律师事务所" src="'+LOGO_W+'"></div>'
+    + '<div class="date"><div class="d" data-f="hero.dateM">'+esc(h.dateM)+'</div>'
+    + '<div class="y" data-f="hero.dateY">'+esc(h.dateY)+'</div></div>'
+    + '<div class="title" data-f="hero.titleLine">'+t+'</div>'
+    + '<div class="subtitle" data-f="hero.sub">'+esc(h.sub)+'</div></div>';
+}
+
+function rBlock(b, i){
+  var f = 'blocks.'+i, s = '';
+  switch(b.type){
+    case 'text':
+      s += '<div class="sec-cn" data-f="'+f+'.cn">'+esc(b.cn)+'</div>';
+      s += '<div class="sec-en" data-f="'+f+'.sub">'+esc(b.sub)+'</div>';
+      s += '<div class="lines" data-f="'+f+'.cnLines">';
+      (b.cnLines||[]).forEach(function(L,j){ s += '<div class="ln" data-f="'+f+'.cnLines.'+j+'">'+esc(L)+'</div>'; });
+      s += '</div><div class="enblock" data-f="'+f+'.enLines">';
+      (b.enLines||[]).forEach(function(L,j){ s += '<div class="en" data-f="'+f+'.enLines.'+j+'">'+esc(L)+'</div>'; });
+      s += '</div>';
+      break;
+    case 'grid':
+      var n = (b.cols||[]).length;
+      s += '<div class="hair" style="margin-top:26px"></div><div class="grid" style="grid-template-columns:repeat('+n+',1fr)">';
+      (b.cols||[]).forEach(function(c,j){
+        s += '<div data-f="'+f+'.cols.'+j+'"><div class="lab" data-f="'+f+'.cols.'+j+'.lab">'+esc(c.lab)+' <span data-f="'+f+'.cols.'+j+'.lab2">'+esc(c.lab2)+'</span></div>'
+          + '<div class="val" data-f="'+f+'.cols.'+j+'.val">'+esc(c.val)+'</div>'
+          + '<div class="val-en" data-f="'+f+'.cols.'+j+'.valEn">'+esc(c.valEn)+'</div></div>';
+      });
+      s += '</div><div class="hair"></div>';
+      break;
+    case 'session':
+      s += '<div class="sec-cn" style="margin-top:30px" data-f="'+f+'.cn">'+esc(b.cn)+'</div>'
+        + '<div class="sec-en" data-f="'+f+'.sub">'+esc(b.sub)+'</div>'
+        + '<div class="session"><div class="bigline" data-f="'+f+'.line1">'+esc(b.line1)+'</div>'
+        + '<div class="bigline-en" data-f="'+f+'.line1en">'+esc(b.line1en)+'</div>'
+        + '<div class="bigline" data-f="'+f+'.quote">'+esc(b.quote)+'</div>'
+        + '<div class="bigline-en" data-f="'+f+'.quoteen">'+esc(b.quoteen)+'</div>'
+        + '<div class="item"><div class="t" data-f="'+f+'.line2">'+esc(b.line2)+'</div>'
+        + '<div class="e" data-f="'+f+'.line2en">'+esc(b.line2en)+'</div></div></div>';
+      break;
+    case 'section':
+      s += '<div class="h2">'+(b.no?'<div class="no" data-f="'+f+'.no">'+esc(b.no)+'</div>':'')
+        + '<div class="tx"><div class="cn" data-f="'+f+'.cn">'+esc(b.cn)+'</div>'
+        + '<div class="en" data-f="'+f+'.sub">'+esc(b.sub)+'</div></div></div>'
+        + '<div class="hair" style="margin-top:14px"></div>';
+      break;
+    case 'rows':
+      s += '<div class="ptable">';
+      (b.items||[]).forEach(function(r,j){
+        s += '<div class="prow" data-f="'+f+'.items.'+j+'"><span class="k" data-f="'+f+'.items.'+j+'.k">'+esc(r.k)+'</span>'
+          + '<span data-f="'+f+'.items.'+j+'.v">'+esc(r.v)+'</span></div>';
+      });
+      s += '</div>';
+      break;
+    case 'firms':
+      (b.items||[]).forEach(function(o,j){
+        s += '<div class="firmname" data-f="'+f+'.items.'+j+'">'
+          + '<span class="fn" data-f="'+f+'.items.'+j+'.name">'+esc(o.name)+'</span>'
+          + (o.sub?'<span data-f="'+f+'.items.'+j+'.sub">'+esc(o.sub)+'</span>':'')+'</div>';
+        s += '<div class="blwrap" data-f="'+f+'.items.'+j+'.bullets">';
+        (o.bullets||[]).forEach(function(t,k){
+          s += '<div class="bl" data-f="'+f+'.items.'+j+'.bullets.'+k+'">'+esc(t)+'</div>';
+        });
+        s += '</div>';
+      });
+      break;
+    case 'numbered':
+      (b.items||[]).forEach(function(o,j){
+        s += '<div class="n2" data-f="'+f+'.items.'+j+'"><div class="n" data-f="'+f+'.items.'+j+'.n">'+(j+1)+'</div><div class="b">'
+          + '<div class="t" data-f="'+f+'.items.'+j+'.t">'+esc(o.t)+'</div>'
+          + '<div class="p" data-f="'+f+'.items.'+j+'.p">'+esc(o.p)+'</div></div></div>';
+      });
+      break;
+    case 'table':
+      s += '<table class="tb"><tr data-f="'+f+'.head">';
+      (b.head||[]).forEach(function(h,j){ s += '<th data-f="'+f+'.head.'+j+'">'+esc(h)+'</th>'; });
+      s += '</tr>';
+      (b.rows||[]).forEach(function(row,j){
+        s += '<tr data-f="'+f+'.rows.'+j+'">';
+        row.forEach(function(c,k){
+          var cls = k===0?'no':(k===row.length-1?'tm':'');
+          s += '<td class="'+cls+'" data-f="'+f+'.rows.'+j+'.'+k+'">'+esc(c)+'</td>';
+        });
+        s += '</tr>';
+      });
+      s += '</table>';
+      break;
+    case 'lead':
+      s += '<div class="lead" data-f="'+f+'.cn">'+esc(b.cn)+'</div>'
+        + '<div class="lead-en" data-f="'+f+'.en">'+esc(b.en)+'</div>';
+      break;
+    case 'items':
+      s += '<div class="its">';
+      (b.items||[]).forEach(function(o,j){
+        s += '<div class="it" data-f="'+f+'.items.'+j+'"><div class="t" data-f="'+f+'.items.'+j+'.t">'+esc(o.t)+'</div>'
+          + '<div class="e" data-f="'+f+'.items.'+j+'.e">'+esc(o.e)+'</div></div>';
+      });
+      s += '</div>';
+      break;
+    case 'flag':
+      s += '<div class="flag" data-f="'+f+'.t">'+esc(b.t)
+        + '<div class="f-en" data-f="'+f+'.en">'+esc(b.en)+'</div></div>';
+      break;
+    case 'acts':
+      s += '<div class="acts"><div class="h" data-f="'+f+'.h">'+esc(b.h)+'</div>';
+      (b.items||[]).forEach(function(o,j){
+        s += '<div class="act" data-f="'+f+'.items.'+j+'"><div class="n" data-f="'+f+'.items.'+j+'.n">'+esc(o.n)+'</div><div class="x">'
+          + '<b data-f="'+f+'.items.'+j+'.t">'+esc(o.t)+'</b> '
+          + '<span class="d" data-f="'+f+'.items.'+j+'.d">'+esc(o.d)+'</span></div></div>';
+      });
+      s += '</div>';
+      break;
+    case 'closing':
+      s += '<div class="hair" style="margin-top:34px"></div><div class="close">'
+        + '<div class="close-cn" data-f="'+f+'.cn">'+esc(b.cn)+'</div>'
+        + '<div class="close-en" data-f="'+f+'.en">'+esc(b.en)+'</div></div>';
+      break;
+  }
+  return '<div class="blk" data-bid="'+i+'" data-btype="'+b.type+'">'+s+'</div>';
+}
+
+var DATA = {
+ "agenda": {
+  "hero": {
+   "dateM": "11.11",
+   "dateY": "2026",
+   "title": "涉外部例会 · 议程",
+   "sub": "WEEKLY MEETING AGENDA ｜ 2026年11月11日（周三）"
+  },
+  "blocks": [
+   {
+    "type": "section",
+    "no": "00",
+    "cn": "会议信息",
+    "sub": "At a Glance"
+   },
+   {
+    "type": "rows",
+    "items": [
+     {
+      "k": "日期 <i class=\"ke\">DATE</i>",
+      "v": "2026年11月11日（周三）　Wed, 11 November 2026"
+     },
+     {
+      "k": "主持 <i class=\"ke\">CHAIR</i>",
+      "v": "<b>张瑞</b>"
+     },
+     {
+      "k": "议程 <i class=\"ke\">AGENDA</i>",
+      "v": "<b>4 项</b>议题，<b>10 个</b>环节"
+     },
+     {
+      "k": "时长 <i class=\"ke\">DURATION</i>",
+      "v": "约 <b>45–55 分钟</b>（含各环节自由讨论）"
+     },
+     {
+      "k": "地点 <i class=\"ke\">VENUE</i>",
+      "v": "<b>申同会议室</b>　Shanghai Shentong Law Firm"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "no": "01",
+    "cn": "议程安排",
+    "sub": "Agenda"
+   },
+   {
+    "type": "numbered",
+    "items": [
+     {
+      "t": "主播计划　Livestream Plan",
+      "p": "周一琦 <b>5′</b>　·　Ted <b>5′</b>　·　吴胜男 <b>5′</b>　·　自由讨论 <b>10′</b>"
+     },
+     {
+      "t": "郑州分所同事参与例会分享　Zhengzhou Colleagues' Self-Introduction",
+      "p": "孟敏 <b>10′</b>　·　申淑静　·　张婕"
+     },
+     {
+      "t": "例会规则解析　Weekly Meeting Rule",
+      "p": "张浩然 <b>5′</b>　·　自由讨论 <b>5′</b>"
+     },
+     {
+      "t": "部门事务性工作　Team Building &amp; Management",
+      "p": "秘书处 <b>5–10′</b>（可调节）"
+     }
+    ]
+   }
+  ],
+  "foot": {
+   "l1": "上海申同律师事务所 | 涉外法律事务部",
+   "l2": "Shentong Law Firm | Cross-border Legal Affairs Dept.",
+   "r1": "智越山海，共赢未来",
+   "r2": "Legal insight beyond borders, Win-win together"
+  }
+ },
+ "minutes": {
+  "hero": {
+   "dateM": "11.04",
+   "dateY": "2026",
+   "title": "涉外部例会 · 纪要",
+   "sub": "WEEKLY MEETING MINUTES ｜ 2026年11月4日（周三）"
+  },
+  "blocks": [
+   {
+    "type": "section",
+    "no": "00",
+    "cn": "会议信息",
+    "sub": "At a Glance"
+   },
+   {
+    "type": "rows",
+    "items": [
+     {
+      "k": "日期 <i class=\"ke\">DATE</i>",
+      "v": "2026年11月4日（周三）　Wed, 4 November 2026"
+     },
+     {
+      "k": "主持 <i class=\"ke\">CHAIR</i>",
+      "v": "<b>安岩</b>"
+     },
+     {
+      "k": "记录 <i class=\"ke\">RECORDER</i>",
+      "v": "<b>安岩</b>"
+     },
+     {
+      "k": "议程 <i class=\"ke\">AGENDA</i>",
+      "v": "<b>4 项</b>议题，<b>8 个</b>小节，<b>18 条</b>事项"
+     }
+    ]
+   },
+   {
+    "type": "section",
+    "no": "01",
+    "cn": "直播计划",
+    "sub": "Livestream Plan"
+   },
+   {
+    "type": "text",
+    "cn": "<i class=\"sn\">1.1</i>直播排期与组织安排",
+    "sub": "",
+    "cnLines": [
+     "首期直播定于 11 月 5 日（周四）进行",
+     "此后每月至少一场，由武晟统筹"
+    ],
+    "enLines": []
+   },
+   {
+    "type": "text",
+    "cn": "<i class=\"sn\">1.2</i>直播内容复用策略",
+    "sub": "",
+    "cnLines": [
+     "直播内容整理成约 3000 字文章，发布公众号等平台",
+     "内容须具备实务价值，不过浅也不过专"
+    ],
+    "enLines": []
+   },
+   {
+    "type": "section",
+    "no": "02",
+    "cn": "郑州团队的涉外业务",
+    "sub": "Zhengzhou Team"
+   },
+   {
+    "type": "text",
+    "cn": "<i class=\"sn\">2.1</i>业务起步与客户来源",
+    "sub": "",
+    "cnLines": [
+     "多做自我展示，让外界了解团队能办涉外案件；建议用英文姓名",
+     "河南跨境业务潜力大，主动宣传能力、对接本地企业"
+    ],
+    "enLines": []
+   },
+   {
+    "type": "text",
+    "cn": "<i class=\"sn\">2.2</i>实务学习与能力提升",
+    "sub": "",
+    "cnLines": [
+     "聚焦中国法律，先让客户建立信任",
+     "通过会议主持、翻译及自媒体运营锻炼能力",
+     "参与真实案件，熟悉涉外案件办理流程与惯例",
+     "申同将分享加州诉讼实务等内部学习资料"
+    ],
+    "enLines": []
+   },
+   {
+    "type": "section",
+    "no": "03",
+    "cn": "例会组织工作与工作要求",
+    "sub": "Meeting Rules"
+   },
+   {
+    "type": "text",
+    "cn": "<i class=\"sn\">3.1</i>例会组织工作",
+    "sub": "",
+    "cnLines": [
+     "主持人报名截止每周五 18:00，无人报名由秘书处指定",
+     "主持人有权指定会议记录人",
+     "主持人只需填写议程 Word 模板，海报由秘书处生成",
+     "11 月起试行会议考勤积分制度"
+    ],
+    "enLines": []
+   },
+   {
+    "type": "text",
+    "cn": "<i class=\"sn\">3.2</i>工作要求",
+    "sub": "",
+    "cnLines": [
+     "「有来必有回」，无法按时交付须及时同步或申请延期",
+     "鼓励郑州团队参与每两周一次的涉外 FAN 分享会"
+    ],
+    "enLines": []
+   },
+   {
+    "type": "section",
+    "no": "04",
+    "cn": "例会组织工作与工作要求",
+    "sub": "Support &amp; Expansion"
+   },
+   {
+    "type": "text",
+    "cn": "<i class=\"sn\">4.1</i>国际战略部的支持",
+    "sub": "",
+    "cnLines": [
+     "国际战略部与全球法律服务中心为涉外业务提供支持",
+     "协助涉外团队与潜在客户沟通"
+    ],
+    "enLines": []
+   },
+   {
+    "type": "text",
+    "cn": "<i class=\"sn\">4.2</i>郑州团队业务拓展计划",
+    "sub": "",
+    "cnLines": [
+     "结合本地制造业出口及跨境电商业务",
+     "重点拓展海关扣押、国际物流纠纷等细分领域"
+    ],
+    "enLines": []
+   }
+  ],
+  "foot": {
+   "l1": "上海申同律师事务所 | 涉外法律事务部",
+   "l2": "Shentong Law Firm | Cross-border Legal Affairs Dept.",
+   "r1": "智越山海，共赢未来",
+   "r2": "Legal insight beyond borders, Win-win together"
+  }
+ }
+};
+
+
+var CUR = 'agenda';
+var NODES = {agenda: document.getElementById('paperA'), minutes: document.getElementById('paperM')};
+
+function renderPaper(el, d){
+  var out = rHero(d.hero) + '<div class="main">';
+  (d.blocks||[]).forEach(function(b,i){ out += rBlock(b,i); });
+  out += '<div style="height:34px"></div></div>';
+  out += '<div class="foot">'
+    + '<div class="fl"><div class="a">'+esc(d.foot.l1)+'</div>'
+    + '<div class="b">'+esc(d.foot.l2)+'</div></div>'
+    + '<div class="fr"><div class="a">'+esc(d.foot.r1)+'</div>'
+    + '<div class="b">'+esc(d.foot.r2)+'</div></div></div>';
+  el.innerHTML = out;
+}
+
+function fitZoom(){
+  var avail = document.querySelector('.stage').clientWidth - 48;
+  var z = Math.min(1, avail / 986);
+  document.querySelectorAll('.wrap').forEach(function(w){ w.style.zoom = z; });
+}
+
+function switchTab(k){
+  CUR = k;
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.classList.toggle('on', b.dataset.tab === k);
+  });
+  NODES.agenda.parentNode.classList.toggle('hide', k !== 'agenda');
+  NODES.minutes.parentNode.classList.toggle('hide', k !== 'minutes');
+  document.getElementById('hint').textContent = k === 'agenda'
+    ? '议程版 · 986 × ' + NODES.agenda.offsetHeight + ' px'
+    : '纪要版 · 986 × ' + NODES.minutes.offsetHeight + ' px';
+}
+
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.onclick = function(){ switchTab(b.dataset.tab); };
+});
+
+function exportPNG(scale){
+  var paper = NODES[CUR];
+  var w = 986, h = paper.offsetHeight;
+  var css = document.getElementById('posterCSS').textContent;
+  var clone = paper.cloneNode(true);
+  clone.style.zoom = 1;
+  var xml = new XMLSerializer().serializeToString(clone);
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+    + '<foreignObject x="0" y="0" width="'+w+'" height="'+h+'">'
+    + '<div xmlns="http://www.w3.org/1999/xhtml"><style>'+css+'</style>'+xml+'</div>'
+    + '</foreignObject></svg>';
+  var img = new Image();
+  img.onload = function(){
+    var cv = document.createElement('canvas');
+    cv.width = w*scale; cv.height = h*scale;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#F5F1E9';
+    ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.drawImage(img,0,0,cv.width,cv.height);
+    try{
+      cv.toBlob(function(blob){
+        if(!blob){ alert('导出失败：浏览器拒绝生成图片，请改用「打印 / PDF」。'); return; }
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (CUR === 'agenda' ? '涉外部例会议程_11.11' : '涉外部例会纪要_11.04')
+                   + (scale>1 ? '@'+scale+'x' : '') + '.png';
+        a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+      }, 'image/png');
+    }catch(e){ alert('导出失败：' + e.message + '\n请改用「打印 / PDF」。'); }
+  };
+  img.onerror = function(){ alert('渲染失败，请改用「打印 / PDF」，或用 Chrome / Edge 打开。'); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+document.getElementById('btnPNG').onclick = function(){
+  var v = prompt('导出清晰度：\n1 = 标准（986 px）\n2 = 高清（1972 px，推荐发微信）\n3 = 印刷（2958 px）', '2');
+  if(!v) return;
+  v = parseInt(v, 10);
+  if(v !== 1 && v !== 2 && v !== 3) v = 2;
+  exportPNG(v);
+};
+document.getElementById('btnPrint').onclick = function(){ window.print(); };
+window.addEventListener('resize', fitZoom);
+
+renderPaper(NODES.agenda, DATA.agenda);
+renderPaper(NODES.minutes, DATA.minutes);
+fitZoom();
+switchTab('agenda');
+
+</script>
+</body>
+</html>
