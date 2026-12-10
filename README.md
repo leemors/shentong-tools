@@ -2,6 +2,8 @@
 
 一个仓库放多个自用小应用（每个都是**单文件 HTML**，双击就能用，不联网、不上传）。
 
+**在线访问：<https://tools.lawai.ink>**（GitHub Pages 托管，push 即更新）
+
 | 应用 | 目录 | 版本 | 说明 |
 |---|---|---|---|
 | 申同海报工坊 | `apps/poster-workshop/`<br>[打开 HTML ›](apps/poster-workshop/%E7%94%B3%E5%90%8C%E6%B5%B7%E6%8A%A5%E5%B7%A5%E5%9D%8A.html) | v1.3.0 | 选模板 → 改文字 → 导出 PNG / PDF 的海报生成器 |
