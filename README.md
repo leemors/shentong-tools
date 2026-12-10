@@ -34,7 +34,7 @@ shentong-tools/
 ├── VERSION                ← 当前版本号（一行）
 ├── index.html             ← 线上站点首页（列出所有工具）
 ├── robots.txt             ← 让搜索引擎不要收录
-├── CNAME                  ← 绑定 tools.lrawl.ink（GitHub Pages 认这个文件）
+├── CNAME                  ← 绑定 tools.lawai.ink（GitHub Pages 认这个文件）
 ├── .nojekyll              ← 跳过 Jekyll，原样发布静态文件
 ├── .gitignore
 ├── apps/                  ← 所有小应用
