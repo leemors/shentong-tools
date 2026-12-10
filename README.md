@@ -4,9 +4,11 @@
 
 | 应用 | 目录 | 版本 | 说明 |
 |---|---|---|---|
-| 申同海报工坊 | `apps/poster-workshop/` | v1.3.0 | 选模板 → 改文字 → 导出 PNG / PDF 的海报生成器 |
-| 涉外部例会海报 | `apps/poster-workshop/` | v1.0.0 | 议程版 + 纪要版双标签页，专用于每周例会，沿用海报工坊版式 |
-| 裁判文书脱敏工具 | `apps/redactor/` | v2.0.0 | 判决书 PDF 自动识别当事人/代理人/法官并区域遮挡，导出无文字层的图片型 PDF |
+| 申同海报工坊 | `apps/poster-workshop/`<br>[打开 HTML ›](apps/poster-workshop/%E7%94%B3%E5%90%8C%E6%B5%B7%E6%8A%A5%E5%B7%A5%E5%9D%8A.html) | v1.3.0 | 选模板 → 改文字 → 导出 PNG / PDF 的海报生成器 |
+| 涉外部例会海报 | `apps/poster-workshop/`<br>[打开 HTML ›](apps/poster-workshop/%E6%B6%89%E5%A4%96%E9%83%A8%E4%BE%8B%E4%BC%9A%E6%B5%B7%E6%8A%A5.html) | v1.0.0 | 议程版 + 纪要版双标签页，专用于每周例会，沿用海报工坊版式 |
+| 裁判文书脱敏工具 | `apps/redactor/`<br>[打开 HTML ›](apps/redactor/%E8%A3%81%E5%88%A4%E6%96%87%E4%B9%A6%E8%84%B1%E6%95%8F%E5%B7%A5%E5%85%B7.html) | v2.0.0 | 判决书 PDF 自动识别当事人/代理人/法官并区域遮挡，导出无文字层的图片型 PDF |
+
+> 点「打开 HTML」到的是**文件页**（GitHub 不会运行网页）。要真正用起来：在文件页点右上角 **Download raw file** 下载，再用 Chrome / Edge 双击打开。
 
 ---
 
