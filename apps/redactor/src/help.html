@@ -1,0 +1,281 @@
+<style>
+.hs-sheet{
+  width:794px;height:1123px;background:#fff;overflow:hidden;display:flex;flex-direction:column;
+  font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:#11151B;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left;
+}
+.hs-sheet *{box-sizing:border-box}
+.hs-sheet p,.hs-sheet h1,.hs-sheet h2,.hs-sheet h3,.hs-sheet h4,.hs-sheet h5{margin:0}
+
+/* 页眉 */
+.hs-hd{background:#11151B;color:#fff;padding:27px 32px 24px;display:flex;align-items:flex-start;gap:18px;flex:none}
+.hs-eb{font-size:10.5px;letter-spacing:1.6px;color:#7E90A8;font-weight:600}
+.hs-hd h1{margin:7px 0 5px;font-size:30px;font-weight:700;letter-spacing:1px;line-height:1.15}
+.hs-sb{font-size:12.5px;color:#A4B2C4}
+.hs-stats{margin-left:auto;display:flex;gap:9px;flex:none;padding-top:4px}
+.hs-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:8px;
+  padding:8px 10px;min-width:86px;text-align:center}
+.hs-stat b{display:block;font-size:23px;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}
+.hs-stat span{font-size:10px;color:#93A2B5;display:block;margin-top:1px}
+.hs-stat.g b{color:#43D69B}
+
+/* 三步 */
+.hs-flow{display:flex;align-items:center;background:#F4F6F8;border-bottom:1px solid #DCE0E6;padding:17px 32px;flex:none}
+.hs-fs{flex:1;display:flex;gap:9px;align-items:flex-start;min-width:0}
+.hs-no{width:25px;height:25px;border-radius:50%;background:#1F5FBF;color:#fff;font-weight:700;font-size:12.5px;
+  display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.hs-fs h4{font-size:13.5px;font-weight:700;margin-bottom:2px}
+.hs-fs p{font-size:11.3px;color:#5B6470;line-height:1.5}
+.hs-ar{color:#C2C9D3;font-size:16px;padding:0 9px;flex:none}
+
+/* 工作台图 */
+.hs-fig{padding:18px 32px 0;flex:none}
+.hs-figbox{border:1px solid #DCE0E6;border-radius:8px;padding:6px;background:#FAFBFC}
+.hs-figbox svg{display:block;width:100%;height:auto}
+.hs-cap{font-size:10px;color:#7C8593;margin-top:5px;text-align:center;letter-spacing:.1px}
+
+/* 六条规则 */
+.hs-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px 32px 0;flex:none}
+.hs-rule{border:1px solid #DCE0E6;border-radius:8px;padding:11px 12px;display:flex;gap:8px;background:#fff}
+.hs-rule .ic{width:24px;height:24px;flex:none;color:#1F5FBF;margin-top:1px}
+.hs-rule h5{font-size:12px;font-weight:700;margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.hs-rule h5 i{font-style:normal;font-size:9px;font-weight:700;color:#fff;background:#1F5FBF;border-radius:3px;
+  padding:0 4px;line-height:1.55}
+.hs-rule p{font-size:11px;color:#5B6470;line-height:1.5}
+
+/* 两栏 */
+.hs-two{display:grid;grid-template-columns:1.05fr 1fr;gap:13px;padding:18px 32px 0;flex:none}
+.hs-blk{border:1px solid #DCE0E6;border-radius:8px;padding:12px 13px}
+.hs-blk h3{font-size:12px;font-weight:700;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.hs-blk h3 em{font-style:normal;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px}
+.hs-blk.red{border-color:#EBC7C2;background:#FFFCFB}
+.hs-blk.red h3 em{background:#B3261E;color:#fff}
+.hs-blk.gray h3 em{background:#8B94A1;color:#fff}
+.hs-item{display:flex;gap:7px;font-size:11.3px;line-height:1.55;color:#3F4854;margin-bottom:5px}
+.hs-item:last-child{margin-bottom:0}
+.hs-item b{color:#11151B;font-weight:700}
+.hs-bul{width:15px;height:15px;border-radius:50%;flex:none;margin-top:1px;font-size:9.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;color:#fff}
+.hs-bul.r{background:#D6453C}
+.hs-bul.g{background:#A9B2BE}
+
+/* 遮前遮后 */
+.hs-ba{padding:18px 32px 0;flex:none}
+.hs-ba-hd{font-size:11.5px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.hs-ba-hd em{font-style:normal;font-size:9px;font-weight:700;background:#1F5FBF;color:#fff;padding:1px 5px;border-radius:3px}
+.hs-ba-in{border:1px solid #DCE0E6;border-radius:8px;padding:9px 12px;display:flex;align-items:center;gap:12px;background:#fff}
+.hs-ba-pane{flex:1;min-width:0}
+.hs-ba-tag{font-size:9.5px;font-weight:700;color:#8B94A1;letter-spacing:.6px;margin-bottom:3px}
+.hs-ba-tag.ok{color:#0E7A5F}
+.hs-ba-txt{font-size:11px;line-height:2.05;color:#11151B;font-family:"Songti SC",SimSun,serif}
+.hs-ba-txt .m{display:inline-block;height:1.02em;background:#E4E7EC;border:1px solid #D5D9DF;
+  border-radius:2px;vertical-align:-.15em}
+.hs-ba-ar{color:#C2C9D3;font-size:20px;flex:none}
+
+/* 导出设置 */
+.hs-set{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:18px 32px 0;flex:none}
+.hs-set div{border:1px solid #DCE0E6;border-radius:7px;padding:7px 10px;font-size:10.3px;
+  color:#5B6470;background:#FAFBFC;line-height:1.5}
+.hs-set b{display:block;font-size:11px;color:#11151B;margin-bottom:1px}
+
+/* 页脚 */
+.hs-ft{margin-top:auto;padding:12px 32px;border-top:1px solid #DCE0E6;background:#FAFBFC;flex:none;
+  display:flex;align-items:center;gap:12px;font-size:10px;color:#7C8593;line-height:1.6}
+.hs-k{display:inline-block;border:1px solid #DCE0E6;border-bottom-width:1.5px;border-radius:3px;padding:0 4px;
+  background:#fff;font:9px/1.5 ui-monospace,Consolas,monospace;color:#3F4854;margin-right:3px}
+.hs-ft .r{margin-left:auto;text-align:right;white-space:nowrap}
+</style>
+
+<div class="hs-sheet">
+
+  <!-- 页眉 -->
+  <div class="hs-hd">
+    <div>
+      <div class="hs-eb">PDF · 单文件离线 · 全程本地</div>
+      <h1>裁判文书脱敏</h1>
+      <div class="hs-sb">一图看懂：怎么用、遮什么、什么不能指望</div>
+    </div>
+    <div class="hs-stats">
+      <div class="hs-stat g"><b>0</b><span>字符残留</span></div>
+      <div class="hs-stat"><b>6</b><span>条打码规则</span></div>
+      <div class="hs-stat"><b>100%</b><span>本地处理</span></div>
+    </div>
+  </div>
+
+  <!-- 三步 -->
+  <div class="hs-flow">
+    <div class="hs-fs">
+      <div class="hs-no">1</div>
+      <div><h4>拖入 PDF</h4><p>拖拽或多选，逐页自动识别</p></div>
+    </div>
+    <div class="hs-ar">›</div>
+    <div class="hs-fs">
+      <div class="hs-no">2</div>
+      <div><h4>核对与补漏</h4><p>正文划词即补遮，右栏核对</p></div>
+    </div>
+    <div class="hs-ar">›</div>
+    <div class="hs-fs">
+      <div class="hs-no">3</div>
+      <div><h4>导出并复检</h4><p>自检过关后导出，自动复检</p></div>
+    </div>
+  </div>
+
+  <!-- 工作台 -->
+  <div class="hs-fig">
+    <div class="hs-figbox">
+      <svg viewBox="0 0 560 168" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+        <rect x="0.5" y="0.5" width="559" height="167" rx="4" fill="#fff" stroke="#DCE0E6"/>
+        <rect x="1" y="1" width="558" height="16" fill="#F7F8FA"/>
+        <circle cx="11" cy="9" r="3" fill="#fff" stroke="#C6CCD5"/><circle cx="20" cy="9" r="3" fill="#fff" stroke="#C6CCD5"/>
+        <rect x="29" y="4.5" width="28" height="8.5" rx="2" fill="#1F5FBF" opacity=".12" stroke="#1F5FBF" stroke-width=".6"/>
+        <rect x="63" y="5" width="15" height="7.5" rx="1.6" fill="#fff" stroke="#C6CCD5"/>
+        <rect x="82" y="5" width="15" height="7.5" rx="1.6" fill="#fff" stroke="#C6CCD5"/>
+        <rect x="101" y="5" width="15" height="7.5" rx="1.6" fill="#fff" stroke="#C6CCD5"/>
+        <rect x="120" y="5" width="15" height="7.5" rx="1.6" fill="#fff" stroke="#C6CCD5"/>
+        <text x="146" y="11" font-size="5.6" fill="#828B98">− 100% ＋ 适宽 1:1</text>
+        <text x="232" y="11" font-size="5.6" fill="#828B98">‹ 1 / 9 ›</text>
+        <rect x="492" y="4" width="58" height="9.5" rx="2" fill="#1F5FBF"/>
+        <text x="521" y="10.8" font-size="5.6" fill="#fff" text-anchor="middle">检查并导出</text>
+
+        <rect x="1" y="17" width="70" height="134" fill="#FCFCFD" stroke="#EEF0F3"/>
+        <text x="7" y="26" font-size="5.6" fill="#828B98">页面</text>
+        <rect x="6" y="30" width="57" height="32" fill="#fff" stroke="#1F5FBF" stroke-width="1"/>
+        <rect x="6" y="66" width="57" height="32" fill="#fff" stroke="#DCE0E6"/>
+        <rect x="6" y="102" width="57" height="32" fill="#fff" stroke="#DCE0E6"/>
+        <rect x="53" y="55" width="11" height="6.5" rx="1.6" fill="#1F5FBF"/><text x="58.5" y="60" font-size="4.8" fill="#fff" text-anchor="middle">14</text>
+
+        <rect x="71" y="17" width="332" height="134" fill="#E9EBEE"/>
+        <rect x="131" y="24" width="212" height="120" fill="#fff" stroke="#DDE1E7"/>
+        <text x="237" y="37" font-size="6.2" fill="#11151B" text-anchor="middle" letter-spacing="1">民 事 判 决 书</text>
+        <text x="237" y="46" font-size="4.8" fill="#828B98" text-anchor="middle">（2025）沪 0113 民初</text>
+        <rect x="251" y="41.5" width="19" height="5.5" rx="1" fill="#E4E7EC"/><text x="275" y="46" font-size="4.8" fill="#828B98">号</text>
+        <text x="147" y="57" font-size="4.8" fill="#11151B">原告：</text>
+        <rect x="163" y="52.5" width="58" height="5.5" rx="1" fill="#E4E7EC"/>
+        <text x="147" y="68" font-size="4.8" fill="#11151B">被告：</text>
+        <rect x="163" y="63.5" width="42" height="5.5" rx="1" fill="#E4E7EC"/>
+        <rect x="147" y="77" width="150" height="4.6" rx="1" fill="#F0F2F5"/>
+        <rect x="147" y="85.5" width="168" height="4.6" rx="1" fill="#F0F2F5"/>
+        <rect x="147" y="94" width="132" height="4.6" rx="1" fill="#F0F2F5"/>
+        <rect x="147" y="102.5" width="160" height="4.6" rx="1" fill="#F0F2F5"/>
+        <rect x="147" y="111" width="140" height="4.6" rx="1" fill="#F0F2F5"/>
+        <rect x="223" y="64" width="34" height="8" fill="none" stroke="#1F5FBF" stroke-width="1" stroke-dasharray="2 1.4"/>
+        <circle cx="223" cy="64" r="1.7" fill="#fff" stroke="#1F5FBF"/><circle cx="257" cy="64" r="1.7" fill="#fff" stroke="#1F5FBF"/>
+        <circle cx="223" cy="72" r="1.7" fill="#fff" stroke="#1F5FBF"/><circle cx="257" cy="72" r="1.7" fill="#fff" stroke="#1F5FBF"/>
+
+        <rect x="403" y="17" width="156" height="134" fill="#FCFCFD" stroke="#EEF0F3"/>
+        <text x="409" y="26" font-size="5.6" fill="#3F4854" font-weight="600">识别结果</text>
+        <g font-size="5.1" fill="#4E5763">
+          <rect x="409" y="30" width="5.6" height="5.6" rx="1" fill="#1F5FBF"/><text x="418" y="35">案号 7595</text>
+          <rect x="409" y="39.5" width="5.6" height="5.6" rx="1" fill="#1F5FBF"/><text x="418" y="44.5">当事人 某甲公司</text>
+          <rect x="409" y="49" width="5.6" height="5.6" rx="1" fill="#fff" stroke="#C6CCD5"/><text x="418" y="54" fill="#9AA3AF">当事人 某甲公司</text>
+          <rect x="409" y="58.5" width="5.6" height="5.6" rx="1" fill="#1F5FBF"/><text x="418" y="63.5">身份信息 男，1979…</text>
+          <rect x="409" y="68" width="5.6" height="5.6" rx="1" fill="#1F5FBF"/><text x="418" y="73">代理人 戎奇寅</text>
+          <rect x="409" y="77.5" width="5.6" height="5.6" rx="1" fill="#1F5FBF"/><text x="418" y="82.5">承办人员 陈光仪</text>
+          <rect x="409" y="87" width="5.6" height="5.6" rx="1" fill="#1F5FBF"/><text x="418" y="92">落款日期 二〇二六年…</text>
+        </g>
+        <line x1="409" y1="99" x2="552" y2="99" stroke="#EEF0F3"/>
+        <text x="409" y="107" font-size="5.6" fill="#3F4854" font-weight="600">规则</text>
+        <g font-size="5.1" fill="#4E5763">
+          <rect x="409" y="111" width="5.6" height="5.6" rx="1" fill="#1F5FBF"/><text x="418" y="116">案号尾号</text>
+          <rect x="409" y="120.5" width="5.6" height="5.6" rx="1" fill="#1F5FBF"/><text x="418" y="125.5">当事人信息</text>
+          <rect x="409" y="130" width="5.6" height="5.6" rx="1" fill="#1F5FBF"/><text x="418" y="135">承办人员</text>
+        </g>
+
+        <rect x="1" y="151" width="558" height="16" fill="#F7F8FA"/>
+        <text x="8" y="161.5" font-size="5.3" fill="#828B98">第 1 / 9 页　　100%　　本页 14 处 · 全文 20 处</text>
+
+        <g font-size="5.6" font-weight="700" font-family="-apple-system,PingFang SC,sans-serif">
+          <circle cx="62" cy="25" r="5.4" fill="#1F5FBF"/><text x="62" y="27.1" fill="#fff" text-anchor="middle">1</text>
+          <circle cx="95" cy="25" r="5.4" fill="#1F5FBF"/><text x="95" y="27.1" fill="#fff" text-anchor="middle">2</text>
+          <circle cx="548" cy="25" r="5.4" fill="#1F5FBF"/><text x="548" y="27.1" fill="#fff" text-anchor="middle">3</text>
+          <circle cx="330" cy="159" r="5.4" fill="#1F5FBF"/><text x="330" y="161.1" fill="#fff" text-anchor="middle">4</text>
+        </g>
+      </svg>
+    </div>
+    <div class="hs-cap">① 页面缩略图（角标＝该页遮挡数）　② 画布与工具栏　③ 识别结果与规则　④ 状态栏</div>
+  </div>
+
+  <!-- 六条规则 -->
+  <div class="hs-rules">
+    <div class="hs-rule">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/></svg>
+      <div><h5><i>1</i>案号尾号</h5><p>只遮「号」前最后一个数字串，年份与法院代字保留</p></div>
+    </div>
+    <div class="hs-rule">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-4.1 3.4-6.4 7.5-6.4s7.5 2.3 7.5 6.4"/></svg>
+      <div><h5><i>2</i>当事人信息</h5><p>性别、出生日期、民族、住址；「某X」占位符不重复遮</p></div>
+    </div>
+    <div class="hs-rule">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 15h16"/><path d="M6 15 3 8h6L6 15zM18 15l-3-7h6l-3 7z"/><path d="M12 4v11"/><path d="M8 20h8"/></svg>
+      <div><h5><i>3</i>承办人员</h5><p>法官与书记员姓名，以及双方代理人姓名和律所字号</p></div>
+    </div>
+    <div class="hs-rule">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <div><h5><i>4</i>落款日期</h5><p>只遮月和日的数字，年份与「月」「日」二字保留</p></div>
+    </div>
+    <div class="hs-rule">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="13" width="13" height="7" rx="1.5"/><rect x="7.5" y="4" width="13" height="7" rx="1.5"/></svg>
+      <div><h5><i>5</i>二审文书</h5><p>自动识别终审表述；判不出一审二审时会提示你确认</p></div>
+    </div>
+    <div class="hs-rule">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M7.5 8h6M7.5 11.5h6M7.5 15h3.5"/><circle cx="17.5" cy="16" r="3.6"/><path d="m20.2 18.7 1.8 1.8"/></svg>
+      <div><h5><i>6</i>全篇展开</h5><p>真实姓名在正文每次出现都遮；占位符不展开</p></div>
+    </div>
+  </div>
+
+  <!-- 红线 / 边界 -->
+  <div class="hs-two">
+    <div class="hs-blk red">
+      <h3><em>红线</em>导出前必看</h3>
+      <div class="hs-item"><span class="hs-bul r">!</span><div><b>复检必须是「0 个字符」</b>，否则不要外发。</div></div>
+      <div class="hs-item"><span class="hs-bul r">!</span><div><b>整页 0 遮挡</b>要在覆盖矩阵里确认，可能是漏页。</div></div>
+      <div class="hs-item"><span class="hs-bul r">!</span><div><b>扫描件只能手工遮</b>，工具无法替你核验漏遮。</div></div>
+      <div class="hs-item"><span class="hs-bul r">!</span><div><b>正文另有 N 处日期未遮</b>——按规则不该遮，但要确认。</div></div>
+    </div>
+    <div class="hs-blk gray">
+      <h3><em>边界</em>三条说清楚</h3>
+      <div class="hs-item"><span class="hs-bul g">·</span><div><b>刷新即丢失</b>：遮挡只在内存，导出前别刷新。</div></div>
+      <div class="hs-item"><span class="hs-bul g">·</span><div><b>防不住截屏</b>：只保证文件不残留文字。</div></div>
+      <div class="hs-item"><span class="hs-bul g">·</span><div><b>不保证全遮</b>：只保证遮到的都对，最后一眼得自己看。</div></div>
+      <div class="hs-item" style="margin-top:6px;padding-top:6px;border-top:1px dashed #DCE0E6">
+        <div style="font-size:10.5px;color:#5B6470">Word 打不开 → 另存为 PDF；提示加密 → 先解除密码；识别不到 → 用框选。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 遮前遮后 -->
+  <div class="hs-ba">
+    <div class="hs-ba-hd"><em>示例</em>遮完长这样</div>
+    <div class="hs-ba-in">
+      <div class="hs-ba-pane">
+        <div class="hs-ba-tag">原文</div>
+        <div class="hs-ba-txt">原告：张建国，男，1985 年 3 月 12 日出生，汉族，<br>住浙江省宁波市鄞州区。</div>
+      </div>
+      <div class="hs-ba-ar">›</div>
+      <div class="hs-ba-pane">
+        <div class="hs-ba-tag ok">导出后</div>
+        <div class="hs-ba-txt">原告：<i class="m" style="width:3em"></i>，<i class="m" style="width:12.4em"></i>，<br>住<i class="m" style="width:8.6em"></i>。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导出设置 -->
+  <div class="hs-set">
+    <div><b>清晰度</b>200 / 300 / 400 DPI，默认 300</div>
+    <div><b>遮挡色</b>浅灰（与所内样例一致）/ 深灰 / 纯黑</div>
+    <div><b>文件名</b>脱敏文书_日期时间.pdf，不含案号当事人</div>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="hs-ft">
+    <div>
+      <span class="hs-k">V</span><span class="hs-k">R</span><span class="hs-k">E</span><span class="hs-k">H</span> 选择/框选/橡皮/抓手　
+      <span class="hs-k">Ctrl</span>+<span class="hs-k">Z</span> 撤销　
+      <span class="hs-k">PgUp</span><span class="hs-k">PgDn</span> 翻页　
+      <span class="hs-k">+</span><span class="hs-k">−</span><span class="hs-k">0</span> 缩放　
+      <span class="hs-k">Del</span> 删除　<span class="hs-k">\</span> 透视原文　<span class="hs-k">←↑↓→</span> 微调 1pt
+    </div>
+    <div class="r">Chrome / Edge 打开<br>不联网 · 不上传 · 不留缓存</div>
+  </div>
+
+</div>
