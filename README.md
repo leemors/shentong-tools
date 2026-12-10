@@ -32,6 +32,8 @@ shentong-tools/
 ├── README.md              ← 你在这里
 ├── CHANGELOG.md           ← 每次改了什么，都记在这
 ├── VERSION                ← 当前版本号（一行）
+├── index.html             ← 线上站点首页（列出所有工具）
+├── robots.txt             ← 让搜索引擎不要收录
 ├── .gitignore
 ├── apps/                  ← 所有小应用
 │   ├── poster-workshop/   ← 申同海报工坊
@@ -45,7 +47,9 @@ shentong-tools/
 │       ├── README.md
 │       └── src/                  ← 构建源码，改完跑 python src/build.py
 └── docs/
-    └── 01-新人操作手册.md   ← 一步步教你怎么提交更新
+    ├── 01-新人操作手册.md       ← 一步步教你怎么提交更新
+    ├── 02-版本号规则.md         ← 版本号怎么升、标签怎么打
+    └── 03-部署到自有域名.md     ← 挂到自己域名（无服务器），含加速区域与备案取舍
 ```
 
 ---
