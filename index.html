@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>申同小工具集</title>
+<style>
+  :root{
+    --bg:#F5F6F8; --card:#fff; --line:#E3E6EB; --ink:#15181D; --ink2:#4A5260; --ink3:#8B94A3;
+    --accent:#1F5FBF; --accent-bg:#EDF2FB;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:56px 24px 72px}
+  header{margin-bottom:36px}
+  h1{margin:0;font-size:26px;font-weight:650;letter-spacing:.2px}
+  h1 em{font-style:normal;color:var(--ink3);font-weight:400;font-size:15px;margin-left:10px;letter-spacing:0}
+  .sub{margin:10px 0 0;color:var(--ink2);font-size:14px}
+  .list{display:grid;gap:12px}
+  a.card{
+    display:flex;align-items:center;gap:18px;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:18px 20px;transition:border-color .18s,box-shadow .18s,transform .18s;
+  }
+  a.card:hover{border-color:#C6D3E8;box-shadow:0 6px 18px rgba(21,24,29,.07);transform:translateY(-1px)}
+  .ico{
+    flex:none;width:42px;height:42px;border-radius:9px;background:var(--accent-bg);
+    display:flex;align-items:center;justify-content:center;color:var(--accent);
+  }
+  .ico svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round}
+  .bd{flex:1;min-width:0}
+  .nm{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .nm b{font-size:15.5px;font-weight:600}
+  .ver{font-size:11px;color:var(--ink3);border:1px solid var(--line);border-radius:4px;
+    padding:0 5px;line-height:17px;font-variant-numeric:tabular-nums}
+  .ds{margin:3px 0 0;font-size:13px;color:var(--ink2);line-height:1.55}
+  .go{flex:none;color:var(--accent);font-size:13.5px;white-space:nowrap}
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink3);line-height:1.9}
+  footer b{color:var(--ink2);font-weight:600}
+  @media(max-width:560px){
+    .wrap{padding:36px 16px 52px}
+    h1{font-size:22px} h1 em{display:block;margin:6px 0 0}
+    a.card{padding:15px 16px;gap:14px}
+    .ico{width:36px;height:36px;border-radius:8px}
+    .go{display:none}
+    .ds{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>申同小工具集<em>Shentong Tools</em></h1>
+    <p class="sub">每个工具都是单文件网页，双击本地即可运行。打开后点右上角即可下载到本地离线使用。</p>
+  </header>
+
+  <div class="list">
+
+    <a class="card" href="apps/redactor/裁判文书脱敏工具.html">
+      <span class="ico">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2h6.5A1.5 1.5 0 0 1 20 7.5v11A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M8 11h8M8 15h5"/></svg>
+      </span>
+      <span class="bd">
+        <span class="nm"><b>裁判文书脱敏工具</b><span class="ver">v2.0.0</span></span>
+        <span class="ds">判决书 PDF 自动识别当事人·代理人·法官并区域遮挡，导出无文字层的图片型 PDF</span>
+      </span>
+      <span class="go">打开 ›</span>
+    </a>
+
+    <a class="card" href="apps/poster-workshop/申同海报工坊.html">
+      <span class="ico">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.6"/><path d="M3.5 9h17M7.5 9v10.5"/></svg>
+      </span>
+      <span class="bd">
+        <span class="nm"><b>申同海报工坊</b><span class="ver">v1.3.0</span></span>
+        <span class="ds">选模板 → 改文字 → 导出 PNG / PDF 的海报生成器</span>
+      </span>
+      <span class="go">打开 ›</span>
+    </a>
+
+    <a class="card" href="apps/poster-workshop/涉外部例会海报.html">
+      <span class="ico">
+        <svg viewBox="0 0 24 24"><path d="M5 4.5h14v15H5z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>
+      </span>
+      <span class="bd">
+        <span class="nm"><b>涉外部例会海报</b><span class="ver">v1.0.0</span></span>
+        <span class="ds">议程版 + 纪要版双标签页，专用于每周例会</span>
+      </span>
+      <span class="go">打开 ›</span>
+    </a>
+
+  </div>
+
+  <footer>
+    <b>全部在浏览器本地运行</b>——不联网、不上传、不写服务器缓存，关掉页面即清空。<br>
+    需要长期留存请在工具内导出，浏览器刷新后内容不会保留。
+  </footer>
+</div>
+</body>
+</html>
